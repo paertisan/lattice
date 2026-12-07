@@ -154,6 +154,8 @@ export async function loadTextLanguageExtensions(path: string): Promise<Extensio
   };
   if (/\.md$/i.test(path)) return loadMarkdownExtensions().then(remember);
   if (isHtmlFilePath(path)) return loadHtmlExtensions().then(remember);
+  // A score or the definitions scores include; loaded with the first one opened.
+  if (/\.i?ly$/i.test(path)) return import("./lilypond-language").then(({ lilypond }) => remember([lilypond()]));
 
   const { languages } = await import("@codemirror/language-data");
   const filename = baseName(path);

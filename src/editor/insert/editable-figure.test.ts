@@ -269,4 +269,20 @@ describe("a figure pasted as a float of its own", () => {
     expect(view.state.selection.main.head).toBe(text.indexOf("fig:") + "fig:".length);
     view.destroy();
   });
+
+  it("puts a music example in the document's example float, when it declares one", () => {
+    const score = { directory: "figures", entry: "opening.tex", source: "figures/opening.ly" };
+    const declared = "\\DeclareFloatingEnvironment[name=Example]{example}\n\\begin{document}\n";
+    const example = editableFigureBlockSnippet(score, declared);
+    expect(example).toContain("\\begin{example}");
+    expect(example).toContain("\\label{ex:${2}}");
+    expect(example).toContain("\\end{example}${3}");
+    // A figure otherwise: with no such float, with one only commented out, or for a drawing.
+    expect(editableFigureBlockSnippet(score, "\\begin{document}\n")).toContain("\\begin{figure}");
+    expect(editableFigureBlockSnippet(score, `% ${declared}`)).toContain("\\label{fig:${2}}");
+    expect(editableFigureBlockSnippet({ ...score, source: "figures/opening.svg" }, declared)).toContain("\\begin{figure}");
+    // Inside an example, the include alone: no float within a float.
+    const inside = "\\begin{document}\n\\begin{example}\nHERE\n\\end{example}";
+    expect(insideFigureHolder(inside, inside.indexOf("HERE"))).toBe(true);
+  });
 });

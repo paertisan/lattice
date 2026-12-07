@@ -6,13 +6,34 @@
  */
 /** File types opened on a double-click in the tree. SVG is left out: Lattice previews it itself. */
 const DRAWING_FILE = /\.(?:reactio|cdxml|cdx|drawio|dio|ipe|excalidraw|ggb|odg)$/i;
-const BESIDE_DRAWING = /\.(?:reactio|cdxml|cdx|svg|drawio|dio|ipe|excalidraw|ggb|odg)$/i;
+const BESIDE_DRAWING = /\.(?:reactio|cdxml|cdx|svg|drawio|dio|ipe|excalidraw|ggb|odg|ly)$/i;
+const SCORE_FILE = /\.ly$/i;
 
 export const isDrawingFile = (path: string) => DRAWING_FILE.test(path);
 
 const run = () => import("./figure-source-run");
 
-export const openFigureSource = (source: string): Promise<void> => run().then((module) => module.openFigureSource(source));
+/**
+ * A music example's source is a LilyPond score: text, which Lattice edits
+ * itself. Whatever shows project files (the file tree) says how one opens
+ * here; with nothing showing them, the host reveals the score like any other
+ * file it has no program for.
+ */
+let openScore: ((path: string) => void) | null = null;
+
+/** Opens scores with `open` until the returned function is called. */
+export function openScoresWith(open: (path: string) => void): () => void {
+  openScore = open;
+  return () => { if (openScore === open) openScore = null; };
+}
+
+export const openFigureSource = (source: string): Promise<void> => {
+  if (openScore && SCORE_FILE.test(source)) {
+    openScore(source);
+    return Promise.resolve();
+  }
+  return run().then((module) => module.openFigureSource(source));
+};
 
 /** Opens the drawing the first of these entry files that is a figure was made from; false when none is. */
 export const openDrawingOf = (...entryPaths: string[]): Promise<boolean> => run().then((module) => module.openDrawingOf(...entryPaths));

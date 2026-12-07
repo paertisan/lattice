@@ -74,6 +74,19 @@ const USTCTHESIS_TEMPLATE: TemplateFiles = venue_template!("ustcthesis":
     "figures/ustc-title-page-heading.pdf",
 );
 
+// An article on music in Chicago style. biblatex-chicago, musicography and
+// the fonts come from TeX Live. The music example is a LilyPond score with the
+// PDF engraved from it and the entry that includes it, as "Use as music
+// example" would write them (figure_converters.rs), so the project builds
+// before LilyPond is installed and the example is already an editable figure.
+const CHICAGO_MUSIC_TEMPLATE: TemplateFiles = venue_template!("chicago-music":
+    "main.tex",
+    "references.bib",
+    "figures/example.ly",
+    "figures/example.pdf",
+    "figures/example.tex",
+);
+
 const TUTORIAL_PROJECT_NAME: &str = "Understanding Attention";
 
 /// A bundled tutorial file, written at the same path it has under `templates/tutorial`.
@@ -118,6 +131,9 @@ pub enum Venue {
     Acm,
     Thuthesis,
     Ustcthesis,
+    /// A humanities article on music: Chicago notes and bibliography
+    /// (biblatex-chicago) and LilyPond music examples.
+    ChicagoMusic,
     Blank,
     /// A blank `ctexart` article: Chinese text, headings, dates and numbering.
     ChineseArticle,
@@ -158,6 +174,7 @@ impl Venue {
             "acm" | "acmart" => Ok(Self::Acm),
             "thuthesis" => Ok(Self::Thuthesis),
             "ustcthesis" => Ok(Self::Ustcthesis),
+            "chicago-music" | "chicago" => Ok(Self::ChicagoMusic),
             "blank" => Ok(Self::Blank),
             "chinese-article" | "ctexart" => Ok(Self::ChineseArticle),
             "typst" => Ok(Self::Typst),
@@ -181,6 +198,7 @@ impl Venue {
             Self::Acm => "acm",
             Self::Thuthesis => "thuthesis",
             Self::Ustcthesis => "ustcthesis",
+            Self::ChicagoMusic => "chicago-music",
             Self::Blank => "blank",
             Self::ChineseArticle => "chinese-article",
             Self::Typst => "typst",
@@ -203,6 +221,7 @@ impl Venue {
             | Self::Acm
             | Self::Thuthesis
             | Self::Ustcthesis
+            | Self::ChicagoMusic
             | Self::Blank
             | Self::ChineseArticle
             | Self::Typst => None,
@@ -217,7 +236,8 @@ impl Venue {
     /// LuaLaTeX. Only new projects: an existing project keeps its manifest.
     /// ctex builds with either Unicode engine, but under LuaLaTeX it loads
     /// luatexja, which takes several times as long, so the Chinese article
-    /// gets XeLaTeX and gives up the live preview.
+    /// gets XeLaTeX and gives up the live preview. The Chicago music article
+    /// sets its text with fontspec and cites through biber, so it is LuaLaTeX's.
     fn engine(self) -> &'static str {
         match self {
             Self::Neurips
@@ -231,7 +251,7 @@ impl Venue {
             | Self::IeeeJournal
             | Self::Acm => "pdf",
             Self::Thuthesis | Self::Ustcthesis | Self::ChineseArticle => "xelatex",
-            Self::Blank => "lualatex",
+            Self::Blank | Self::ChicagoMusic => "lualatex",
             // Never runs: a Typst root goes to the native app's compiler.
             Self::Typst => "pdf",
         }
@@ -257,6 +277,7 @@ impl Venue {
             Self::Acm => ACM_TEMPLATE,
             Self::Thuthesis => THUTHESIS_TEMPLATE,
             Self::Ustcthesis => USTCTHESIS_TEMPLATE,
+            Self::ChicagoMusic => CHICAGO_MUSIC_TEMPLATE,
             Self::Blank => &[("main.tex", b"\\documentclass{article}\n\\begin{document}\n\\title{LATTICE_PROJECT_TITLE}\n\\maketitle\n\n\\end{document}\n")],
             Self::ChineseArticle => &[("main.tex", b"\\documentclass{ctexart}\n\\begin{document}\n\\title{LATTICE_PROJECT_TITLE}\n\\maketitle\n\n\\end{document}\n")],
             Self::Typst => &[("main.typ", TYPST_STARTER)],

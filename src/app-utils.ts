@@ -84,6 +84,8 @@ export const isProjectSourceFilePath = hasExtension(
   ...DOCUMENT_EXTENSIONS, "tldr", "py", "mjs", "cjs",
   "rs", "go", "c", "cc", "cpp", "h", "hpp", "java", "rb", "pl", "r",
   "sh", "bash", "zsh", "json", "yaml", "yml", "toml", "xml", "css", "scss", "sql",
+  // LilyPond: a music example's score and the definitions scores include.
+  "ly", "ily",
 );
 export const isProjectAssetFilePath = hasExtension("png", "jpg", "jpeg", "pdf", "svg", "eps", "webp");
 export const isHtmlFilePath = hasExtension("html");

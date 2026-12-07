@@ -15,7 +15,7 @@ const VENUE_STYLES: [&str; 10] = [
     "ustcthesis.cls",
 ];
 
-const ALL_VENUES: [Venue; 14] = [
+const ALL_VENUES: [Venue; 15] = [
     Venue::Neurips,
     Venue::Icml,
     Venue::Iclr,
@@ -28,6 +28,7 @@ const ALL_VENUES: [Venue; 14] = [
     Venue::Acm,
     Venue::Thuthesis,
     Venue::Ustcthesis,
+    Venue::ChicagoMusic,
     Venue::Blank,
     Venue::ChineseArticle,
 ];
@@ -119,6 +120,8 @@ fn new_projects_use_the_bundled_venue_templates_with_safe_titles() {
         // The thesis classes require XeLaTeX.
         (Venue::Thuthesis, "thu-thesis", "xelatex", "[degree=master]{thuthesis}", None),
         (Venue::Ustcthesis, "ustc-thesis", "xelatex", "[degree=master]{ustcthesis}", None),
+        // fontspec and biber: LuaLaTeX.
+        (Venue::ChicagoMusic, "music-article", "lualatex", "isbn=false]{biblatex-chicago}", None),
     ] {
         let root = create_with_venue(&parent.root, name, venue).unwrap();
         let manifest = read_manifest(&root).unwrap();
@@ -295,4 +298,44 @@ fn the_chinese_article_keeps_its_chinese_title_and_builds_with_xelatex() {
     let blank = create_with_venue(&parent.root, "空白", Venue::Blank).unwrap();
     assert!(read(&blank, "main.tex").contains("\\title{Untitled research}"));
     assert!(read(&blank, ".research/brief.md").contains("- Write in English."));
+}
+
+#[test]
+fn the_chicago_music_article_cites_through_biber_and_starts_with_an_editable_example() {
+    let parent = Fixture::empty("chicago-music");
+    assert_eq!(Venue::parse("chicago"), Ok(Venue::ChicagoMusic));
+    let root = create_with_venue(&parent.root, "Feldman & Pattern", Venue::ChicagoMusic).unwrap();
+    let manifest = read_manifest(&root).unwrap();
+    assert_eq!(
+        (manifest.venue.as_str(), manifest.engine.as_str(), manifest.page_budget),
+        ("chicago-music", "lualatex", None)
+    );
+    // Shell escape stays off: the bundled example needs none to build.
+    assert!(!manifest.trusted);
+    let main = read(&root, "main.tex");
+    for expected in [
+        "\\title{Feldman \\& Pattern}",
+        "\\usepackage[notes,backend=biber,isbn=false]{biblatex-chicago}",
+        "\\addbibresource{references.bib}",
+        "\\graphicspath{{figures/}}",
+        // The float "Use as music example" looks for (editable-figure.ts).
+        "\\DeclareFloatingEnvironment[name=Example,listname={List of Examples},placement=htbp]{example}",
+        "\\input{figures/example}",
+        "\\printbibliography",
+    ] {
+        assert!(main.contains(expected), "{expected}");
+    }
+    // Every source the article cites is in the sample bibliography, which is kept.
+    assert_eq!(manifest.primary_bibliography, "references.bib");
+    let bibliography = read(&root, "references.bib");
+    for key in ["kerman1980", "cone1960", "meyer1956", "schoenberg1913"] {
+        assert!(main.contains(key), "{key}");
+        assert!(bibliography.contains(&format!("{{{key},")), "{key}");
+    }
+    // The example is a figure already: a score, its PDF, and the entry naming the score.
+    assert!(read(&root, "figures/example.ly").starts_with("\\version \"2.24.0\"\n"));
+    assert!(fs::read(root.join("figures/example.pdf")).unwrap().starts_with(b"%PDF-"));
+    assert!(
+        read(&root, "figures/example.tex").starts_with("% editable-figure source: example.ly\n")
+    );
 }

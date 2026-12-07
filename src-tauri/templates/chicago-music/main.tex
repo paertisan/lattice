@@ -1,0 +1,86 @@
+% An article in Chicago style for writing about music: notes and a
+% bibliography from biblatex-chicago, music examples engraved by LilyPond and
+% numbered apart from the figures, and music symbols in running text.
+%
+% Builds with LuaLaTeX and biber. The citation style is Chicago's notes and
+% bibliography, as most musicology journals ask. For author-date, as some
+% theory journals ask, replace `notes` with `authordate` below: the same
+% \autocite then gives (Meyer 1956, 31) in the text instead of a footnote.
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage[american]{babel}
+\usepackage[autostyle]{csquotes}
+\usepackage{setspace}
+\usepackage{microtype}
+
+% Citations. \autocite[31]{key} cites page 31 in a footnote, in full the
+% first time and shortened after; \autocites{a}{b} cites several in one
+% note. Sources live in references.bib: Lattice's Add papers writes them
+% there, and typing \autocite{ completes their keys.
+\usepackage[notes,backend=biber,isbn=false]{biblatex-chicago}
+\addbibresource{references.bib}
+
+% Music examples. Each is a LilyPond score in figures/, engraved to a PDF
+% beside it. To add one, make a new file such as figures/opening.ly, then
+% choose "Use as music example" on it in the project tree: it lands here as
+% an example float, and is engraved again each time the score is saved.
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{newfloat}
+\usepackage{caption}
+\DeclareFloatingEnvironment[name=Example,listname={List of Examples},placement=htbp]{example}
+\captionsetup{labelsep=period,font=small}
+
+% Music symbols in text: B\fl{}, F\sh{}, C\na{}, and \musMeter{3}{4}.
+\usepackage{musicography}
+
+% Chicago leaves headings unnumbered. Remove this line to number them.
+\setcounter{secnumdepth}{0}
+
+\usepackage[hidelinks]{hyperref}
+
+\title{LATTICE_PROJECT_TITLE}
+\author{Author Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% One-and-a-half spacing reads well in draft. Journals usually ask for a
+% double-spaced manuscript: \doublespacing.
+\onehalfspacing
+
+\section{Introduction}
+State the question the article asks of the music, and where the answer
+stands in the literature. A source is cited in a footnote, in full the
+first time.\autocite[311]{kerman1980} A later citation of the same source
+is shortened on its own.\autocite[320--22]{kerman1980} Several sources can
+share one note.\autocites{cone1960}{meyer1956}
+
+\section{Analysis}
+Refer to the music by example number and bar: the phrase in
+Example~\ref{ex:example} is in \musMeter{3}{4}, and its upper voice falls
+from B\fl{} to G. An edition is cited like any other source.\autocite{schoenberg1913}
+
+\begin{example}
+  \centering
+  \input{figures/example}
+  \caption{A music example, engraved from \texttt{figures/example.ly}.}
+  \label{ex:example}
+\end{example}
+
+A quotation of more than a few lines is set off from the text:
+\begin{displayquote}
+Replace this with the passage being quoted, and cite it at its end.
+\end{displayquote}
+
+\section{Conclusion}
+Say what the reading changes about how the piece is heard.
+
+\printbibliography
+
+\end{document}

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { convertibleFile, dropDrawingFile, isConvertibleDrawing } from "./figure-converters";
+import { convertibleFile, dropDrawingFile, isConvertibleDrawing, isScore } from "./figure-converters";
 import { pagedDrawingOf } from "./figure-converters-actions";
 import { perKeyDebounce } from "./figure-source-refresh";
 
@@ -12,6 +12,13 @@ describe("figure converters", () => {
     expect(isConvertibleDrawing("f/a.drawio")).toBe(true);
     expect(isConvertibleDrawing("f/a.pdf")).toBe(false);
     expect(isConvertibleDrawing("f/a.reactio")).toBe(false);
+  });
+
+  it("takes a LilyPond score as a music example, and not the definitions it includes", () => {
+    expect(isConvertibleDrawing("figures/opening.ly")).toBe(true);
+    expect(isScore("figures/Opening.LY")).toBe(true);
+    expect(isConvertibleDrawing("figures/motifs.ily")).toBe(false);
+    expect(isScore("figures/a.svg")).toBe(false);
   });
 
   it("takes a single pasted drawing, not an image or several files", () => {

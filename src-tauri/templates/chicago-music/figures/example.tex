@@ -1,0 +1,3 @@
+% editable-figure source: example.ly
+\edef\figuremaxwidth{\the\dimexpr\ifdim\linewidth<1.52\textheight\linewidth\else1.52\textheight\fi\relax}
+\ifdim 152bp>\figuremaxwidth\includegraphics[width=\figuremaxwidth]{example.pdf}\else\includegraphics{example.pdf}\fi

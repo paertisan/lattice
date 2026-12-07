@@ -1,7 +1,8 @@
 /**
- * Figures kept as an Inkscape or draw.io drawing: the host renders them with
- * the installed program, once when asked and again whenever the drawing
- * changes on disk (docs/editable-figures.md).
+ * Figures kept as an Inkscape or draw.io drawing, and music examples kept as
+ * a LilyPond score: the host renders them with the installed program, once
+ * when asked and again whenever the file changes on disk
+ * (docs/editable-figures.md).
  */
 import type { EditorView } from "@codemirror/view";
 import { msg } from "@lingui/core/macro";
@@ -9,9 +10,12 @@ import { toMessage } from "../app-utils";
 import { i18n } from "../i18n";
 import { notifyError } from "../telemetry/app-notify";
 
-const CONVERTIBLE_DRAWING = /\.(?:svg|drawio|dio)$/i;
+const CONVERTIBLE_DRAWING = /\.(?:svg|drawio|dio|ly)$/i;
+const SCORE = /\.ly$/i;
 
 export const isConvertibleDrawing = (path: string) => CONVERTIBLE_DRAWING.test(path);
+/** A LilyPond score, which becomes a music example rather than a drawing. */
+export const isScore = (path: string) => SCORE.test(path);
 
 export const failed = (reason: unknown) => notifyError(i18n._(msg`Could not update the figure`), toMessage(reason));
 export const actions = () => import("./figure-converters-actions");

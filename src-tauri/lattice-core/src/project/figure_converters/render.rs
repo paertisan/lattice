@@ -4,6 +4,12 @@
 //! only into a private scratch folder, and is stopped with everything it
 //! started when it takes too long. What a drawing may make the program read
 //! is svg_links.rs.
+//!
+//! LilyPond is the third program, for music examples kept as a `.ly` file. Its
+//! input is a program rather than a drawing: a score can hold Scheme, and
+//! LilyPond has had no safe mode since 2.23. The limits above hold all the
+//! same, and the line that keeps a score someone else wrote from running
+//! unasked is the one in figure_converters.rs (`may_render_unattended`).
 
 use crate::commands::{
     host_environment, in_new_process_group, signal_process_group, track_process_group, KILL_SIGNAL,
@@ -27,6 +33,7 @@ static CONVERTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 pub(super) enum Tool {
     Inkscape,
     DrawIo,
+    LilyPond,
 }
 
 impl Tool {
@@ -34,14 +41,38 @@ impl Tool {
         match self {
             Tool::Inkscape => "Inkscape",
             Tool::DrawIo => "draw.io",
+            Tool::LilyPond => "LilyPond",
         }
     }
 }
+
+/// What LilyPond writes under, in the scratch folder: a fixed name, since
+/// LilyPond adds its own endings (`.pdf`, `.cropped.pdf`) to whatever it is given.
+const LILYPOND_OUTPUT: &str = "lilypond-output";
+/// The settings every music example starts from, written beside the output and
+/// read before the score, so anything the score sets itself wins.
+const LILYPOND_SETTINGS_NAME: &str = "lattice-example.ily";
+/// An example is set like an excerpt in running text, not like a part on a
+/// stand: a smaller staff, no first-line indent, no page number or tagline, a
+/// short last line left short, and a page as tall as the music so an example
+/// of several systems stays one image. The line is a letter page less one-inch
+/// margins; `-dcrop` trims the rest.
+const LILYPOND_SETTINGS: &str = "#(set-global-staff-size 17)
+\\header { tagline = ##f }
+\\paper {
+  indent = 0
+  line-width = 6.5\\in
+  ragged-last = ##t
+  page-breaking = #ly:one-page-breaking
+  print-page-number = ##f
+}
+";
 
 pub(super) fn tool_for(source: &Path) -> Option<Tool> {
     match source.extension()?.to_str()?.to_ascii_lowercase().as_str() {
         "svg" => Some(Tool::Inkscape),
         "drawio" | "dio" => Some(Tool::DrawIo),
+        "ly" => Some(Tool::LilyPond),
         _ => None,
     }
 }
@@ -60,6 +91,17 @@ fn install_locations(tool: Tool) -> &'static [&'static str] {
             "/usr/bin/drawio",
             "/opt/drawio/drawio",
             r"C:\Program Files\draw.io\draw.io.exe",
+        ],
+        // Homebrew on Apple silicon and on Intel, MacPorts, a Linux package,
+        // and the application bundle LilyPond shipped before 2.24.
+        Tool::LilyPond => &[
+            "/opt/homebrew/bin/lilypond",
+            "/usr/local/bin/lilypond",
+            "/opt/local/bin/lilypond",
+            "/usr/bin/lilypond",
+            "/Applications/LilyPond.app/Contents/Resources/bin/lilypond",
+            r"C:\Program Files\LilyPond\bin\lilypond.exe",
+            r"C:\Program Files (x86)\LilyPond\usr\bin\lilypond.exe",
         ],
     }
 }
@@ -96,8 +138,51 @@ pub(super) fn convert_args(tool: Tool, source: &Path, pdf: &Path, page: u32) -> 
             args.push(page.to_string().into());
             args.push(source.into());
         }
+        Tool::LilyPond => {
+            let scratch = pdf.parent().unwrap_or(pdf);
+            // The music, not the page it sits on; and no link from every note
+            // back to a path on this computer.
+            for flag in ["--pdf", "-dcrop", "-dno-point-and-click"] {
+                args.push(flag.into());
+            }
+            let mut settings = OsString::from("-dinclude-settings=");
+            settings.push(scratch.join(LILYPOND_SETTINGS_NAME));
+            args.push(settings);
+            // The program runs in the scratch folder, so the score's own
+            // folder is named for the files it includes.
+            if let Some(folder) = source.parent() {
+                let mut include = OsString::from("--include=");
+                include.push(folder);
+                args.push(include);
+            }
+            let mut output = OsString::from("--output=");
+            output.push(scratch.join(LILYPOND_OUTPUT));
+            args.push(output);
+            args.push(source.into());
+        }
     }
     args
+}
+
+/// What is told of a failed conversion. The other programs say what went wrong
+/// last; LilyPond says it first, as `file:line:column: error: …` lines, and
+/// ends with advice about `convert-ly`. The score's folder is left out: the
+/// line and column are what the writer needs.
+pub(super) fn failure_tail(tool: Tool, source: &Path, detail: &str) -> String {
+    if tool == Tool::LilyPond {
+        let folder =
+            source.parent().map(|folder| format!("{}/", folder.display())).unwrap_or_default();
+        let errors: Vec<String> = detail
+            .lines()
+            .filter(|line| line.contains(": error: "))
+            .take(3)
+            .map(|line| line.trim().replace(&folder, ""))
+            .collect();
+        if !errors.is_empty() {
+            return errors.join(" ");
+        }
+    }
+    detail.lines().rev().take(4).collect::<Vec<_>>().join(" ")
 }
 
 /// Renders `source` to `pdf` (in a scratch folder) with the installed program.
@@ -106,11 +191,15 @@ pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Resu
     debug_assert!(source.is_absolute() && pdf.is_absolute());
     let program = find_tool(tool)?;
     let _turn = CONVERTING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let scratch = pdf.parent().unwrap_or(pdf);
+    if tool == Tool::LilyPond {
+        std::fs::write(scratch.join(LILYPOND_SETTINGS_NAME), LILYPOND_SETTINGS).map_err(err)?;
+    }
     let mut command = Command::new(program);
     host_environment(&mut command)
         .args(convert_args(tool, source, pdf, page))
         // Anything the program writes beside its output stays in the scratch folder.
-        .current_dir(pdf.parent().unwrap_or(pdf))
+        .current_dir(scratch)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
@@ -145,9 +234,15 @@ pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Resu
     let _ = child.wait();
     let detail = reader.join().unwrap_or_default();
     let status = status?;
+    if tool == Tool::LilyPond && status.success() {
+        // The cropped copy is the figure. A file already at `pdf` would be
+        // someone else's, and the scratch folder is new, so there is none.
+        let cropped = scratch.join(format!("{LILYPOND_OUTPUT}.cropped.pdf"));
+        let _ = std::fs::rename(cropped, pdf);
+    }
     if status.success() && pdf.is_file() {
         return Ok(());
     }
-    let tail: String = detail.lines().rev().take(4).collect::<Vec<_>>().join(" ");
+    let tail = failure_tail(tool, source, &detail);
     Err(format!("{} could not convert the figure. {tail}", tool.name()))
 }

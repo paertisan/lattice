@@ -2,6 +2,7 @@
 //! converter renders the drawing, and an entry `.tex` that names it on its
 //! first line (docs/editable-figures.md) includes the result. Only programs
 //! at their standard install locations run; nothing in a project names one.
+//! A music example kept as a LilyPond score (`.ly`) is a figure of this kind.
 //!
 //! The program writes into a scratch folder, never the project: its files
 //! come in the way a pasted figure's do (editable_figure.rs), as new files
@@ -9,6 +10,8 @@
 //! figure's own files, those an entry naming the drawing sits beside, are
 //! replaced, and then by renaming over the name rather than writing through it.
 
+#[cfg(test)]
+mod lilypond_tests;
 mod render;
 mod svg_links;
 #[cfg(test)]
@@ -98,10 +101,10 @@ fn entry_text(
             "{bound}\\ifdim {width}bp>\\figuremaxwidth\\let\\svgwidth\\figuremaxwidth\\fi\n\\input{{{folder}{stem}.pdf_tex}}"
         ),
         (Tool::Inkscape, None) => format!("\\input{{{folder}{stem}.pdf_tex}}"),
-        (Tool::DrawIo, Some((bound, width))) => format!(
+        (Tool::DrawIo | Tool::LilyPond, Some((bound, width))) => format!(
             "{bound}\\ifdim {width}bp>\\figuremaxwidth\\includegraphics[width=\\figuremaxwidth]{{{stem}.pdf}}\\else\\includegraphics{{{stem}.pdf}}\\fi"
         ),
-        (Tool::DrawIo, None) => format!("\\includegraphics{{{stem}.pdf}}"),
+        (Tool::DrawIo | Tool::LilyPond, None) => format!("\\includegraphics{{{stem}.pdf}}"),
     };
     format!("{SOURCE_HEADER}{source_name}\n{page_line}{body}\n")
 }
@@ -218,7 +221,7 @@ fn names_source(entry: &Path, source_name: &str) -> bool {
 fn rendered_names(tool: Tool, stem: &str) -> Vec<String> {
     match tool {
         Tool::Inkscape => vec![format!("{stem}.pdf"), format!("{stem}.pdf_tex")],
-        Tool::DrawIo => vec![format!("{stem}.pdf")],
+        Tool::DrawIo | Tool::LilyPond => vec![format!("{stem}.pdf")],
     }
 }
 
@@ -413,6 +416,7 @@ fn convert(root: &Path, source: &str, render: Render) -> Result<ImportedFigure, 
                 let names = diagram_names(&String::from_utf8_lossy(&drawing));
                 (pdf_size(&files[0].1), vec!["graphicx".to_string()], names)
             }
+            Tool::LilyPond => (pdf_size(&files[0].1), vec!["graphicx".to_string()], Vec::new()),
         };
         let entry = format!("{}.tex", figure.stem);
         let text = entry_text(
@@ -492,7 +496,9 @@ pub enum FigureRefresh {
 /// Whether a changed drawing may go to a program with no one asked. A drawing
 /// is a program's untrusted input, and a project can be a clone or an Overleaf
 /// collaborator's, so this holds to the same line as shell escape: trusted
-/// projects only, and only a drawing someone here rendered by hand.
+/// projects only, and only a drawing someone here rendered by hand. A LilyPond
+/// score is more than input: it can hold Scheme that LilyPond runs, which is
+/// shell escape by another name, so the same line is the least it needs.
 fn may_render_unattended(root: &Path, source: &str) -> bool {
     read_manifest(root).is_ok_and(|manifest| manifest.trusted)
         && hand_rendered(root).contains(source)

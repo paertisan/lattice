@@ -154,7 +154,7 @@ export function missingPreambleInsertions(source: string, packages: readonly str
 const figurePackages = (packages: readonly string[], folder: string) => [...new Set(folder ? ["graphicx", ...packages] : packages)];
 const graphicsPathLine = (folder: string) => `\\graphicspath{{${folder}}}`;
 
-const FIGURE_HOLDER = /\\(begin|end)\s*\{(figure|scheme|chart|graph|table|wrapfigure|SCfigure|sidewaysfigure|subfigure|minipage|tocentry)\*?\}/g;
+const FIGURE_HOLDER = /\\(begin|end)\s*\{(figure|example|scheme|chart|graph|table|wrapfigure|SCfigure|sidewaysfigure|subfigure|minipage|tocentry)\*?\}/g;
 
 /** Whether `position` is inside an environment that already holds a figure. */
 export function insideFigureHolder(source: string, position: number): boolean {
@@ -180,15 +180,24 @@ export function pastesFigureBlock(source: string, selection: { from: number; to:
   return selection.from > begin && !insideFigureHolder(source, selection.from);
 }
 
-/** The float for a pasted figure, as a CodeMirror snippet: the caption, then the label, then past the end. */
-export function editableFigureBlockSnippet(figure: Pick<ImportedFigure, "directory" | "entry">): string {
+/** A document that declares an `example` float: music scholarship numbers its examples apart from its figures. */
+const EXAMPLE_FLOAT = /\\(?:DeclareFloatingEnvironment\s*(?:\[[^\]]*\])?|newfloat|newenvironment)\s*\{example\}/;
+
+/**
+ * The float for a pasted figure, as a CodeMirror snippet: the caption, then
+ * the label, then past the end. A music example (a figure made from a `.ly`
+ * score) goes in `document`'s `example` float when it declares one.
+ */
+export function editableFigureBlockSnippet(figure: Pick<ImportedFigure, "directory" | "entry"> & { source?: string }, document = ""): string {
+  const example = /\.ly$/i.test(figure.source ?? "") && EXAMPLE_FLOAT.test(blankComments(document));
+  const [float, label] = example ? ["example", "ex"] : ["figure", "fig"];
   return [
-    "\\begin{figure}",
+    `\\begin{${float}}`,
     "\t\\centering",
     `\t${editableFigureInclude(figure)}`,
     "\t\\caption{${1}}",
-    "\t\\label{fig:${2}}",
-    "\\end{figure}${3}",
+    `\t\\label{${label}:\${2}}`,
+    `\\end{${float}}\${3}`,
   ].join("\n");
 }
 

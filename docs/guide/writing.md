@@ -19,12 +19,24 @@ Useful while writing:
 - **Outline**: the marks at the right edge of the editor stand for the document's sections; rest the pointer on them for an **Outline** list with each section's number, title and PDF page, and click one to go there. The PDF toolbar's **Outline** button lists the same sections.
 - **Citations**: `⌘⌥K` shows the card of the reference whose `\cite` key the cursor is on. See [Citations and papers](citations.md).
 - Markdown notes, spreadsheets, HTML pages, slides and [boards](boards.md) live in the same project and open in their own editors. Typst documents have [a page of their own](typst.md).
-- **Code files**: Python, TypeScript, JavaScript, Rust, Go, C and C++, Java, R, Lua, shell scripts, YAML, TOML, JSON, Makefiles, Dockerfiles, CSS, HTML and BibTeX open with syntax highlighting. A fenced code block in a Markdown note is highlighted in the same languages and in the same colors as a file of that language, from the [code theme](plugins-and-themes.md#code-themes).
+- **Code files**: Python, TypeScript, JavaScript, Rust, Go, C and C++, Java, R, Lua, shell scripts, YAML, TOML, JSON, Makefiles, Dockerfiles, CSS, HTML, BibTeX and LilyPond scores open with syntax highlighting. A fenced code block in a Markdown note is highlighted in the same languages and in the same colors as a file of that language, from the [code theme](plugins-and-themes.md#code-themes).
 - **Markdown tables**: drag a column border in the visual editor to resize the column, or double-click it to fit the column to its content. Drag a row's bottom border to make the row taller, or double-click it to give the row its content's height again. Widths and heights are remembered for the next time you open the file, and the `.md` file itself stays plain Markdown.
 - **Writing in the Markdown editor**: in **Settings › Editor & builds**, **Typewriter mode** keeps the line you are writing in the middle of the pane (the command palette's **Turn on typewriter mode** switches it too), and **Smart punctuation** curls the quotes you type and turns `--`, `---` and `...` into an en dash, an em dash and an ellipsis, leaving code and math as typed; **Backspace** right after a change gives the plain characters back. Both are off until you turn them on. In the native Lattice, misspellings get macOS's red underline while **Check spelling** is on, and macOS never corrects a word for you. The caret glides to where an arrow key or a click puts it and fades gently instead of blinking; with **Reduce motion** on in macOS it stays still. Chinese and Japanese text gets a thin space next to Latin letters and digits, and the first of two punctuation marks in a row is set at half width, drawn only, so the file keeps exactly what you typed.
 - **Spreadsheets**: Control-click or right-click opens a cell's menu; `⌘`-click adds another range to the selection.
 
 Lattice saves as you type. The status bar shows the line and column, whether the file is saved, and the word count.
+
+## Writing about music
+
+**New project** has a **Music article, Chicago style** template: a 12 pt article that cites in Chicago's notes and bibliography through `biblatex-chicago`, numbers its music examples as **Example 1**, **Example 2** apart from the figures, and sets accidentals and meters in running text (`B\fl{}`, `\musMeter{3}{4}`). `\autocite[31]{key}` puts the citation in a footnote, in full the first time and shortened after; for author-date, change `notes` to `authordate` in the preamble. It builds with LuaLaTeX and biber.
+
+A music example is a [LilyPond](https://lilypond.org) score kept in the project as a `.ly` file:
+
+1. Make a new file such as `figures/opening.ly`. It starts as a bar to write over, and opens in the editor with LilyPond highlighting.
+2. Right-click it in the Project panel and choose **Use as music example**. Lattice engraves the score, cropped to the music, and puts it at the cursor in the LaTeX file you were last in, as an example with its caption and label to fill in.
+3. Edit the score and it is engraved again when it saves. That happens on its own once **Allow shell escape** is on in the project's settings; otherwise a notice offers **Update figure**. `⌘`-double-click an example in the PDF to open its score.
+
+The score needs only the music: Lattice sets the staff size, removes the indent and the tagline, and crops the page. Anything the score sets itself replaces those. LilyPond must be installed (`brew install lilypond`). A score can run code as it is engraved, so read one that someone else wrote before you update it.
 
 ## Select text to work on it
 

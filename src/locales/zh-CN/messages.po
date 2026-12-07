@@ -10331,6 +10331,10 @@ msgstr "已有多条引用对应这篇论文，请先处理重复项再导入"
 msgid "Multiset union"
 msgstr "多重集并"
 
+#: src/project/project-dialogs.tsx
+msgid "Music article, Chicago style ({name})"
+msgstr "音乐论文，芝加哥格式（{name}）"
+
 #: src/papers/zotero-browser.tsx
 msgid "My Library"
 msgstr "我的文库"
@@ -19279,6 +19283,10 @@ msgstr "来源地址须为 HTTP(S)，且不能包含账号密码"
 #: src/project/project-file-tree.tsx
 msgid "Use as editable figure"
 msgstr "用作可编辑图"
+
+#: src/project/project-file-tree.tsx
+msgid "Use as music example"
+msgstr "用作谱例"
 
 #: src/platform/host-errors-project.ts
 msgid "Use letters, numbers, and :_-.+ in the {name}."

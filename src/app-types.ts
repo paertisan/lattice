@@ -16,7 +16,7 @@ type RootDocument = {
 
 export type ProjectVenue =
   | "neurips" | "icml" | "iclr" | "acl" | "cvpr" | "cvpr-rebuttal" | "aaai"
-  | "ieee-conference" | "ieee-journal" | "acm" | "thuthesis" | "ustcthesis" | "blank" | "chinese-article"
+  | "ieee-conference" | "ieee-journal" | "acm" | "thuthesis" | "ustcthesis" | "chicago-music" | "blank" | "chinese-article"
   | `local:${string}`;
 
 export type ProjectManifest = {

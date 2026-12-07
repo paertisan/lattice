@@ -13,9 +13,9 @@ import type { FileNode, GitFileStatus } from "../app-types";
 import { dropTargetDirectory, fromPierrePath, toPierreDirectoryPath } from "./navigator-drag";
 import { PROJECT_FILE_TREE_ICONS } from "./project-file-icons";
 import { useProjectTreeClipboard } from "./project-tree-clipboard";
-import { isConvertibleDrawing, makeEditableFigure } from "./figure-converters";
+import { isConvertibleDrawing, isScore, makeEditableFigure } from "./figure-converters";
 import { useFigureSourceRefresh } from "./figure-source-refresh";
-import { figureEntryBeside, isDrawingFile, openDrawingOf, openFigureSource } from "./figure-source-open";
+import { figureEntryBeside, isDrawingFile, openDrawingOf, openFigureSource, openScoresWith } from "./figure-source-open";
 import { ProjectTreeBackgroundMenu, ProjectTreeItemMenu, type MenuAction } from "./project-tree-context-menu";
 import { openToTheSide } from "../trellis/open-beside";
 import { PIERRE_TREE_CSS } from "./project-tree-css";
@@ -120,6 +120,12 @@ export function ProjectFileTree(props: ProjectFileTreeProps) {
   const trellisRef = useLatestRef(useTrellisController());
   const syncingSelectionRef = useRef(false);
   const lastLikelyFileRef = useRef<string | null>(null);
+  // A music example's score is text: asked for from the PDF or a source line,
+  // it opens here as a kept tab rather than in another program.
+  useEffect(() => openScoresWith((path) => {
+    trellisRef.current?.tabs.keep(path);
+    propsRef.current.onFile(path);
+  }), [propsRef, trellisRef]);
   // Pierre and the gesture hooks call these only after mount, so they may
   // close over `model` and `creation`, which are declared further down.
   const hasNode = (path: string) => (
@@ -393,7 +399,7 @@ export function ProjectFileTree(props: ProjectFileTreeProps) {
         run: () => { if (path !== props.mainDocument) props.onSetMainDocument(path); },
       }] : []),
       ...(figureEntry ? [{ icon: PenTool, label: t`Edit figure source`, group: true, run: () => void openDrawingOf(figureEntry) }] : []),
-      ...(!directory && isConvertibleDrawing(path) ? [{ icon: PenTool, label: t`Use as editable figure`, group: true, run: () => void makeEditableFigure(path, props.projectKey) }] : []),
+      ...(!directory && isConvertibleDrawing(path) ? [{ icon: PenTool, label: isScore(path) ? t`Use as music example` : t`Use as editable figure`, group: true, run: () => void makeEditableFigure(path, props.projectKey) }] : []),
       { icon: Pencil, label: t`Rename`, group: true, run: () => model.startRenaming(item.path) },
       {
         icon: Copy,

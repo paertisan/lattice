@@ -206,6 +206,7 @@ export function CreateProjectDialog(props: {
                     : id === "ieee-conference" ? t`IEEE conference paper (${name})`
                     : id === "ieee-journal" ? t`IEEE journal article (${name})`
                     : id === "acm" ? t`ACM paper (${name})`
+                    : id === "chicago-music" ? t`Music article, Chicago style (${name})`
                     : rebuttal ? t`${name} ${edition} Rebuttal`
                     : edition === undefined ? t`${name} (preprint)`
                     : preprint ? t`${name} ${edition} (preprint)` : t`${name} ${edition}`}

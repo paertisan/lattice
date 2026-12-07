@@ -7,7 +7,8 @@ import type { ProjectVenue } from "../app-types";
  * preprint mode. A thesis template has neither, nor do the IEEE and ACM
  * templates, which are named by their publisher and class and serve every
  * venue that publisher runs. `rebuttal` marks the venue's author-response
- * template, which shares the paper's label.
+ * template, which shares the paper's label. The Chicago music article is
+ * named by its citation package: it is a house style, not a venue's.
  */
 export const PROJECT_VENUES: {
   id: ProjectVenue; label: string; edition?: string; preprint?: boolean; rebuttal?: boolean;
@@ -25,4 +26,5 @@ export const PROJECT_VENUES: {
   { id: "acm", label: "acmart" },
   { id: "thuthesis", label: "ThuThesis" },
   { id: "ustcthesis", label: "ustcthesis" },
+  { id: "chicago-music", label: "biblatex-chicago" },
 ];

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { figureEntryBeside, isDrawingFile, openDrawingOf, openFigureSource } from "./figure-source-open";
+import { figureEntryBeside, isDrawingFile, openDrawingOf, openFigureSource, openScoresWith } from "./figure-source-open";
 
 const { invoke, notifyError, confirmAction } = vi.hoisted(() => ({ invoke: vi.fn(), notifyError: vi.fn(), confirmAction: vi.fn() }));
 vi.mock("@tauri-apps/api/core", () => ({ invoke }));
@@ -44,6 +44,26 @@ describe("opening a figure's source", () => {
     await expect(openDrawingOf("missing.tex", "plain.tex", "figures/a.tex")).resolves.toBe(true);
     expect(opened()).toEqual([{ path: "figures/a.reactio" }]);
     await expect(openDrawingOf("plain.tex")).resolves.toBe(false);
+  });
+
+  it("opens a music example's score here, and leaves it to the host with nothing to open it", async () => {
+    const open = vi.fn();
+    const stop = openScoresWith(open);
+    await openFigureSource("figures/opening.ly");
+    expect(open).toHaveBeenCalledWith("figures/opening.ly");
+    expect(opened()).toEqual([]);
+    // A drawing still goes to its program.
+    invoke.mockResolvedValue(true);
+    await openFigureSource("figures/a.drawio");
+    expect(opened()).toEqual([{ path: "figures/a.drawio" }]);
+    stop();
+    await openFigureSource("figures/opening.ly");
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(opened()).toEqual([{ path: "figures/a.drawio" }, { path: "figures/opening.ly" }]);
+    // The score beside an example's files is its drawing, and a tree click opens it as text.
+    const paths = ["figures/opening.tex", "figures/opening.pdf", "figures/opening.ly"];
+    expect(figureEntryBeside("figures/opening.pdf", paths)).toBe("figures/opening.tex");
+    expect(isDrawingFile("figures/opening.ly")).toBe(false);
   });
 
   it("knows drawings for the tree, leaving SVG to Lattice's preview", () => {

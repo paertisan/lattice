@@ -181,7 +181,27 @@ const SOURCE_KINDS: &[(&str, Option<&str>, Option<&str>, bool)] = &[
     ("css", Some("text/plain"), Some(""), true),
     ("scss", Some("text/plain"), Some(""), true),
     ("sql", Some("text/plain"), Some(""), true),
+    // A LilyPond score: a music example a paper includes once it is made a
+    // figure (figure_converters.rs), so a new one starts as a short example.
+    ("ly", Some("text/plain"), Some(NEW_SCORE), true),
+    // Definitions several scores include; nothing to engrave on its own.
+    ("ily", Some("text/plain"), Some("\\version \"2.24.0\"\n"), true),
 ];
+
+/// What a new `.ly` file holds: a bar to write over. The settings an example
+/// needs (staff size, no indent or tagline, the crop) come from the renderer,
+/// so the score holds only music, and still opens in any LilyPond editor.
+pub(super) const NEW_SCORE: &str = "\\version \"2.24.0\"
+
+% A music example. Choose \"Use as music example\" on this file in the project
+% tree to put it in the paper; it is engraved again each time it is saved.
+
+\\relative c' {
+  \\clef treble
+  \\time 4/4
+  c4 d e f | g1
+}
+";
 
 /// A [`SOURCE_KINDS`] row, found by `path`'s extension.
 pub(super) struct SourceKind {

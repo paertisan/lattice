@@ -54,7 +54,7 @@ export async function insertImportedFigure(view: EditorView, pasted: ImportedFig
     const { from, to } = view.state.selection.main;
     // Loaded here: the paste path is part of the startup bundle, and this editor library is not.
     const { snippet } = await import("@codemirror/autocomplete");
-    snippet(editableFigureBlockSnippet(figure))(view, null, from, to);
+    snippet(editableFigureBlockSnippet(figure, view.state.doc.toString()))(view, null, from, to);
   } else {
     view.dispatch({ changes, scrollIntoView: true, userEvent: "input.paste" });
   }

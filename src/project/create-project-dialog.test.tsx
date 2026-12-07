@@ -38,6 +38,7 @@ it("offers every bundled template with its edition and starting mode", () => {
     "ACM paper (acmart)",
     "Tsinghua University thesis (ThuThesis)",
     "USTC thesis (ustcthesis)",
+    "Music article, Chicago style (biblatex-chicago)",
   ]);
   fireEvent.click(list.getByRole("option", { name: "Tsinghua University thesis (ThuThesis)" }));
   expect(onVenue).toHaveBeenCalledWith("thuthesis");
@@ -60,6 +61,12 @@ it("offers the IEEE conference, IEEE journal and ACM templates", () => {
     expect(onVenue).toHaveBeenCalledWith(venue);
     cleanup();
   }
+});
+
+it("offers the Chicago-style music article", () => {
+  const onVenue = vi.fn();
+  fireEvent.click(openVenues(onVenue).getByRole("option", { name: "Music article, Chicago style (biblatex-chicago)" }));
+  expect(onVenue).toHaveBeenCalledWith("chicago-music");
 });
 
 it("offers the Chinese article beside the blank one", () => {

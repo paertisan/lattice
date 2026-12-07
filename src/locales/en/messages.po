@@ -10331,6 +10331,10 @@ msgstr "Multiple existing citations match this paper. Resolve the duplicates bef
 msgid "Multiset union"
 msgstr "Multiset union"
 
+#: src/project/project-dialogs.tsx
+msgid "Music article, Chicago style ({name})"
+msgstr "Music article, Chicago style ({name})"
+
 #: src/papers/zotero-browser.tsx
 msgid "My Library"
 msgstr "My Library"
@@ -19279,6 +19283,10 @@ msgstr "Use an HTTP(S) source URL without credentials."
 #: src/project/project-file-tree.tsx
 msgid "Use as editable figure"
 msgstr "Use as editable figure"
+
+#: src/project/project-file-tree.tsx
+msgid "Use as music example"
+msgstr "Use as music example"
 
 #: src/platform/host-errors-project.ts
 msgid "Use letters, numbers, and :_-.+ in the {name}."

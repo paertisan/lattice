@@ -315,6 +315,9 @@ mod tests {
             ("supplement.html", "", "text"),
             ("sketch.excalidraw", crate::board::EMPTY_SCENE, "board"),
             ("data.lattice-sheet", "", "spreadsheet"),
+            // A score starts as an example to write over; definitions, empty.
+            ("opening.ly", super::super::paths::NEW_SCORE, "text"),
+            ("motifs.ily", "\\version \"2.24.0\"\n", "text"),
         ] {
             assert_eq!(create_entry(root, path, "file").unwrap(), path);
             assert_eq!(fixture.read(path), seed, "{path}");

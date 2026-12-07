@@ -201,6 +201,42 @@ A drawing can come from anywhere, so the program runs on it with limits:
 - Inkscape's `.pdf_tex` sets the drawing's text as LaTeX, so a label is TeX the
   document runs on every build, like any other `.tex` file in the project.
 
+## Music examples
+
+A music example is a figure whose drawing is a LilyPond score, a `.ly` file in
+the project. **Use as music example** in the project tree's context menu engraves
+it with the LilyPond installed in its usual place (Homebrew, MacPorts, a Linux
+package), writes the PDF and an entry `.tex` beside it, and puts the example in
+the LaTeX editor last in use. In a document that declares an `example` float
+(`\DeclareFloatingEnvironment{example}`, as the Chicago music article template
+does) it goes in one, labelled `ex:`; otherwise in a `figure`.
+
+A score is text, so it is edited in Lattice: it opens from the tree like any
+source file, with LilyPond highlighting, and Cmd/Ctrl+double-click on the
+example in the PDF opens it too. A new `.ly` file starts as a bar to write
+over. Saving it engraves the example again and rebuilds the document, under the
+same rule as a drawing: on its own in a trusted project for a score someone
+here made an example, otherwise behind **Update figure**.
+
+The score holds only music. Lattice gives LilyPond the settings an excerpt in
+running text wants before it reads the score (`render.rs`): a 17 pt staff, no
+indent, tagline or page number, a short last line left short, a page as tall as
+the music, and a line 6.5 in wide. Anything the score sets itself, in a
+`\paper` or `\layout` block or with `#(set-global-staff-size …)`, wins. The
+page is then cropped to the music (`-dcrop`), and the entry scales an example
+wider than the text down to it. Files a score includes are looked for beside
+it, so several examples can share an `.ily` of definitions.
+
+LilyPond differs from the drawing programs in one way that matters: a score is
+a program. It can hold Scheme, and LilyPond has had no safe mode since 2.23, so
+engraving a score runs whatever it says with the user's rights. The limits
+above still hold (a fixed install location, no shell, a scratch folder, 90
+seconds), but they bound an accident, not an attack. What keeps a score that
+arrived from a collaborator or a clone from running is the consent rule alone:
+nothing is engraved unasked outside a trusted project, and a score nobody here
+has made an example waits for a click. Read a score from someone else before
+that click, as before turning on shell escape.
+
 ## For authors of drawing tools
 
 Any program can offer this without talking to Lattice:

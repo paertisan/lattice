@@ -88,7 +88,9 @@ fi
 # ACM template needs the acmart class with the Libertine (and its mweights),
 # Inconsolata and newtx fonts it typesets in, and the Chinese thesis classes
 # need ctex with xeCJK and zhnumber, bibunits, and the XITS and STIX Two math
-# fonts. The IEEE templates bundle IEEEtran, which needs nothing more.
+# fonts. The IEEE templates bundle IEEEtran, which needs nothing more. The
+# Chicago music article cites through biblatex-chicago and sets accidentals
+# and meters with musicography, which draws them from the MusiXTeX fonts.
 CURRENT_STEP="Installing the required LaTeX packages"
 status installing-packages
 tlmgr_with_fallback install \
@@ -117,7 +119,11 @@ tlmgr_with_fallback install \
   zhnumber \
   bibunits \
   xits \
-  stix2-otf 2>&1 | relay_progress installing-packages
+  stix2-otf \
+  biblatex \
+  biblatex-chicago \
+  musicography \
+  musixtex-fonts 2>&1 | relay_progress installing-packages
 
 if [[ -x "${TEXBIN}/updmap-sys" ]]; then
   CURRENT_STEP="Refreshing the TeX font maps"
