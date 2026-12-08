@@ -6569,10 +6569,6 @@ msgstr "面板都已关闭"
 msgid "Every spot decided"
 msgstr "全部选好了"
 
-#: src/app/use-tex-setup.ts
-msgid "Every tool Lattice needs is installed"
-msgstr "Lattice 所需的工具均已安装"
-
 #: src/history/history-drawer.tsx
 msgid "Everything"
 msgstr "全部"
@@ -7146,10 +7142,6 @@ msgstr "整理排版"
 #: src/editor/latex/visual/visual-selection-toolbar.ts
 msgid "Format selected LaTeX"
 msgstr "格式"
-
-#: src/app/format-document.ts
-msgid "Formatted with latexindent."
-msgstr "已整理排版"
 
 #: src/canvas/markdown-source-toolbar.tsx
 #: src/editor/markdown/engine/chrome/selection-toolbar.tsx
@@ -7879,14 +7871,6 @@ msgstr "导入 ZIP"
 msgid "Important"
 msgstr "重要"
 
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into {targetDirectory}"
-msgstr "已导入“{name}”到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into the project root"
-msgstr "已导入“{name}”到项目根目录"
-
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}” — cite it with {citationCommand}."
 msgstr "已导入“{title}”，用 {citationCommand} 引用"
@@ -7894,35 +7878,6 @@ msgstr "已导入“{title}”，用 {citationCommand} 引用"
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}”."
 msgstr "已导入“{title}”"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into {targetDirectory}."
-msgstr "已导入 {count} 张图片到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into the project root."
-msgstr "已导入 {count} 张图片到项目根目录"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into {targetDirectory}."
-msgstr "已导入 {count} 张图片到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into the project root."
-msgstr "已导入 {count} 张图片到项目根目录"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into {targetDirectory}"
-msgstr "已导入 {count} 项到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into the project root"
-msgstr "已导入 {count} 项到项目根目录"
-
-#. placeholder {0}: work.arxivId
-#: src/papers/literature-discovery-panel.tsx
-msgid "Imported arXiv:{0}"
-msgstr "已导入 arXiv:{0}"
 
 #: src/app/use-project-tree.ts
 msgid "Importing files…"
@@ -11161,10 +11116,6 @@ msgstr "提醒我"
 msgid "Now"
 msgstr "现在"
 
-#: src/history/use-git-versions.ts
-msgid "Now tracking versions of this project."
-msgstr "已开启版本记录"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Nu"
 msgstr "纽"
@@ -13279,10 +13230,6 @@ msgstr "文献身份"
 msgid "Recreate"
 msgstr "重新创建"
 
-#: src/app/vanished-file.ts
-msgid "Recreated {path}"
-msgstr "已重新创建 {path}"
-
 #: src/components/ui/color-picker.tsx
 msgid "Red"
 msgstr "红色"
@@ -14694,10 +14641,6 @@ msgstr "已保存到 {path}"
 #: src/history/version-messages.ts
 msgid "Saved version"
 msgstr "手动保存"
-
-#: src/app/vanished-file.ts
-msgid "Saved your edits as {nextPath}"
-msgstr "修改已保存为 {nextPath}"
 
 #: src/app/vanished-file.ts
 msgid "Saved your edits to {written}"
@@ -19154,10 +19097,6 @@ msgstr "已命名"
 #: src/project/local-templates.tsx
 msgid "Version or year"
 msgstr "版本或年份"
-
-#: src/history/use-git-versions.ts
-msgid "Version saved."
-msgstr "版本已保存"
 
 #. placeholder {0}: props.position
 #: src/history/conflict-resolver.tsx

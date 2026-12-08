@@ -6569,10 +6569,6 @@ msgstr "Every panel is closed"
 msgid "Every spot decided"
 msgstr "Every spot decided"
 
-#: src/app/use-tex-setup.ts
-msgid "Every tool Lattice needs is installed"
-msgstr "Every tool Lattice needs is installed"
-
 #: src/history/history-drawer.tsx
 msgid "Everything"
 msgstr "Everything"
@@ -7146,10 +7142,6 @@ msgstr "Format document"
 #: src/editor/latex/visual/visual-selection-toolbar.ts
 msgid "Format selected LaTeX"
 msgstr "Format selected LaTeX"
-
-#: src/app/format-document.ts
-msgid "Formatted with latexindent."
-msgstr "Formatted with latexindent."
 
 #: src/canvas/markdown-source-toolbar.tsx
 #: src/editor/markdown/engine/chrome/selection-toolbar.tsx
@@ -7879,14 +7871,6 @@ msgstr "Import ZIP"
 msgid "Important"
 msgstr "Important"
 
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into {targetDirectory}"
-msgstr "Imported “{name}” into {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into the project root"
-msgstr "Imported “{name}” into the project root"
-
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}” — cite it with {citationCommand}."
 msgstr "Imported “{title}” — cite it with {citationCommand}."
@@ -7894,35 +7878,6 @@ msgstr "Imported “{title}” — cite it with {citationCommand}."
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}”."
 msgstr "Imported “{title}”."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into {targetDirectory}."
-msgstr "Imported {count} figure into {targetDirectory}."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into the project root."
-msgstr "Imported {count} figure into the project root."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into {targetDirectory}."
-msgstr "Imported {count} figures into {targetDirectory}."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into the project root."
-msgstr "Imported {count} figures into the project root."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into {targetDirectory}"
-msgstr "Imported {count} items into {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into the project root"
-msgstr "Imported {count} items into the project root"
-
-#. placeholder {0}: work.arxivId
-#: src/papers/literature-discovery-panel.tsx
-msgid "Imported arXiv:{0}"
-msgstr "Imported arXiv:{0}"
 
 #: src/app/use-project-tree.ts
 msgid "Importing files…"
@@ -11161,10 +11116,6 @@ msgstr "Notify me"
 msgid "Now"
 msgstr "Now"
 
-#: src/history/use-git-versions.ts
-msgid "Now tracking versions of this project."
-msgstr "Now tracking versions of this project."
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Nu"
 msgstr "Nu"
@@ -13279,10 +13230,6 @@ msgstr "Record identity"
 msgid "Recreate"
 msgstr "Recreate"
 
-#: src/app/vanished-file.ts
-msgid "Recreated {path}"
-msgstr "Recreated {path}"
-
 #: src/components/ui/color-picker.tsx
 msgid "Red"
 msgstr "Red"
@@ -14694,10 +14641,6 @@ msgstr "Saved to {path}"
 #: src/history/version-messages.ts
 msgid "Saved version"
 msgstr "Saved version"
-
-#: src/app/vanished-file.ts
-msgid "Saved your edits as {nextPath}"
-msgstr "Saved your edits as {nextPath}"
 
 #: src/app/vanished-file.ts
 msgid "Saved your edits to {written}"
@@ -19154,10 +19097,6 @@ msgstr "Version named."
 #: src/project/local-templates.tsx
 msgid "Version or year"
 msgstr "Version or year"
-
-#: src/history/use-git-versions.ts
-msgid "Version saved."
-msgstr "Version saved."
 
 #. placeholder {0}: props.position
 #: src/history/conflict-resolver.tsx

@@ -9,7 +9,6 @@ import { Button } from "../components/ui/button";
 import { buttonClassName } from "../components/ui/button-styles";
 import { CheckboxField } from "../components/ui/checkbox-field";
 import { InlineMessage } from "../components/ui/inline-message";
-import { notifySuccess } from "../telemetry/app-notify";
 import { InfinityLoader } from "../components/ui/activity-icons";
 import { EmptyState } from "../components/ui/empty-state";
 import { ResearchArt } from "../components/ui/research-art";
@@ -18,9 +17,6 @@ import { FluidHoverSurface } from "../components/ui/fluid-hover-surface";
 import { PanelHeader } from "../components/ui/panel-header";
 import { SearchField } from "../components/ui/search-field";
 import { ResizableDrawer } from "../components/ui/resizable-drawer";
-
-/** Notification source label for literature discovery. */
-const LITERATURE_SOURCE = "Literature";
 
 export type LiteratureHit = {
   source: "alphaxiv" | "openalex" | string;
@@ -224,14 +220,13 @@ export function LiteratureDiscoveryPanel(props: {
   };
 
   const importArxiv = (work: LiteratureHit, key: string) => {
-    // One import at a time: a second one is dropped, and was told "Imported".
+    // One import at a time: a second one is dropped.
     if (busyId) return;
     setBusyId(key);
     setError("");
     props.onImportArxiv(work.arxivId!)
       .then((imported) => {
         if (!imported) return;
-        notifySuccess(LITERATURE_SOURCE, t`Imported arXiv:${work.arxivId}`);
         setJustImported((current) => new Set(current).add(baseArxivId(work.arxivId!)));
       })
       .catch((reason) => setError(toMessage(reason)))

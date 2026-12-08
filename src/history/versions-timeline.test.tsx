@@ -185,8 +185,9 @@ describe("VersionsTimeline", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(invoke).toHaveBeenCalledWith("git_auto_commit", { message: "Before rebuttal", author: null }));
-    expect(await screen.findByText("Version saved.")).toBeInTheDocument();
-    expect(onVersionsChanged).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onVersionsChanged).toHaveBeenCalledTimes(1));
+    // The new entry in the timeline is the report; no toast repeats it.
+    expect(screen.queryByText("Version saved.")).toBeNull();
   });
 
   it("refreshes an open timeline when project files change", async () => {

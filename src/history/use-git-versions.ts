@@ -121,13 +121,15 @@ export function useGitVersions(props: {
   }, [load, props.projectRoot]);
 
   /** Run one logged action, then reload the timeline. */
-  const runAction = async (label: string, detail: string | undefined, action: () => Promise<string>) => {
+  /** `action` answers what to say, or null when the timeline itself shows what happened. */
+  const runAction = async (label: string, detail: string | undefined, action: () => Promise<string | null>) => {
     setBusy(true);
     const trace = logAction(t`Versions`, label, detail);
     try {
       const outcome = await action();
       await load();
-      trace.ok(outcome);
+      if (outcome === null) trace.finish("success");
+      else trace.ok(outcome);
       return true;
     } catch (reason) {
       trace.fail(reason);
@@ -152,13 +154,13 @@ export function useGitVersions(props: {
     },
     enableTracking: () => runAction(t`Start tracking versions`, undefined, async () => {
       await invoke<GitStatus>("git_init");
-      return t`Now tracking versions of this project.`;
+      return null;
     }),
     /** Save the working tree as a version named `label` (or the plain "Saved version"). */
     saveVersion: (label: string) => runAction(t`Save version`, label || undefined, async () => {
       const hash = await invoke<string | null>("git_auto_commit", { message: label || AUTO_COMMIT_MESSAGES.saved, author: null });
       if (hash) await callbacksRef.current.onVersionsChanged?.();
-      return hash ? t`Version saved.` : t`No changes since the last version.`;
+      return hash ? null : t`No changes since the last version.`;
     }),
     restoreFile: async (hash: string, path: string) => {
       const question = callbacksRef.current.overleafLinked
