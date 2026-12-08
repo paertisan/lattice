@@ -327,10 +327,11 @@ impl WindowMaterial {
 }
 
 thread_local! {
-    /// Each workspace window's vibrancy layer, made the first time it turns
-    /// translucent and then only shown or hidden. AppKit objects live on the
-    /// main thread, which is the only thread that touches this.
-    static MATERIAL_VIEWS: std::cell::RefCell<HashMap<String, objc2::rc::Retained<objc2_app_kit::NSVisualEffectView>>> =
+    /// Each workspace window's backing layer (glass or vibrancy, see
+    /// `macos_window_backing`), made the first time it turns translucent and
+    /// then only shown or hidden. AppKit objects live on the main thread,
+    /// which is the only thread that touches this.
+    static MATERIAL_VIEWS: std::cell::RefCell<HashMap<String, objc2::rc::Retained<objc2_app_kit::NSView>>> =
         std::cell::RefCell::new(HashMap::new());
 }
 
@@ -430,14 +431,11 @@ pub fn apply_window_material(
     backing
 }
 
-/// Show or hide the window's vibrancy layer, adding it below the web view
+/// Show or hide the window's backing layer, adding it below the web view
 /// the first time it is shown.
 fn show_material_view(ns_window: &NSWindow, label: &str, shown: bool) {
     use objc2::MainThreadMarker;
-    use objc2_app_kit::{
-        NSAutoresizingMaskOptions, NSVisualEffectBlendingMode, NSVisualEffectMaterial,
-        NSVisualEffectState, NSVisualEffectView, NSWindowOrderingMode,
-    };
+    use objc2_app_kit::NSWindowOrderingMode;
 
     let Some(mtm) = MainThreadMarker::new() else { return };
     MATERIAL_VIEWS.with_borrow_mut(|views| {
@@ -449,20 +447,13 @@ fn show_material_view(ns_window: &NSWindow, label: &str, shown: bool) {
             return;
         }
         let Some(content) = ns_window.contentView() else { return };
-        let view = NSVisualEffectView::initWithFrame(mtm.alloc(), content.bounds());
-        view.setMaterial(NSVisualEffectMaterial::UnderWindowBackground);
-        view.setBlendingMode(NSVisualEffectBlendingMode::BehindWindow);
-        view.setState(NSVisualEffectState::FollowsWindowActiveState);
-        view.setAutoresizingMask(
-            NSAutoresizingMaskOptions::ViewWidthSizable
-                | NSAutoresizingMaskOptions::ViewHeightSizable,
-        );
+        let view = crate::macos_window_backing::backing_view(mtm, content.bounds());
         content.addSubview_positioned_relativeTo(&view, NSWindowOrderingMode::Below, None);
         views.insert(label.to_owned(), view);
     });
 }
 
-/// Release a closed window's vibrancy layer.
+/// Release a closed window's backing layer.
 pub fn forget_window_material(window_label: &str) {
     MATERIAL_VIEWS.with_borrow_mut(|views| views.remove(window_label));
 }
