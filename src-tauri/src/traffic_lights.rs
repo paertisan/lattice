@@ -357,9 +357,9 @@ mod tests {
         );
         // The main and project windows (`workspace_window`) take the
         // activation click from the macOS title-bar helper.
-        let lib = include_str!("lib.rs");
+        let windows = include_str!("workspace_window.rs");
         let title_bar = include_str!("title_bar.rs");
         assert_eq!(title_bar.matches(".accept_first_mouse(true)").count(), 1);
-        assert!(lib.contains("let window = title_bar::overlay(builder).build()?;"));
+        assert!(windows.contains("let window = crate::title_bar::overlay(builder).build()?;"));
     }
 }

@@ -49,6 +49,7 @@ mod traffic_lights;
 mod window_labels;
 #[cfg(windows)]
 mod window_placement;
+mod workspace_window;
 #[cfg(target_os = "linux")]
 mod xlib_threads;
 
@@ -67,9 +68,10 @@ use lattice_core::{
 
 // Also the label Tauri gives the window declared in tauri.conf.json.
 use app_state::{AppState, MAIN_WINDOW_LABEL};
-use tauri::{AppHandle, Manager, Runtime, WebviewWindow, WebviewWindowBuilder};
+use tauri::{AppHandle, Manager, Runtime};
 pub(crate) use window_labels::is_workspace_window;
 use window_labels::window_state_tracks;
+pub(crate) use workspace_window::{show_desktop_window, workspace_window};
 
 /// Whether Lattice keeps running once its last window has closed. A Mac app
 /// outlives its windows until ⌘Q (the Dock icon opens a window again,
@@ -77,51 +79,6 @@ use window_labels::window_state_tracks;
 /// anywhere.
 fn keeps_running_without_windows(browser_resident: bool) -> bool {
     cfg!(target_os = "macos") || browser_resident
-}
-
-/// A desktop workspace window: the launch window (`center`) or a project
-/// window, which the window-state plugin places. The main window in
-/// tauri.conf.json has `create: false` so it gets this same constrained popup
-/// policy.
-fn workspace_window(app: &AppHandle, label: &str, center: bool) -> tauri::Result<WebviewWindow> {
-    let builder = WebviewWindowBuilder::new(app, label, tauri::WebviewUrl::default())
-        .title(app.package_info().name.as_str())
-        .inner_size(1440.0, 900.0)
-        .min_inner_size(640.0, 680.0)
-        .background_color(tauri::window::Color(0xF7, 0xF7, 0xF6, 0xFF))
-        .on_new_window(|url, _| {
-            if open_slide_presenter::is_presenter_url(&url) {
-                tauri::webview::NewWindowResponse::Allow
-            } else {
-                tauri::webview::NewWindowResponse::Deny
-            }
-        });
-    let builder = saved_downloads::report_saved(if center { builder.center() } else { builder });
-    let window = title_bar::overlay(builder).build()?;
-    #[cfg(windows)]
-    window_placement::keep_reachable(&window);
-    traffic_lights::install_traffic_light_alignment(&window);
-    macos_window::apply_window_material(&window, &macos_window::WindowMaterial::at_launch());
-    macos_window::render_at_display_refresh_rate(&window);
-    #[cfg(all(feature = "perf-lab", target_os = "macos"))]
-    perf_lab::tune_wkwebview(&window);
-    Ok(window)
-}
-
-pub(crate) fn show_desktop_window(app: &AppHandle) -> Result<(), String> {
-    #[cfg(target_os = "macos")]
-    app.set_activation_policy(tauri::ActivationPolicy::Regular)
-        .map_err(|error| format!("Could not show Lattice in the Dock: {error}"))?;
-    let window = match app.get_webview_window(MAIN_WINDOW_LABEL) {
-        Some(window) => {
-            window.show().map_err(|error| format!("Could not show the Lattice window: {error}"))?;
-            window
-        }
-        None => workspace_window(app, MAIN_WINDOW_LABEL, true)
-            .map_err(|error| format!("Could not create the Lattice window: {error}"))?,
-    };
-    let _ = window.set_focus();
-    Ok(())
 }
 
 fn shutdown_child_runtimes<R: Runtime>(app: &AppHandle<R>) {
