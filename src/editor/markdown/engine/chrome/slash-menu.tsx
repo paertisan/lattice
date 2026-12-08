@@ -1,7 +1,7 @@
 /**
  * The slash menu (spec R-CHR-1): `/` at the start of a line or after a space
- * opens a searchable, grouped list of insertions with a description of the
- * active one. Choosing an item removes the typed `/query`.
+ * opens a searchable, grouped list of insertions. Choosing an item removes
+ * the typed `/query`.
  *
  * Clean implementation for Lattice; spec: docs/visual-editor-spec.md.
  */
@@ -43,16 +43,6 @@ export function SlashMenu({ editor, store }: { editor: Editor; store: MenuStore<
           <>
             <span className="lx-md-menu-icon" aria-hidden="true"><Icon /></span>
             <span className="lx-md-menu-label">{active._(item.label)}</span>
-          </>
-        );
-      }}
-      preview={(item) => {
-        const Icon = item.icon;
-        return (
-          <>
-            <span className="lx-md-menu-preview-icon" aria-hidden="true"><Icon /></span>
-            <span className="lx-md-menu-preview-title">{active._(item.label)}</span>
-            <span className="lx-md-menu-preview-text">{active._(item.description)}</span>
           </>
         );
       }}

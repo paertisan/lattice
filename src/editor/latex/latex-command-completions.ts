@@ -24,59 +24,59 @@ import { VOCABULARY_COMMANDS, VOCABULARY_ENVIRONMENTS, type VocabularyEntry } fr
 type Entry = VocabularyEntry;
 
 const COMMANDS: Entry[] = [
-  { name: "\\documentclass", detail: msg`Choose the document class`, template: "\\documentclass{}" },
-  { name: "\\usepackage", detail: msg`Load a package`, template: "\\usepackage{}" },
-  { name: "\\begin", detail: msg`Start an environment`, template: "\\begin{}" },
-  { name: "\\end", detail: msg`End an environment`, template: "\\end{}" },
-  { name: "\\part", detail: msg`Part heading`, template: "\\part{}" },
-  { name: "\\chapter", detail: msg`Chapter heading`, template: "\\chapter{}" },
-  { name: "\\subparagraph", detail: msg`Subparagraph heading`, template: "\\subparagraph{}" },
-  { name: "\\title", detail: msg`Document title`, template: "\\title{}" },
-  { name: "\\author", detail: msg`Document authors`, template: "\\author{}" },
-  { name: "\\date", detail: msg`Document date`, template: "\\date{}" },
-  { name: "\\maketitle", detail: msg`Typeset the title block` },
-  { name: "\\tableofcontents", detail: msg`Table of contents` },
-  { name: "\\appendix", detail: msg`Start the appendices` },
+  { name: "\\documentclass", template: "\\documentclass{}" },
+  { name: "\\usepackage", template: "\\usepackage{}" },
+  { name: "\\begin", template: "\\begin{}" },
+  { name: "\\end", template: "\\end{}" },
+  { name: "\\part", template: "\\part{}" },
+  { name: "\\chapter", template: "\\chapter{}" },
+  { name: "\\subparagraph", template: "\\subparagraph{}" },
+  { name: "\\title", template: "\\title{}" },
+  { name: "\\author", template: "\\author{}" },
+  { name: "\\date", template: "\\date{}" },
+  { name: "\\maketitle" },
+  { name: "\\tableofcontents" },
+  { name: "\\appendix" },
   { name: "\\pageref", detail: msg`Page of a labeled item` },
   { name: "\\autoref", detail: msg`Reference with its type name`, package: "hyperref" },
   { name: "\\cref", detail: msg`Reference with its type name`, package: "cleveref" },
-  { name: "\\cite", detail: msg`Cite bibliography entries` },
+  { name: "\\cite" },
   { name: "\\citet", detail: msg`Textual citation`, package: "natbib" },
   { name: "\\parencite", detail: msg`Parenthetical citation`, package: "biblatex" },
   { name: "\\textcite", detail: msg`Textual citation`, package: "biblatex" },
-  { name: "\\caption", detail: msg`Caption of a figure or table`, template: "\\caption{}" },
+  { name: "\\caption", template: "\\caption{}" },
   { name: "\\centering", detail: msg`Center the rest of this group` },
-  { name: "\\item", detail: msg`List item` },
-  { name: "\\textit", detail: msg`Italic text`, template: "\\textit{}" },
+  { name: "\\item" },
+  { name: "\\textit", template: "\\textit{}" },
   { name: "\\texttt", detail: msg`Monospaced text`, template: "\\texttt{}" },
   { name: "\\textsc", detail: msg`Small capitals`, template: "\\textsc{}" },
   { name: "\\textsf", detail: msg`Sans-serif text`, template: "\\textsf{}" },
   { name: "\\textrm", detail: msg`Roman text`, template: "\\textrm{}" },
-  { name: "\\textcolor", detail: msg`Colored text`, template: "\\textcolor{}{}", package: "xcolor" },
-  { name: "\\url", detail: msg`Typeset a URL`, template: "\\url{}", package: "url" },
+  { name: "\\textcolor", template: "\\textcolor{}{}", package: "xcolor" },
+  { name: "\\url", template: "\\url{}", package: "url" },
   { name: "\\href", detail: msg`Hyperlink with text`, template: "\\href{}{}", package: "hyperref" },
-  { name: "\\newcommand", detail: msg`Define a command`, template: "\\newcommand{}{}" },
-  { name: "\\renewcommand", detail: msg`Redefine a command`, template: "\\renewcommand{}{}" },
-  { name: "\\newenvironment", detail: msg`Define an environment`, template: "\\newenvironment{}{}{}" },
-  { name: "\\newtheorem", detail: msg`Define a theorem-like environment`, template: "\\newtheorem{}{}" },
+  { name: "\\newcommand", template: "\\newcommand{}{}" },
+  { name: "\\renewcommand", template: "\\renewcommand{}{}" },
+  { name: "\\newenvironment", template: "\\newenvironment{}{}{}" },
+  { name: "\\newtheorem", template: "\\newtheorem{}{}" },
   { name: "\\bibliography", detail: msg`BibTeX bibliography files`, template: "\\bibliography{}" },
-  { name: "\\bibliographystyle", detail: msg`BibTeX bibliography style`, template: "\\bibliographystyle{}" },
+  { name: "\\bibliographystyle", template: "\\bibliographystyle{}" },
   { name: "\\addbibresource", detail: msg`biblatex bibliography file`, template: "\\addbibresource{}", package: "biblatex" },
-  { name: "\\printbibliography", detail: msg`Typeset the bibliography`, package: "biblatex" },
+  { name: "\\printbibliography", package: "biblatex" },
   { name: "\\hline", detail: msg`Horizontal rule in a table` },
-  { name: "\\toprule", detail: msg`Top table rule`, package: "booktabs" },
-  { name: "\\midrule", detail: msg`Middle table rule`, package: "booktabs" },
-  { name: "\\bottomrule", detail: msg`Bottom table rule`, package: "booktabs" },
+  { name: "\\toprule", package: "booktabs" },
+  { name: "\\midrule", package: "booktabs" },
+  { name: "\\bottomrule", package: "booktabs" },
   { name: "\\multicolumn", detail: msg`Cell spanning columns`, template: "\\multicolumn{}{}{}" },
-  { name: "\\vspace", detail: msg`Vertical space`, template: "\\vspace{}" },
-  { name: "\\hspace", detail: msg`Horizontal space`, template: "\\hspace{}" },
-  { name: "\\newpage", detail: msg`Start a new page` },
+  { name: "\\vspace", template: "\\vspace{}" },
+  { name: "\\hspace", template: "\\hspace{}" },
+  { name: "\\newpage" },
   { name: "\\clearpage", detail: msg`Flush floats and start a new page` },
-  { name: "\\noindent", detail: msg`No indent for this paragraph` },
+  { name: "\\noindent" },
   { name: "\\linewidth", detail: msg`Width of the current line` },
   { name: "\\textwidth", detail: msg`Width of the text block` },
-  { name: "\\today", detail: msg`Today's date` },
-  { name: "\\LaTeX", detail: msg`The LaTeX logo` },
+  { name: "\\today" },
+  { name: "\\LaTeX" },
   { name: "\\ldots", detail: msg`Ellipsis` },
   { name: "\\left", detail: msg`Sized opening delimiter`, math: true },
   { name: "\\right", detail: msg`Sized closing delimiter`, math: true },
@@ -95,7 +95,7 @@ const COMMANDS: Entry[] = [
 ];
 
 const ENVIRONMENTS: Entry[] = [
-  { name: "document", detail: msg`The document body` },
+  { name: "document" },
   // eslint-disable-next-line lingui/no-unlocalized-strings -- LaTeX environment name
   { name: "figure*", detail: msg`Full-width floating figure` },
   // eslint-disable-next-line lingui/no-unlocalized-strings -- LaTeX environment name
@@ -103,11 +103,11 @@ const ENVIRONMENTS: Entry[] = [
   { name: "tabular", detail: msg`Table body` },
   { name: "quotation", detail: msg`Long quotation` },
   { name: "split", detail: msg`Split one equation`, package: "amsmath" },
-  { name: "matrix", detail: msg`Matrix`, package: "amsmath" },
+  { name: "matrix", package: "amsmath" },
   { name: "array", detail: msg`Math array` },
-  { name: "lemma", detail: msg`Lemma` },
-  { name: "definition", detail: msg`Definition` },
-  { name: "tikzpicture", detail: msg`TikZ drawing`, package: "tikz" },
+  { name: "lemma" },
+  { name: "definition" },
+  { name: "tikzpicture", package: "tikz" },
   { name: "frame", detail: msg`Beamer slide`, package: "beamer" },
   { name: "thebibliography", detail: msg`Hand-written bibliography` },
   { name: "minted", detail: msg`Highlighted code`, package: "minted" },
@@ -132,9 +132,10 @@ function vocabulary() {
 
 const { commands: COMMAND_INDEX, environments: ENVIRONMENT_INDEX } = vocabulary();
 
+/** What the list and the hover say beside the name: its meaning, the package it needs, both, or nothing. */
 const detailOf = (entry: Entry) => {
-  const detail = i18n._(entry.detail);
-  return entry.package ? `${detail} (${entry.package})` : detail;
+  const detail = entry.detail && i18n._(entry.detail);
+  return detail && entry.package ? `${detail} (${entry.package})` : detail ?? entry.package;
 };
 
 /** Insert `text` for a picked completion, placing the caret at `caret` and marking it as a completion. */
@@ -239,7 +240,9 @@ function wordAt(state: EditorState, pos: number): { from: number; to: number; en
 /** Hover card for a built-in command or environment; TexLab's own answer takes precedence. */
 export function latexCommandHover(state: EditorState, pos: number) {
   const hit = wordAt(state, pos);
-  if (!hit) return null;
+  const detail = hit && detailOf(hit.entry);
+  // A name that says it all gets no card.
+  if (!hit || !detail) return null;
   return {
     pos: hit.from,
     end: hit.to,
@@ -247,7 +250,7 @@ export function latexCommandHover(state: EditorState, pos: number) {
     create(view: EditorView) {
       const dom = document.createElement("div");
       dom.className = "texlab-hover-card";
-      dom.textContent = `${hit.entry.name}\n${detailOf(hit.entry)}`;
+      dom.textContent = `${hit.entry.name}\n${detail}`;
       return { dom, getCoords: hoverAnchor(view, pos) };
     },
   };

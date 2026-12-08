@@ -109,8 +109,6 @@ describe("slash menu (R-CHR-1, §12)", () => {
       "代码块", "表格", "分隔线", "脚注", "表情", "句中公式", "链接", "提示框", "折叠块", "公式", "流程图", "图片",
     ]);
     for (const group of ["基础", "插入", "组件", "图片和媒体"]) expect(within(menu).getByText(group)).toBeInTheDocument();
-    fireEvent.mouseEnter(within(menu).getByRole("option", { name: "二级标题" }));
-    await waitFor(() => expect(document.querySelector(".lx-md-menu-preview")).toHaveTextContent("中标题"));
   });
 
   it("shares one active option between hover and arrows, and drops the combobox relationships with no match", async () => {
@@ -119,7 +117,8 @@ describe("slash menu (R-CHR-1, §12)", () => {
     const option = (name: RegExp) => within(menu).getByRole("option", { name });
     fireEvent.mouseEnter(option(/Heading 2/));
     await waitFor(() => expect(option(/Heading 2/)).toHaveAttribute("aria-selected", "true"));
-    expect(document.querySelector(".lx-md-menu-preview")).toHaveTextContent("Medium section heading.");
+    // The label says what an item is; no panel describes it again.
+    expect(document.querySelector(".lx-md-menu-preview")).toBeNull();
     expect(surface()).toHaveAttribute("aria-activedescendant", option(/Heading 2/).id);
     fireEvent.keyDown(surface(), { key: "ArrowDown" });
     await waitFor(() => expect(option(/Heading 3/)).toHaveAttribute("aria-selected", "true"));
