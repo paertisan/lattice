@@ -145,6 +145,8 @@ export const LITERALS: Readonly<Record<string, string>> = {
   S: "§", P: "¶", copyright: "©", textcopyright: "©", textregistered: "®", texttrademark: "™", pounds: "£",
   euro: "€", ss: "ß", o: "ø", O: "Ø", ae: "æ", AE: "Æ", oe: "œ", OE: "Œ", aa: "å", AA: "Å", l: "ł", L: "Ł",
   i: "ı", j: "ȷ", LaTeX: "LaTeX", TeX: "TeX", LaTeXe: "LaTeX 2ε", BibTeX: "BibTeX",
+  // Accidentals in running text (musicography, and semantic-markup's short names): `B\fl{}`, `F\sh{}`.
+  fl: "♭", sh: "♯", na: "♮", musFlat: "♭", musSharp: "♯", musNatural: "♮", musDoubleFlat: "𝄫", musDoubleSharp: "𝄪",
   "@": "",
 };
 

@@ -66,6 +66,13 @@ describe("scanConstructs", () => {
     ]);
   });
 
+  it("prints the accidentals a music paper writes in its prose", () => {
+    const text = "A\\fl{} below D\\sh{}, then C\\na and B\\musDoubleFlat{}";
+    expect(only(text, "symbol").map((symbol) => [text.slice(symbol.from, symbol.to), symbol.text])).toEqual([
+      ["\\fl{}", "♭"], ["\\sh{}", "♯"], ["\\na", "♮"], ["\\musDoubleFlat{}", "𝄫"],
+    ]);
+  });
+
   it("leaves a line break and unknown commands as source", () => {
     expect(scan("a \\\\ b \\foo[bar]{baz} \\newline")).toEqual([]);
   });
