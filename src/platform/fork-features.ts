@@ -30,7 +30,7 @@ export const FORK_FEATURES = {
   // Kept. Each is wired all the same: its line hides it everywhere.
   /** The AI Agent: its panel, its commands and its seven Settings pages. The runtime still serves the Git panel. */
   agent: true,
-  /** Literature discovery and the Literature services Settings page. Not decided yet. */
+  /** Literature discovery and the Literature services Settings page. */
   literature: true,
 } as const satisfies Record<string, boolean>;
 
