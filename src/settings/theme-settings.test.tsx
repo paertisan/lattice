@@ -52,7 +52,8 @@ function renderGroup(patch: Partial<AppearanceSettings> = {}) {
 const palette = async () => within(await screen.findByRole("radiogroup", { name: "Palette" }));
 
 it("lists Lattice's own palette and every theme, and choosing one takes its accent over the default", async () => {
-  const setAppearance = renderGroup();
+  // Graphite is upstream's default and the accent that gives way; this fork starts on blue, which stays.
+  const setAppearance = renderGroup({ accent: "graphite" });
   const tiles = await palette();
   expect(tiles.getAllByRole("radio").map((tile) => tile.getAttribute("aria-label"))).toEqual(["Lattice", "Rosé Pine", "Mine"]);
   expect(tiles.getByRole("radio", { name: "Lattice" })).toBeChecked();
