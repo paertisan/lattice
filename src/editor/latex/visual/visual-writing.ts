@@ -3,7 +3,8 @@
  * page, where the stylesheet beside this file sets the type:
  *
  * - Sentence focus: the sentence the caret is in keeps its ink, a mark the
- *   stylesheet reads; everything else on the page goes quiet.
+ *   stylesheet reads; everything else on the page goes quiet. A caret that
+ *   moves into another sentence eases the ink across; typing never does.
  * - Typewriter scrolling: the line being written stays in the middle of the
  *   pane, gliding there on the same critically damped spring as the Markdown
  *   editor's typewriter mode (markdown/engine/typewriter.ts, whose few lines
@@ -17,6 +18,7 @@
 import { Prec, StateEffect, StateField, type EditorState, type Extension } from "@codemirror/state";
 import { Decoration, EditorView, ViewPlugin, showPanel, type DecorationSet, type Panel, type ViewUpdate } from "@codemirror/view";
 import { msg } from "@lingui/core/macro";
+import { spring } from "../../../components/ui/motion-values";
 import { i18n } from "../../../i18n";
 import { latexVisualDataChanged } from "../latex-visual-switch";
 import { subscribeWritingMode, writingMode } from "../latex-writing-mode";
@@ -28,10 +30,31 @@ import "./latex-writing.css";
 /** Writing mode turned on or off in this window. */
 const writingChanged = StateEffect.define<boolean>();
 
-type WritingState = { on: boolean; sentence: DecorationSet };
+/**
+ * The marks of a sentence the caret just moved into have been on the page
+ * for the length of their ease: they settle to the plain mark, which has no
+ * transition, so nothing that redraws the line later (typing, a figure
+ * arriving) can start the ease again.
+ */
+const inkSettled = StateEffect.define<null>();
+
+type Range = { from: number; to: number };
+type WritingState = {
+  on: boolean;
+  sentence: DecorationSet;
+  /** The sentence in ink. */
+  range: Range | null;
+  /** The ink is easing from one sentence to another (`inkSettled` ends it). */
+  easing: boolean;
+};
 
 // Inclusive, so the mark also wraps a note's number drawn at the sentence's very end.
 const now = Decoration.mark({ class: "lx-write-now", inclusive: true });
+/** The sentence the caret moved into, while its ink eases in, and the one it left, while its ink eases out (latex-writing.css). */
+const arriving = Decoration.mark({ class: "lx-write-now lx-write-in", inclusive: true });
+const leaving = Decoration.mark({ class: "lx-write-was", inclusive: true });
+/** How long the easing marks stay: the moderate tier, which the stylesheet runs them on, and a frame or two. */
+const INK_EASE_MS = spring.moderate.duration * 1000 + 40;
 
 /** How many lines a paragraph is read through, each way from the caret. */
 const PARAGRAPH_REACH = 60;
@@ -60,27 +83,47 @@ function paragraphAround(state: EditorState, position: number): { from: number; 
   return { from: first.from, to: last.to };
 }
 
-/** The mark over the sentence the caret is in; none in the folded preamble or on a blank line. */
-function sentenceMark(state: EditorState): DecorationSet {
+/** The sentence the caret is in; none in the folded preamble or on a blank line. */
+function sentenceRange(state: EditorState): Range | null {
   const { head } = state.selection.main;
   const preamble = preambleOf(state);
-  if (preamble && head <= preamble.to) return Decoration.none;
+  if (preamble && head <= preamble.to) return null;
   const paragraph = paragraphAround(state, head);
-  if (!paragraph) return Decoration.none;
+  if (!paragraph) return null;
   const sentence = sentenceAt(state.sliceDoc(paragraph.from, paragraph.to), head - paragraph.from);
-  return sentence ? Decoration.set([now.range(paragraph.from + sentence.from, paragraph.from + sentence.to)]) : Decoration.none;
+  return sentence && sentence.to > sentence.from ? { from: paragraph.from + sentence.from, to: paragraph.from + sentence.to } : null;
+}
+
+const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const sameRange = (a: Range | null, b: Range | null) => a === b || (a !== null && b !== null && a.from === b.from && a.to === b.to);
+
+/** The sentence at rest: its mark alone, which nothing eases. */
+function resting(on: boolean, state: EditorState): WritingState {
+  const range = on ? sentenceRange(state) : null;
+  return { on, range, easing: false, sentence: range ? Decoration.set([now.range(range.from, range.to)]) : Decoration.none };
 }
 
 const writing = StateField.define<WritingState>({
-  create(state) {
-    const on = writingMode();
-    return { on, sentence: on ? sentenceMark(state) : Decoration.none };
-  },
+  create: (state) => resting(writingMode(), state),
   update(value, transaction) {
     let { on } = value;
-    for (const effect of transaction.effects) if (effect.is(writingChanged)) on = effect.value;
-    if (on === value.on && !transaction.docChanged && !transaction.selection) return value;
-    return { on, sentence: on ? sentenceMark(transaction.state) : Decoration.none };
+    let settled = false;
+    for (const effect of transaction.effects) {
+      if (effect.is(writingChanged)) on = effect.value;
+      else if (effect.is(inkSettled)) settled = true;
+    }
+    if (on === value.on && !transaction.docChanged && !transaction.selection && !(settled && value.easing)) return value;
+    // Typing, the mode itself changing, or an ease that has run its length: the sentence as it rests.
+    if (!on || !value.on || transaction.docChanged || settled) return resting(on, transaction.state);
+    // The caret moved and nothing was typed, so the old positions still stand.
+    const range = sentenceRange(transaction.state);
+    if (sameRange(range, value.range)) return value;
+    if (reducedMotion()) return resting(on, transaction.state);
+    const marks = [];
+    if (value.range) marks.push(leaving.range(value.range.from, value.range.to));
+    if (range) marks.push(arriving.range(range.from, range.to));
+    return { on, range, easing: true, sentence: Decoration.set(marks, true) };
   },
   provide: (self) => [
     // After the page's own decorations: a mark wraps the widgets (symbols, chips, a note's number) of the
@@ -105,8 +148,6 @@ function glideStep({ position, velocity }: Glide, target: number, dt: number): G
   const slope = velocity + STIFFNESS * offset;
   return { position: target + (offset + slope * dt) * decay, velocity: (velocity - STIFFNESS * slope * dt) * decay };
 }
-
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 class TypewriterView {
   private pressed = false;
@@ -142,6 +183,8 @@ class TypewriterView {
   };
 
   private destroyed = false;
+  /** Ends the ease of the ink between two sentences (see `inkSettled`). */
+  private inkTimer = 0;
 
   constructor(private readonly view: EditorView) {
     this.unsubscribe = subscribeWritingMode(() => {
@@ -158,6 +201,16 @@ class TypewriterView {
   }
 
   update(update: ViewUpdate) {
+    const ink = update.state.field(writing);
+    if (ink !== update.startState.field(writing)) {
+      // Each move starts the wait again, so a caret running through sentences settles once, where it stops.
+      window.clearTimeout(this.inkTimer);
+      if (ink.easing) {
+        this.inkTimer = window.setTimeout(() => {
+          if (!this.destroyed) this.view.dispatch({ effects: inkSettled.of(null) });
+        }, INK_EASE_MS);
+      }
+    }
     const on = isWriting(update.state);
     if (!on) {
       this.stop();
@@ -229,6 +282,7 @@ class TypewriterView {
 
   destroy() {
     this.destroyed = true;
+    window.clearTimeout(this.inkTimer);
     this.stop();
     this.unsubscribe();
     this.view.scrollDOM.removeEventListener("wheel", this.wheel);

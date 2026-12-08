@@ -709,7 +709,7 @@ button.checklist-row:hover { background: var(--control-hover-surface); }
   border-radius: var(--radius-control);
   background: var(--control-active-soft);
   opacity: 0;
-  animation: settings-row-reveal 1.6s ease;
+  animation: settings-row-reveal var(--motion-linger);
   pointer-events: none;
 }
 @keyframes settings-row-reveal {

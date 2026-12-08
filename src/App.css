@@ -5,4 +5,5 @@
 @import "./styles/editor-workspace.css";
 @import "./styles/workspace-panels.css";
 @import "./styles/dialogs.css";
+@import "./styles/view-transitions.css";
 @import "./styles/adaptive-feedback.css";

@@ -39,6 +39,10 @@
  * the build if one reappears. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  /* The universal rule above does not reach a view transition's pictures.
+     lib/view-transition.ts starts none under reduced motion; if one runs
+     anyway, its overlay is not drawn, so the page shows as it now is. */
+  ::view-transition { display: none; }
   .paper-import-track > span::after, .welcome-content > :not(.busy-label) { animation: none; }
   .overleaf-channel-connecting::before, .overleaf-channel-dot { animation: none; }
   .paper-import-track > span { transition: none; }

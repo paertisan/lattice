@@ -14,6 +14,7 @@
  * marks the document root (`data-writing`), which is what the stylesheets
  * read, so the shell that draws focus mode imports nothing for it.
  */
+import { viewTransition } from "../../lib/view-transition";
 import type { TrellisController } from "../../trellis/trellis-controller";
 import { chooseLatexView, latexView } from "./latex-view-choice";
 
@@ -31,8 +32,18 @@ export function subscribeWritingMode(listener: () => void): () => void {
   return () => void listeners.delete(listener);
 }
 
-/** Enter or leave writing mode. */
+/**
+ * Enter or leave writing mode. Everything it changes at once (the layout,
+ * Visual for Source, the face, the quiet ink, the status bar) crosses over
+ * as one view transition, so the switch lands a frame after it is thrown;
+ * focus mode ending is already inside one, and takes writing mode with it
+ * there and then.
+ */
 export function setWritingMode(controller: TrellisController, next: boolean): void {
+  void viewTransition(() => applyWritingMode(controller, next), "layout");
+}
+
+function applyWritingMode(controller: TrellisController, next: boolean): void {
   if (next === on) return;
   on = next;
   if (next) {
@@ -45,7 +56,7 @@ export function setWritingMode(controller: TrellisController, next: boolean): vo
     const unsubscribe = controller.ui.subscribe(() => {
       const { focus } = controller.ui.get();
       if (focus) entered = true;
-      else if (entered) setWritingMode(controller, false);
+      else if (entered) applyWritingMode(controller, false);
     });
     restore = () => {
       unsubscribe();

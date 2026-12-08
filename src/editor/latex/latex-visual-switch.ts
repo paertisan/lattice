@@ -8,7 +8,8 @@
  * the transaction carries no change, so nothing reaches a save or sync.
  */
 import { Compartment, Facet, StateEffect, type EditorState, type Extension } from "@codemirror/state";
-import { ViewPlugin, type EditorView } from "@codemirror/view";
+import { EditorView, ViewPlugin } from "@codemirror/view";
+import { viewTransition } from "../../lib/view-transition";
 import { latexView, subscribeLatexView } from "./latex-view-choice";
 import type { LatexEditorLiveData } from "./latex-editor";
 import type { DefinitionTarget } from "./latex-text";
@@ -76,11 +77,12 @@ export function latexVisualSlot(host: LatexVisualHost): Extension {
   return [compartment.of([]), ViewPlugin.define((view) => {
     let destroyed = false;
     const wantsVisual = () => latexView() === "visual";
-    const apply = () => queueMicrotask(() => {
-      if (!destroyed) setLatexVisual(view, wantsVisual(), host, () => !destroyed && wantsVisual());
+    // A view being built takes the choice as it stands, with no motion; a choice the writer changes crosses over.
+    const apply = (changed: boolean) => queueMicrotask(() => {
+      if (!destroyed) setLatexVisual(view, wantsVisual(), host, () => !destroyed && wantsVisual(), changed);
     });
-    const unsubscribe = subscribeLatexView(apply);
-    apply();
+    const unsubscribe = subscribeLatexView(() => apply(true));
+    apply(false);
     return {
       destroy() {
         destroyed = true;
@@ -103,19 +105,57 @@ export function isLatexVisual(state: EditorState): boolean {
 }
 
 /**
+ * Where the caret's line sits in the pane, as the scroll that puts it back
+ * there: every line changes height between Source and Visual, and the line
+ * being written is the one that must not move. Null when the caret is off
+ * screen, where the editor keeps its own place (the top line it shows).
+ */
+function caretLineHold(view: EditorView): StateEffect<unknown> | null {
+  const { head } = view.state.selection.main;
+  const caret = view.coordsAtPos(head);
+  if (!caret) return null;
+  const pane = view.scrollDOM.getBoundingClientRect();
+  if (caret.bottom < pane.top || caret.top > pane.bottom) return null;
+  return EditorView.scrollIntoView(head, { y: "start", yMargin: Math.max(0, caret.top - pane.top) });
+}
+
+/**
+ * Fill or empty the slot of a view already on screen: the page crosses over
+ * on the moderate tier (lib/view-transition.ts; every open .tex file follows
+ * the one choice, and they share one transition), with the caret's line held
+ * where it was. `content` is asked when the transition runs, a frame later, and answers
+ * null when the view closed or the choice changed meanwhile.
+ */
+function reconfigure(view: EditorView, content: () => Extension | null, animate: boolean): void {
+  // A view being built or not on screen (a document that opens in Visual, a hibernated one) has nothing to cross over from.
+  if (!animate || !view.dom.isConnected || !view.scrollDOM.clientHeight) {
+    const next = content();
+    if (next) view.dispatch({ effects: compartment.reconfigure(next) });
+    return;
+  }
+  void viewTransition(() => {
+    const next = content();
+    if (!next) return;
+    const hold = caretLineHold(view);
+    view.dispatch({ effects: hold ? [compartment.reconfigure(next), hold] : compartment.reconfigure(next) });
+  });
+}
+
+/**
  * Put `view` in Visual mode or back in Source. The first switch to Visual
  * waits for its module; a switch made meanwhile (back to Source, or the view
  * closing) wins, as `current` decides at arrival.
  */
-function setLatexVisual(view: EditorView, visual: boolean, host: LatexVisualHost, current: () => boolean): void {
+function setLatexVisual(view: EditorView, visual: boolean, host: LatexVisualHost, current: () => boolean, animate: boolean): void {
   if (!visual) {
-    if (isLatexVisual(view.state)) view.dispatch({ effects: compartment.reconfigure([]) });
+    // `current` is also false once the view is destroyed, so the choice itself is what empties the slot.
+    if (isLatexVisual(view.state)) reconfigure(view, () => (latexView() !== "visual" && isLatexVisual(view.state) ? [] : null), animate);
     return;
   }
   if (isLatexVisual(view.state)) return;
   const apply = (module: VisualModule) => {
     if (!current() || isLatexVisual(view.state)) return;
-    view.dispatch({ effects: compartment.reconfigure(module.latexVisual(host)) });
+    reconfigure(view, () => (current() && !isLatexVisual(view.state) ? module.latexVisual(host) : null), animate);
   };
   if (loaded) apply(loaded);
   else void loadVisual().then(apply, () => {});

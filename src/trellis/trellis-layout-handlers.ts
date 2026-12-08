@@ -14,6 +14,8 @@ import {
 } from "./trellis-layout";
 import { rememberWorkflowDocument, workflowDocument } from "./workflow-document";
 import { notifyInfo } from "../telemetry/app-notify";
+import { inViewTransition, viewTransition } from "../lib/view-transition";
+import { installLayoutTransition } from "./layout-transition";
 import { arrangementOf, layoutShape } from "./trellis-workspaces";
 
 function findPanel(node: LayoutNode, id: string): PanelNode | null {
@@ -63,6 +65,11 @@ export function installLayoutHandlers({
   controller, resettingRef, presetRef, focusRef, workspaceRef, placesRef, resetUndo, pendingReset, resetGeneration,
   flushSave, onDocumentChange, ownLayout, withdrawUndo, resetFailed, resetToast,
 }: LayoutHandlerState): () => void {
+  // Inside a view transition (a switch the writer asked for, see
+  // layout-transition.ts) the new arrangement is set whole: the dissolve is
+  // the motion, and Trellis's own glide of the panels both layouts share
+  // would still be travelling when it ends. Anywhere else Trellis animates.
+  const settled = () => ({ animate: !inViewTransition() });
   const resetAfterSave = async (handle: WorkspaceHandle) => {
     const generation = resetGeneration.current;
     const saved = !controller.bridge || await controller.bridge.save();
@@ -75,6 +82,12 @@ export function installLayoutHandlers({
       controller.bridge?.notify(resetFailed);
       return;
     }
+    // The reset dissolves in, a frame later: the same questions are asked again then.
+    await viewTransition(() => {
+      if (controller.ws === handle && resetGeneration.current === generation) applyReset(handle);
+    }, "layout");
+  };
+  const applyReset = (handle: WorkspaceHandle) => {
     // Read after the save: the arrangement and the focus as they are now.
     const snapshot = handle.getSnapshot();
     const before = { document: snapshot.document, preset: presetRef.current, focusMode: focusRef.current, focused: snapshot.focusedView };
@@ -85,7 +98,7 @@ export function installLayoutHandlers({
       // The default with its document panel between the navigators and the
       // PDF: the open documents fill it, and with none open it stays as an
       // empty one, where the next document opens.
-      handle.setDocument(arrangementOf(defaultLayout()));
+      handle.setDocument(arrangementOf(defaultLayout()), settled());
     } finally {
       resettingRef.current = false;
     }
@@ -98,7 +111,7 @@ export function installLayoutHandlers({
     // Undo: the layout from before, reconciled with what is open now
     // (undoReset), back in the preset it was in, with the writer's view
     // focused again if it is still on screen.
-    const restore = () => {
+    const restore = () => void viewTransition(() => {
       if (resetUndo.current !== undo || controller.ws !== handle) return;
       resetUndo.current = null;
       const { activeKey, openTabs } = controller.app.get();
@@ -108,7 +121,7 @@ export function installLayoutHandlers({
       presetRef.current = undo.preset;
       focusRef.current = undo.focusMode;
       try {
-        handle.setDocument(next);
+        handle.setDocument(next, settled());
       } finally {
         resettingRef.current = false;
       }
@@ -116,7 +129,7 @@ export function installLayoutHandlers({
       controller.resync();
       const focused = undo.focused ? handle.view(undo.focused) : null;
       if (focused && focused.placement !== "hidden") handle.focus(focused.id);
-    };
+    }, "layout");
     notifyInfo(resetToast.source, resetToast.title, {
       dedupeKey: RESET_UNDO_TOAST,
       primaryAction: { label: resetToast.undo, onClick: restore },
@@ -141,7 +154,7 @@ export function installLayoutHandlers({
     controller.beginSwitch();
     resettingRef.current = true;
     try {
-      handle.setDocument(next);
+      handle.setDocument(next, settled());
     } finally {
       resettingRef.current = false;
     }
@@ -172,7 +185,7 @@ export function installLayoutHandlers({
     controller.beginSwitch();
     resettingRef.current = true;
     try {
-      handle.setDocument(next);
+      handle.setDocument(next, settled());
     } finally {
       resettingRef.current = false;
     }
@@ -181,7 +194,8 @@ export function installLayoutHandlers({
     controller.ui.set({ workspace: id, preset: null, focus: false, focusPdf: false });
     controller.resync();
   };
-  return controller.installHandlers({
+  const uninstallTransition = installLayoutTransition((update) => void viewTransition(update, "layout"));
+  const uninstallHandlers = controller.installHandlers({
     reset: () => {
       const handle = controller.ws;
       if (!handle) return Promise.resolve();
@@ -302,4 +316,8 @@ export function installLayoutHandlers({
       if (activeKey) controller.focusDocument(activeKey);
     },
   });
+  return () => {
+    uninstallTransition();
+    uninstallHandlers();
+  };
 }

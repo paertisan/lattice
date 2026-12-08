@@ -1,0 +1,34 @@
+/* A change of the whole picture as a same-document View Transition
+   (lib/view-transition.ts): the page as it was dissolves into the page as it
+   is. The root is the only group, so what did not change stands still.
+
+   The two pictures take one tier whole, the same duration and curve, so
+   their opacities always sum to one under the browser's plus-lighter blend:
+   an exit tier on the old picture alone would dim everything that stayed
+   put for a moment. `data-view-transition` on the root names what changes:
+   a panel's view (moderate), the window's layout (slow), or a panel
+   leaving (the slow tier's exit, below).
+
+   The overlay takes no pointer: the page under it is already the new one and
+   stays live, so a click or a keystroke during the dissolve lands.
+   Reduced motion never starts one (the helper runs the change at once), and
+   adaptive-feedback.css stills the pictures as well. */
+::view-transition { pointer-events: none; }
+/* The root never changes size, and the browser's own group animation (250ms)
+   would hold the pictures on screen past the tier's end. */
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root) { animation: view-transition-out var(--motion-moderate) both; }
+::view-transition-new(root) { animation: view-transition-in var(--motion-moderate) both; }
+:root[data-view-transition="layout"]::view-transition-old(root) { animation: view-transition-out var(--motion-slow) both; }
+:root[data-view-transition="layout"]::view-transition-new(root) { animation: view-transition-in var(--motion-slow) both; }
+/* A panel leaving (trellis-panel-views.tsx) is the only picture, in two
+   parts, its frame and the view in it: they fade where they stood, over the
+   page as it now is, which shows from the first frame so its panels are
+   never drawn twice while they move into the room. */
+:root[data-view-transition="leave"]::view-transition-old(root) { display: none; }
+:root[data-view-transition="leave"]::view-transition-new(root) { animation: none; }
+::view-transition-group(trellis-leaving), ::view-transition-group(trellis-leaving-view) { animation: none; }
+::view-transition-old(trellis-leaving), ::view-transition-old(trellis-leaving-view) { animation: view-transition-out var(--motion-slow-exit) both; }
+::view-transition-new(trellis-leaving), ::view-transition-new(trellis-leaving-view) { display: none; }
+@keyframes view-transition-out { to { opacity: 0; } }
+@keyframes view-transition-in { from { opacity: 0; } }

@@ -76,6 +76,36 @@ describe("writing mode", () => {
     expect(view.contentDOM.querySelector(".lx-tex-note-mark")).toBeNull();
   });
 
+  it("eases the ink across when the caret moves to another sentence, and never under typing", async () => {
+    const trellis = controller();
+    const doc = `${PREAMBLE}One starts. Two follows. Three ends.\n\\end{document}\n`;
+    const view = await visualView(doc, doc.indexOf("One") + 1);
+    setWritingMode(trellis, true);
+    await settle();
+    const marked = (selector: string) => [...view.contentDOM.querySelectorAll(selector)].map((mark) => mark.textContent?.trim());
+    // The sentence the mode opens on rests in ink: nothing eased it there.
+    expect(marked(".lx-write-now")).toEqual(["One starts."]);
+    expect(marked(".lx-write-in, .lx-write-was")).toEqual([]);
+    view.dispatch({ selection: { anchor: doc.indexOf("Two") + 1 } });
+    expect(marked(".lx-write-in")).toEqual(["Two follows."]);
+    expect(marked(".lx-write-was")).toEqual(["One starts."]);
+    // A caret moving inside the sentence leaves its marks alone, so the ease is not started again.
+    const arriving = view.contentDOM.querySelector(".lx-write-in");
+    view.dispatch({ selection: { anchor: doc.indexOf("Two") + 3 } });
+    expect(view.contentDOM.querySelector(".lx-write-in")).toBe(arriving);
+    // Typing is always in full ink: the marks settle at once.
+    view.dispatch({ changes: { from: doc.indexOf("Two") + 3, insert: "x" }, selection: { anchor: doc.indexOf("Two") + 4 } });
+    expect(marked(".lx-write-in, .lx-write-was")).toEqual([]);
+    expect(marked(".lx-write-now")).toEqual(["Twox follows."]);
+    // Left alone, an ease ends by itself once it has run.
+    view.dispatch({ selection: { anchor: doc.indexOf("Three") + 1 } });
+    expect(marked(".lx-write-in")).toEqual(["Three ends."]);
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(marked(".lx-write-in, .lx-write-was")).toEqual([]);
+    expect(marked(".lx-write-now")).toEqual(["Three ends."]);
+    setWritingMode(trellis, false);
+  });
+
   it("leaves citations as they print where the style puts them in the text", async () => {
     const trellis = controller();
     const doc = "\\documentclass{article}\n\\usepackage[authordate]{biblatex-chicago}\n\\begin{document}\nOne cites.\\autocite{kerman1980} Two.\n\\end{document}\n";

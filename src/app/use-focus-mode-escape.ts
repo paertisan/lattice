@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { switchLayout } from "../trellis/layout-transition";
 import type { TrellisController } from "../trellis/trellis-controller";
 import { FOCUS_MODE_EXIT_KEY } from "../trellis/trellis-keymap";
 
@@ -31,7 +32,7 @@ export function useFocusModeEscape(trellis: TrellisController) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (event.target instanceof Element && event.target.closest(".cm-vimMode")) return;
       event.preventDefault();
-      trellis.setFocus(false);
+      switchLayout(() => trellis.setFocus(false));
     };
     window.addEventListener("keydown", onCapture, true);
     window.addEventListener("keydown", onKeyDown);
