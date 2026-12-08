@@ -97,9 +97,11 @@ export function AgentEnvironmentSettings(props: { runtime: SynaraRuntimeInfo }) 
       <SettingsGroup data-setting="agent-restart">
         <SettingsRow
           label={t`Agent service`}
-          description={report?.running && (report.stale
-            ? t`The running agent started with different values. Restarting it stops any running turns.`
-            : t`Restarting the agent stops any running turns.`)}
+          description={report && (!report.running
+            ? t`Not running`
+            : report.stale
+              ? t`The running agent started with different values. Restarting it stops any running turns.`
+              : t`Restarting the agent stops any running turns.`)}
         >
           {(state.reading || state.restarting) && <InfinityLoader size={14} />}
           {report?.running && (

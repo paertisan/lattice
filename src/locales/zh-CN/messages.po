@@ -10860,6 +10860,7 @@ msgstr "无"
 
 #: src/project/local-templates.tsx
 #: src/project/submission-review.tsx
+#: src/settings/grammar-settings.tsx
 msgid "None"
 msgstr "无"
 
@@ -10977,6 +10978,10 @@ msgstr "未到达"
 #: src/plugins/plugin-settings.tsx
 msgid "Not reviewed"
 msgstr "未经审核"
+
+#: src/settings/agent-environment-settings.tsx
+msgid "Not running"
+msgstr "未运行"
 
 #: src/plugins/plugin-settings.tsx
 msgid "Not saved"

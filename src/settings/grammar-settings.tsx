@@ -167,7 +167,7 @@ function ProjectGrammarIgnores({ ignores, onIgnoresChange, catalog }: {
       className="settings-grammar-rules-row"
       data-setting="grammar-ignored"
       label={t`Ignored in this project`}
-      description={!ignores ? t`Open a project to ignore rules or sentences` : undefined}
+      description={!ignores ? t`Open a project to ignore rules or sentences` : empty ? t`None` : undefined}
     >
       {ignores && !empty && (
         <div className="settings-grammar-ignored">

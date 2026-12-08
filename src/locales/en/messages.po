@@ -10860,6 +10860,7 @@ msgstr "none"
 
 #: src/project/local-templates.tsx
 #: src/project/submission-review.tsx
+#: src/settings/grammar-settings.tsx
 msgid "None"
 msgstr "None"
 
@@ -10977,6 +10978,10 @@ msgstr "Not reached"
 #: src/plugins/plugin-settings.tsx
 msgid "Not reviewed"
 msgstr "Not reviewed"
+
+#: src/settings/agent-environment-settings.tsx
+msgid "Not running"
+msgstr "Not running"
 
 #: src/plugins/plugin-settings.tsx
 msgid "Not saved"
