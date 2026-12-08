@@ -62,7 +62,6 @@ describe("AgentEnvironmentSettings", () => {
 
     expect(await screen.findByText(/zsh did not finish starting within 5 seconds/)).toBeTruthy();
     expect(screen.getByText("None found")).toBeTruthy();
-    expect(screen.getByText("The agent reads these each time it starts.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Restart agent" })).toBeNull();
   });
 });

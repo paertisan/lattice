@@ -25,7 +25,7 @@ export function SpellingLanguagesRow() {
       className="settings-project-dictionary-row"
       data-setting="spelling-languages"
       label={t`Other languages`}
-      description={t`A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed.`}
+      description={t`Follows the document’s babel or polyglossia language; its dictionary downloads on first use`}
     >
       {dictionaries && (
         <div className="settings-project-dictionary">

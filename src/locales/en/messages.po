@@ -1515,10 +1515,6 @@ msgstr "A copy must keep a text file's extension, such as .tex or .txt."
 msgid "A deck from another project is open in another window"
 msgstr "A deck from another project is open in another window"
 
-#: src/settings/spelling-languages-row.tsx
-msgid "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-msgstr "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-
 #: src/project/figure-source-refresh.ts
 msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
 msgstr "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
@@ -3916,11 +3912,6 @@ msgstr "Choose files and folders to import into the project root"
 #: src/plugins/plugin-settings.tsx
 msgid "Choose folder…"
 msgstr "Choose folder…"
-
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Choose Ignore on a grammar suggestion to add one"
-msgstr "Choose Ignore on a grammar suggestion to add one"
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 msgid "Choose image to upload"
@@ -7039,11 +7030,6 @@ msgstr "Filter project changes"
 msgid "Filter shortcuts"
 msgstr "Filter shortcuts"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Filter to find a rule; these apply to every project"
-msgstr "Filter to find a rule; these apply to every project"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Final sigma"
 msgstr "Final sigma"
@@ -7224,6 +7210,10 @@ msgstr "Folder {source}"
 #: src/papers/zotero-browser.tsx
 msgid "Folders"
 msgstr "Folders"
+
+#: src/settings/spelling-languages-row.tsx
+msgid "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
+msgstr "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
 
 #: src/settings/editor-font-settings.tsx
 #: src/settings/settings-search-index.ts
@@ -7865,10 +7855,6 @@ msgstr "Horizontal rule that divides sections."
 msgid "Horizontal space"
 msgstr "Horizontal space"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "How the endpoint expects requests."
-msgstr "How the endpoint expects requests."
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "How the entry reads"
 msgstr "How the entry reads"
@@ -8153,6 +8139,11 @@ msgstr "In the newer version, {chain} read each other with \\input, so latexdiff
 msgid "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
 msgstr "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
 
+#: src/settings/settings-dialog.tsx
+#: src/settings/settings-search-index.ts
+msgid "In the project’s .research/build folder; the PDF stays beside the document"
+msgstr "In the project’s .research/build folder; the PDF stays beside the document"
+
 #: src/app/app-command-overlays.tsx
 #: src/editor/latex/highlight-palette.tsx
 msgid "In this document"
@@ -8385,10 +8376,6 @@ msgstr "Install"
 #: src/platform/host-errors-project.ts
 msgid "Install {tool} to update this figure."
 msgstr "Install {tool} to update this figure."
-
-#: src/settings/theme-settings.tsx
-msgid "Install a .lattice-theme.json file. Lattice keeps its own copy."
-msgstr "Install a .lattice-theme.json file. Lattice keeps its own copy."
 
 #: src/plugins/plugin-details.tsx
 msgid "Install and turn on"
@@ -8794,11 +8781,6 @@ msgctxt "decimal places left blank"
 msgid "Keep"
 msgstr "Keep"
 
-#: src/settings/settings-dialog.tsx
-#: src/settings/settings-search-index.ts
-msgid "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
-msgstr "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
-
 #: src/plugins/plugin-details.tsx
 msgid "Keep {current}"
 msgstr "Keep {current}"
@@ -8906,11 +8888,6 @@ msgstr "Kept as written"
 #: src/overleaf/overleaf-review.tsx
 msgid "Kept here"
 msgstr "Kept here"
-
-#: src/settings/model-endpoint-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Kept in the macOS keychain. Leave it empty for a local server that needs none."
-msgstr "Kept in the macOS keychain. Leave it empty for a local server that needs none."
 
 #: src/app/use-document-save.ts
 msgid "Kept overlapping external edits in {path} with conflict markers."
@@ -10433,10 +10410,6 @@ msgstr "name@example.org"
 msgid "Named operator"
 msgstr "Named operator"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Names as the endpoint spells them. Test connection tries the first."
-msgstr "Names as the endpoint spells them. Test connection tries the first."
-
 #: src/settings/acknowledgements-settings.tsx
 msgid "Native app"
 msgstr "Native app"
@@ -11536,6 +11509,10 @@ msgstr "Only a Lattice window can open the PDF in a window of its own."
 msgid "Only binary files would change"
 msgstr "Only binary files would change"
 
+#: src/settings/grammar-settings.tsx
+msgid "Only changed rules are listed; filter to search all {ruleCount}"
+msgstr "Only changed rules are listed; filter to search all {ruleCount}"
+
 #: src/build/compile-explain.ts
 msgid "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
 msgstr "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
@@ -11564,10 +11541,6 @@ msgstr "Only project PDFs are saved as copies."
 #: src/platform/host-errors-project.ts
 msgid "Only project sidecar files can be written under .research."
 msgstr "Only project sidecar files can be written under .research."
-
-#: src/settings/grammar-settings.tsx
-msgid "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
-msgstr "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
 
 #: src/build/build-log-messages.ts
 msgid "Only the first {shown} of {total} errors and warnings are listed. The raw build log has the rest."
@@ -13265,10 +13238,6 @@ msgstr "Providers"
 #: src/settings/settings-search-index.ts
 msgid "proxy key endpoint shell restart"
 msgstr "proxy key endpoint shell restart"
-
-#: src/settings/agent-environment-settings.tsx
-msgid "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
-msgstr "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Psi"
@@ -16800,10 +16769,6 @@ msgstr "The agent could not send the request. It is waiting in the agent's compo
 msgid "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 msgstr "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 
-#: src/settings/agent-environment-settings.tsx
-msgid "The agent reads these each time it starts."
-msgstr "The agent reads these each time it starts."
-
 #: src/settings/model-endpoint-settings.tsx
 msgid "The agent restarted with the endpoint."
 msgstr "The agent restarted with the endpoint."
@@ -19389,10 +19354,6 @@ msgstr "Use this record"
 msgid "Use valid CSV or TSV with at most 20 rows and 20 columns."
 msgstr "Use valid CSV or TSV with at most 20 rows and 20 columns."
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-msgstr "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
 msgid "User Guide"
@@ -19739,10 +19700,6 @@ msgstr "What’s New in {name}"
 #: src/app/use-command-table.ts
 msgid "What’s new in Lattice"
 msgstr "What’s new in Lattice"
-
-#: src/settings/literature-settings.tsx
-msgid "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
-msgstr "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
 
 #: src/overleaf/overleaf-connect.tsx
 #: src/settings/settings-search-index.ts

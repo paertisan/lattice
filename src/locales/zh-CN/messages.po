@@ -1515,10 +1515,6 @@ msgstr "副本须保留文本文件的扩展名，如 .tex 或 .txt"
 msgid "A deck from another project is open in another window"
 msgstr "另一个窗口里开着别的项目的幻灯片"
 
-#: src/settings/spelling-languages-row.tsx
-msgid "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-msgstr "如果文档的 babel 或 polyglossia 语言不是英语，则按该语言检查拼写。首次需要时会从 wooorm/dictionaries 下载其词典。"
-
 #: src/project/figure-source-refresh.ts
 msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
 msgstr "绘图可能来自任何人，因此 Lattice 只在你要求时才运行绘图程序。若想让插图随绘图自动更新，请在本项目设置中打开「允许 shell escape」。"
@@ -3916,11 +3912,6 @@ msgstr "选择要导入到项目根目录的文件和文件夹"
 #: src/plugins/plugin-settings.tsx
 msgid "Choose folder…"
 msgstr "选择文件夹…"
-
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Choose Ignore on a grammar suggestion to add one"
-msgstr "在语法提示上选择“忽略”后会列在这里"
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 msgid "Choose image to upload"
@@ -7039,11 +7030,6 @@ msgstr "筛选改动"
 msgid "Filter shortcuts"
 msgstr "找快捷键"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Filter to find a rule; these apply to every project"
-msgstr "输入关键词查找规则；设置对所有项目生效"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Final sigma"
 msgstr "词尾西格马"
@@ -7224,6 +7210,10 @@ msgstr "文件夹 {source}"
 #: src/papers/zotero-browser.tsx
 msgid "Folders"
 msgstr "分类"
+
+#: src/settings/spelling-languages-row.tsx
+msgid "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
+msgstr "按文档的 babel 或 polyglossia 语言检查；首次使用时下载其词典"
 
 #: src/settings/editor-font-settings.tsx
 #: src/settings/settings-search-index.ts
@@ -7865,10 +7855,6 @@ msgstr "分隔各部分的横线"
 msgid "Horizontal space"
 msgstr "水平间距"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "How the endpoint expects requests."
-msgstr "接口接受的请求格式。"
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "How the entry reads"
 msgstr "条目排版预览"
@@ -8153,6 +8139,11 @@ msgstr "较新的版本里，{chain} 用 \\input 互相读入，latexdiff 会永
 msgid "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
 msgstr "较旧的版本里，{chain} 用 \\input 互相读入，latexdiff 会永远停不下来。请改为从去掉这个循环之后的版本开始比较。"
 
+#: src/settings/settings-dialog.tsx
+#: src/settings/settings-search-index.ts
+msgid "In the project’s .research/build folder; the PDF stays beside the document"
+msgstr "放在项目的 .research/build 文件夹中；PDF 仍保留在文档旁边"
+
 #: src/app/app-command-overlays.tsx
 #: src/editor/latex/highlight-palette.tsx
 msgid "In this document"
@@ -8385,10 +8376,6 @@ msgstr "安装"
 #: src/platform/host-errors-project.ts
 msgid "Install {tool} to update this figure."
 msgstr "请安装 {tool} 以更新此图。"
-
-#: src/settings/theme-settings.tsx
-msgid "Install a .lattice-theme.json file. Lattice keeps its own copy."
-msgstr "安装一个 .lattice-theme.json 文件，Lattice 会保存一份副本。"
 
 #: src/plugins/plugin-details.tsx
 msgid "Install and turn on"
@@ -8794,11 +8781,6 @@ msgctxt "decimal places left blank"
 msgid "Keep"
 msgstr "保留原值"
 
-#: src/settings/settings-dialog.tsx
-#: src/settings/settings-search-index.ts
-msgid "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
-msgstr "将 .aux、.log、SyncTeX 等临时文件放在项目隐藏的 .research/build 文件夹中，PDF 仍保留在文档旁边。若某个宏包不遵循 TeX 的输出目录（例如 minted 2.x）导致文档在那里编译失败，该文档会改为在其所在文件夹中编译。"
-
 #: src/plugins/plugin-details.tsx
 msgid "Keep {current}"
 msgstr "保留 {current}"
@@ -8906,11 +8888,6 @@ msgstr "已保留原文"
 #: src/overleaf/overleaf-review.tsx
 msgid "Kept here"
 msgstr "保留本机"
-
-#: src/settings/model-endpoint-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Kept in the macOS keychain. Leave it empty for a local server that needs none."
-msgstr "保存在 macOS 钥匙串中。本地服务不需要密钥时留空即可。"
 
 #: src/app/use-document-save.ts
 msgid "Kept overlapping external edits in {path} with conflict markers."
@@ -10433,10 +10410,6 @@ msgstr "name@example.org"
 msgid "Named operator"
 msgstr "命名算子"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Names as the endpoint spells them. Test connection tries the first."
-msgstr "按接口中的写法填写名称。测试连接会使用第一个。"
-
 #: src/settings/acknowledgements-settings.tsx
 msgid "Native app"
 msgstr "原生应用"
@@ -11536,6 +11509,10 @@ msgstr "只有 Lattice 窗口才能把 PDF 放进单独的窗口"
 msgid "Only binary files would change"
 msgstr "只有二进制文件有改动"
 
+#: src/settings/grammar-settings.tsx
+msgid "Only changed rules are listed; filter to search all {ruleCount}"
+msgstr "这里只列出改动过的规则；筛选可搜索全部 {ruleCount} 条"
+
 #: src/build/compile-explain.ts
 msgid "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
 msgstr "导言区只能放定义和 \\usepackage。把这段文字移到 {BEGIN_DOCUMENT} 之后，或检查上面是否有多余的字符。"
@@ -11564,10 +11541,6 @@ msgstr "只能另存项目中的 PDF"
 #: src/platform/host-errors-project.ts
 msgid "Only project sidecar files can be written under .research."
 msgstr ".research 下只能写入项目的附属文件"
-
-#: src/settings/grammar-settings.tsx
-msgid "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
-msgstr "这里只列出语法风格或你改动过的规则。共有 {ruleCount} 条规则，在筛选框中输入即可搜索全部规则。"
 
 #: src/build/build-log-messages.ts
 msgid "Only the first {shown} of {total} errors and warnings are listed. The raw build log has the rest."
@@ -13265,10 +13238,6 @@ msgstr "模型"
 #: src/settings/settings-search-index.ts
 msgid "proxy key endpoint shell restart"
 msgstr "代理 密钥 端点 接口地址 shell 重启 环境变量"
-
-#: src/settings/agent-environment-settings.tsx
-msgid "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
-msgstr "代理设置，以及模型服务的接口地址和密钥。和终端里看到的一样，从登录 shell 和 macOS 网络设置中读取。密钥只显示末尾几位。"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Psi"
@@ -16800,10 +16769,6 @@ msgstr "AI 助手未能发送这条请求，它仍在输入框中等待发送。
 msgid "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 msgstr "AI 助手正在等你回答。请求已放进输入框，回答后再发送。"
 
-#: src/settings/agent-environment-settings.tsx
-msgid "The agent reads these each time it starts."
-msgstr "AI 助手每次启动时都会重新读取这些设置。"
-
 #: src/settings/model-endpoint-settings.tsx
 msgid "The agent restarted with the endpoint."
 msgstr "AI 助手已重启并使用该接口。"
@@ -19389,10 +19354,6 @@ msgstr "使用这条记录"
 msgid "Use valid CSV or TSV with at most 20 rows and 20 columns."
 msgstr "请使用有效的 CSV 或 TSV，最多支持 20 行、20 列。"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-msgstr "填写地址、密钥和模型名称，使用你自己的兼容 OpenAI 或 Anthropic 的 API。AI 助手通过 Pi 运行它，无需安装命令行工具。"
-
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
 msgid "User Guide"
@@ -19739,10 +19700,6 @@ msgstr "{name} 新功能"
 #: src/app/use-command-table.ts
 msgid "What’s new in Lattice"
 msgstr "Lattice 新功能"
-
-#: src/settings/literature-settings.tsx
-msgid "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
-msgstr "关闭时，添加文献只会加入它的引用条目。之后仍可在该文献所在行保存它的全文。"
 
 #: src/overleaf/overleaf-connect.tsx
 #: src/settings/settings-search-index.ts
