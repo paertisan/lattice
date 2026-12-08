@@ -69,7 +69,9 @@ export default defineConfig({
     // `gpui/` is the GPUI preview app, a Rust workspace whose build output
     // would only slow the walk; its island pages' unit tests run under their
     // own config (`gpui/islands/vitest.config.ts`).
-    exclude: ["**/node_modules/**", "literature-worker/**", ".tmp/**", ".synara-src/**", "gpui/**"],
+    // `.claude/` holds the worktrees of side sessions: whole copies of this
+    // repository whose tests are not this checkout's.
+    exclude: ["**/node_modules/**", "literature-worker/**", ".tmp/**", ".synara-src/**", "gpui/**", ".claude/**"],
     environment: "jsdom",
     setupFiles: ["./src/platform/test-setup.ts"],
     // Several suites mount the complete app or visual Markdown editor. Running

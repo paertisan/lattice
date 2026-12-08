@@ -9,6 +9,8 @@ import { chooseLatexView, latexView } from "../editor/latex/latex-view-choice";
 
 const viewKey = vi.hoisted(() => ({ current: "" }));
 vi.mock("@danfessler/trellis-react", () => ({ useView: () => ({ params: { key: viewKey.current }, panelId: "panel-1" }) }));
+const setWritingMode = vi.hoisted(() => vi.fn());
+vi.mock("../editor/latex/latex-writing-mode", () => ({ setWritingMode }));
 
 afterEach(cleanup);
 
@@ -83,7 +85,7 @@ describe("document panel header tools", () => {
       unmount();
       return result;
     });
-    const expected = document.tools ? { build: ["switch:2", "build"], views: ["switch:3"], paper: ["switch:2", "switch:3"] }[document.tools] : [];
+    const expected = document.tools ? { build: ["switch:3", "build"], views: ["switch:3"], paper: ["switch:2", "switch:3"] }[document.tools] : [];
     for (const result of footprints) expect(result).toEqual(expected);
   });
 
@@ -111,10 +113,18 @@ describe("a .tex file's Source / Visual switch", () => {
     const view = container.querySelector("[aria-label='LaTeX editor view']")!;
     expect(view.closest("[inert]")).toBeNull();
     const tabs = () => [...view.querySelectorAll("[role='tab']")].map((tab) => [tab.getAttribute("title"), tab.getAttribute("aria-selected")]);
-    expect(tabs()).toEqual([["Source", "true"], ["Visual", "false"]]);
+    expect(tabs()).toEqual([["Source", "true"], ["Visual", "false"], ["Writing", "false"]]);
     fireEvent.click(view.querySelector("[title='Visual']")!);
     expect(latexView()).toBe("visual");
-    expect(tabs()).toEqual([["Source", "false"], ["Visual", "true"]]);
+    expect(tabs()).toEqual([["Source", "false"], ["Visual", "true"], ["Writing", "false"]]);
+  });
+
+  // The only way into writing mode that can be seen: the key and the palette need knowing.
+  it("offers writing mode beside them, without changing the Source or Visual choice", async () => {
+    const { container, controller } = renderTools(DOCUMENTS[0], { active: true }, {});
+    fireEvent.click(container.querySelector("[aria-label='LaTeX editor view'] [title='Writing']")!);
+    await vi.waitFor(() => expect(setWritingMode).toHaveBeenCalledWith(controller, true));
+    expect(latexView()).toBe("source");
   });
 });
 

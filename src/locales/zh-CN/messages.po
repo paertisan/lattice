@@ -19464,6 +19464,11 @@ msgstr "在这里用 LilyPond 写下音乐"
 msgid "Writing"
 msgstr "写作"
 
+#: src/trellis/trellis-latex-view-switch.tsx
+msgctxt "LaTeX editor view"
+msgid "Writing"
+msgstr "写作"
+
 #: src/app/use-command-table.ts
 msgid "Writing mode"
 msgstr "写作模式"
