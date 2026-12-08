@@ -178,8 +178,8 @@ A raised, popover, floating or dialog surface stands on `--color-raised` with `b
 | `--color-warning` | `#8D6400` | `#D7A62B` | Warning status |
 | `--color-info` | `#6488C5` | `#8FABD8` | Info status |
 | `--color-annotation` | `#9A5C00` | `#F2B65E` | Open local note |
-| `--color-brand-weft` | `#4E5C1D` | `#8A9C3E` | Mark weft thread; identity only, never a control |
-| `--color-brand-warp` | `#909E42` | `#C5CE80` | Mark warp thread; identity only, never a control |
+| `--color-brand-weft` | `#0B4FA3` | `#5B9BEA` | Mark weft thread; identity only, never a control |
+| `--color-brand-warp` | `#4F96E3` | `#A9CDF7` | Mark warp thread; identity only, never a control |
 | `--color-toolbar-active` | `rgb(48 48 51 / 14%)` | `rgb(231 231 228 / 14%)` | Toolbar icon that is on, accent 14% |
 | `--color-field-border` | `#E0E0E1` | `#37373A` | Field, select and search border at rest: ink 12% over the input surface |
 | `--color-field-border-hover` | `#C7C7C7` | `#4F4F51` | Field border on hover and focus: ink 24% over the input surface |

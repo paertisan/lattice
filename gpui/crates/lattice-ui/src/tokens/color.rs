@@ -125,11 +125,11 @@ pub const COLOR_ANNOTATION: ColorToken = ColorToken::new(hex(0x9A5C00), hex(0xF2
 /// Mark weft thread; identity only, never a control
 ///
 /// App: `--brand-weft`.
-pub const COLOR_BRAND_WEFT: ColorToken = ColorToken::new(hex(0x4E5C1D), hex(0x8A9C3E));
+pub const COLOR_BRAND_WEFT: ColorToken = ColorToken::new(hex(0x0B4FA3), hex(0x5B9BEA));
 /// Mark warp thread; identity only, never a control
 ///
 /// App: `--brand-warp`.
-pub const COLOR_BRAND_WARP: ColorToken = ColorToken::new(hex(0x909E42), hex(0xC5CE80));
+pub const COLOR_BRAND_WARP: ColorToken = ColorToken::new(hex(0x4F96E3), hex(0xA9CDF7));
 /// Tinted Button hover, accent 18%
 ///
 /// App: `--control-tinted-hover-surface`.

@@ -172,13 +172,13 @@
     {
       "name": "--color-brand-weft",
       "type": "color",
-      "value": "#4E5C1D",
+      "value": "#0B4FA3",
       "description": "Mark weft thread; identity only, never a control · app: --brand-weft (light)"
     },
     {
       "name": "--color-brand-warp",
       "type": "color",
-      "value": "#909E42",
+      "value": "#4F96E3",
       "description": "Mark warp thread; identity only, never a control · app: --brand-warp (light)"
     },
     {
@@ -460,13 +460,13 @@
     {
       "name": "--color-dark-brand-weft",
       "type": "color",
-      "value": "#8A9C3E",
+      "value": "#5B9BEA",
       "description": "Mark weft thread; identity only, never a control · app: --brand-weft (dark)"
     },
     {
       "name": "--color-dark-brand-warp",
       "type": "color",
-      "value": "#C5CE80",
+      "value": "#A9CDF7",
       "description": "Mark warp thread; identity only, never a control · app: --brand-warp (dark)"
     },
     {
