@@ -102,8 +102,8 @@ pub use citation_lookup::resolve_citation_query;
 pub(crate) use citation_lookup::resolve_doi;
 pub use create::{create_tutorial, create_with_venue, Venue};
 pub use editable_figure::{
-    figure_source_to_open, import_editable_figure, FigureManifest, FigureSourceOpening,
-    ImportedFigure,
+    figure_source_to_open, import_editable_figure, open_in_score_editor, score_to_open,
+    FigureManifest, FigureSourceOpening, ImportedFigure,
 };
 pub use entries::{create_entry, create_open_slide_deck, delete_entry, move_entry, rename_entry};
 pub use figure_converters::{

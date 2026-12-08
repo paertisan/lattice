@@ -21,6 +21,7 @@ import { closeDocumentTab } from "../trellis/close-document-tab";
 import { closeFocusedTerminal } from "../terminal/close-focused-terminal";
 import { setVimExRunner } from "../canvas/vim-ex-commands";
 import { FOCUS_MODE_KEY, FRAME_TOGGLE_KEY } from "../trellis/trellis-keymap";
+import { toggleWritingMode } from "./writing-mode-command";
 import { PANEL_TITLES, spaceMixedScript } from "../trellis/trellis-titles";
 import { useLatestRef } from "../hooks/use-latest-ref";
 import type { PaperSummary, ProjectSnapshot, SettingsTab } from "../app-types";
@@ -241,6 +242,11 @@ export function useCommandTable({
     {
       id: "focus-mode", when: inProject, label: focusMode ? t`Leave focus mode` : t`Focus mode`,
       group: "layout", ...FOCUS_MODE_KEY, run: () => trellis.setFocus(!focusMode),
+    },
+    // Writing mode (editor/latex/latex-writing-mode.ts): focus mode with a .tex page set for prose. The switch loads when first thrown.
+    {
+      id: "writing-mode", when: inProject, label: t`Writing mode`, group: "layout", key: "y", shift: true,
+      run: () => toggleWritingMode(trellis),
     },
     ...(focusMode ? [{
       id: "focus-pdf", label: focusPdf ? t`Hide the PDF` : t`Show the PDF beside the editor`, group: "layout" as const, run: () => trellis.setFocusPdf(!focusPdf),

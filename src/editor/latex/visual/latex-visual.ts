@@ -32,7 +32,9 @@ import { visualSelectionToolbar } from "./visual-selection-toolbar";
 import { visualChipNavigation } from "./visual-hover";
 import { endDocumentOf, environmentEnd, environmentIndex, openEnvironments, preambleOf } from "./visual-environments";
 import { scanConstructs, type Construct, type ScanFrame, type Span } from "./visual-scan";
-import { DISPLAY_MATH_ENVIRONMENTS, FIGURE_ENVIRONMENTS, LIST_ENVIRONMENTS, SOURCE_ENVIRONMENTS, TABLE_ENVIRONMENTS } from "./visual-symbols";
+import { DISPLAY_MATH_ENVIRONMENTS, LIST_ENVIRONMENTS, SOURCE_ENVIRONMENTS, TABLE_ENVIRONMENTS } from "./visual-symbols";
+import { floatEnvironments } from "./visual-notes";
+import { visualWriting } from "./visual-writing";
 import "./latex-visual.css";
 
 /** The lines Visual mode draws, around the viewport. */
@@ -79,8 +81,9 @@ function paragraphStart(state: EditorState, position: number): number {
 export function scanContext(state: EditorState, from: number): { start: number; frames: ScanFrame[] } {
   const start = paragraphStart(state, from);
   const open = openEnvironments(state, start);
+  const floats = floatEnvironments(state);
   const index = open.findIndex(({ name, from: at }) => (
-    LIST_ENVIRONMENTS.has(name) || SOURCE_ENVIRONMENTS.has(name) || DISPLAY_MATH_ENVIRONMENTS.has(name) || FIGURE_ENVIRONMENTS.has(name)
+    LIST_ENVIRONMENTS.has(name) || SOURCE_ENVIRONMENTS.has(name) || DISPLAY_MATH_ENVIRONMENTS.has(name) || floats.has(name)
   ) && start - at <= LIST_REACH);
   if (index >= 0) {
     return { start: open[index].from, frames: open.slice(0, index).map(({ name }) => ({ name, items: 0 })) };
@@ -93,7 +96,8 @@ const BLOCK_REACH = 60_000;
 
 /** `to`, or past the end of the float or table open there: a block cut by the window's edge would draw as source. */
 export function pastOpenBlock(state: EditorState, to: number): number {
-  const block = openEnvironments(state, to).find(({ name }) => FIGURE_ENVIRONMENTS.has(name) || TABLE_ENVIRONMENTS.has(name));
+  const floats = floatEnvironments(state);
+  const block = openEnvironments(state, to).find(({ name }) => floats.has(name) || TABLE_ENVIRONMENTS.has(name));
   const end = block ? environmentEnd(state, block, BLOCK_REACH) : null;
   return end === null ? to : state.doc.lineAt(end).to;
 }
@@ -160,7 +164,7 @@ export function latexVisual(host: LatexVisualHost): Extension {
     if (!window) return { context, constructs: [] as Construct[], styles: buildStyles(state, [], [], { from: 0, to: 0 }) };
     const scanContextNow = context && context.start <= window.from ? context : scanContext(state, window.from);
     const to = pastOpenBlock(state, Math.min(window.to, state.doc.length));
-    const { constructs } = scanConstructs(state.sliceDoc(scanContextNow.start, to), scanContextNow.start, scanContextNow.frames);
+    const { constructs } = scanConstructs(state.sliceDoc(scanContextNow.start, to), scanContextNow.start, scanContextNow.frames, floatEnvironments(state));
     return { context: scanContextNow, constructs, styles: buildStyles(state, constructs, scanContextNow.frames, { from: scanContextNow.start, to }) };
   };
 
@@ -326,6 +330,8 @@ export function latexVisual(host: LatexVisualHost): Extension {
     // A selection in the drawn page shows the formats it can take, in the
     // native app (the classic app draws its own toolbar over the source).
     host.selectionToolbar ? visualSelectionToolbar(coveredByDrawn) : [],
+    // Writing mode's sentence focus, typewriter scrolling and word count; idle outside it.
+    visualWriting(),
   ];
 }
 

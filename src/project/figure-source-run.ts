@@ -24,6 +24,15 @@ export async function openFigureSource(source: string): Promise<void> {
   }
 }
 
+/** Hands a LilyPond score to the score editor installed here; false when there is none, or it could not be asked. */
+export async function openScoreInEditor(source: string): Promise<boolean> {
+  try {
+    return (await invoke<boolean>("open_figure_source", { path: source, scoreEditor: true })) === true;
+  } catch {
+    return false;
+  }
+}
+
 /** Opens the drawing the first of these entry files that is a figure was made from; false when none is. */
 export async function openDrawingOf(...entryPaths: string[]): Promise<boolean> {
   const { figureSourcePath } = await import("../editor/insert/editable-figure");

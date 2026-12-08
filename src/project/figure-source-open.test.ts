@@ -46,20 +46,33 @@ describe("opening a figure's source", () => {
     await expect(openDrawingOf("plain.tex")).resolves.toBe(false);
   });
 
-  it("opens a music example's score here, and leaves it to the host with nothing to open it", async () => {
+  it("opens a music example's score in the score editor, else here, else leaves it to the host", async () => {
     const open = vi.fn();
     const stop = openScoresWith(open);
+    const asked = () => opened().filter((args) => args.scoreEditor);
+    const shown = () => opened().filter((args) => !args.scoreEditor);
+    // Frescobaldi takes the score where it is installed.
+    invoke.mockImplementation(async (_command: string, args: { scoreEditor?: boolean }) => args.scoreEditor === true);
+    await openFigureSource("figures/opening.ly");
+    expect(asked()).toEqual([{ path: "figures/opening.ly", scoreEditor: true }]);
+    expect(open).not.toHaveBeenCalled();
+    expect(shown()).toEqual([]);
+    // Without it, and when the host cannot be asked, the score opens here.
+    invoke.mockImplementation(async (_command: string, args: { scoreEditor?: boolean }) => !args.scoreEditor);
     await openFigureSource("figures/opening.ly");
     expect(open).toHaveBeenCalledWith("figures/opening.ly");
-    expect(opened()).toEqual([]);
-    // A drawing still goes to its program.
-    invoke.mockResolvedValue(true);
+    invoke.mockRejectedValueOnce(new Error("no host"));
+    await openFigureSource("figures/opening.ly");
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(shown()).toEqual([]);
+    // A drawing still goes to its program, and is never offered to a score editor.
     await openFigureSource("figures/a.drawio");
-    expect(opened()).toEqual([{ path: "figures/a.drawio" }]);
+    expect(shown()).toEqual([{ path: "figures/a.drawio" }]);
+    expect(asked()).toHaveLength(3);
     stop();
     await openFigureSource("figures/opening.ly");
-    expect(open).toHaveBeenCalledTimes(1);
-    expect(opened()).toEqual([{ path: "figures/a.drawio" }, { path: "figures/opening.ly" }]);
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(shown()).toEqual([{ path: "figures/a.drawio" }, { path: "figures/opening.ly" }]);
     // The score beside an example's files is its drawing, and a tree click opens it as text.
     const paths = ["figures/opening.tex", "figures/opening.pdf", "figures/opening.ly"];
     expect(figureEntryBeside("figures/opening.pdf", paths)).toBe("figures/opening.tex");

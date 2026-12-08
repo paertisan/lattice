@@ -223,15 +223,23 @@ pub async fn import_clipboard_image(
 /// Shows a figure's source file: a drawing opens in the program the system
 /// has for it, an SVG only once `agreed`, any other file is only revealed in
 /// the file manager. False when nothing happened because the user must agree.
+/// With `score_editor`, a music example's LilyPond score goes to the score
+/// editor installed here (Frescobaldi) and nowhere else: false when there is
+/// none, and the app then opens the score in its own editor.
 #[tauri::command]
 pub async fn open_figure_source(
     state: State<'_, AppState>, window: Window, path: String, agreed: Option<bool>,
+    score_editor: Option<bool>,
 ) -> Result<bool, String> {
     use project::FigureSourceOpening::{Ask, Open, Reveal};
     use tauri_plugin_opener::OpenerExt;
     let root = current_root(&state, &window)?;
     let opener = tauri::Manager::app_handle(&window).clone();
     run_blocking("Opening the figure", move || {
+        if score_editor == Some(true) {
+            let score = project::score_to_open(&root, &path)?;
+            return Ok(project::open_in_score_editor(&score));
+        }
         match project::figure_source_to_open(&root, &path, agreed == Some(true))? {
             Open(file) => opener.opener().open_path(file.to_string_lossy(), None::<&str>),
             Reveal(file) => opener.opener().reveal_item_in_dir(file),

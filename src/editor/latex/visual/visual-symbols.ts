@@ -69,8 +69,13 @@ export const REFERENCE_COMMANDS: ReadonlyMap<string, "number" | "parenthesized" 
 export const CITATION_COMMANDS: ReadonlySet<string> = new Set([
   "cite", "citep", "citet", "citealp", "citealt", "citeauthor", "citeyear", "citeyearpar", "citenum", "Citep", "Citet",
   "Citealp", "Citealt", "Citeauthor", "parencite", "Parencite", "textcite", "Textcite", "autocite", "Autocite",
-  "footcite", "smartcite", "supercite", "fullcite", "nocite",
+  "footcite", "smartcite", "supercite", "fullcite", "nocite", "footfullcite", "Smartcite",
+  // biblatex's multicite commands: `\\autocites[12]{a}[34]{b}`, a group of keys and notes per source.
+  "cites", "Cites", "parencites", "Parencites", "textcites", "Textcites", "autocites", "Autocites", "footcites", "smartcites", "Smartcites",
 ]);
+
+/** biblatex's multicite commands, which take one `[…][…]{keys}` after another. */
+export const MULTICITE_COMMAND = /^(?:[Cc]|[Pp]arenc|[Tt]extc|[Aa]utoc|footc|[Ss]martc)ites$/;
 
 /** Commands that bring in another file, drawn as a link to it. */
 export const INCLUDE_COMMANDS: ReadonlySet<string> = new Set(["input", "include", "subfile", "includeonly"]);

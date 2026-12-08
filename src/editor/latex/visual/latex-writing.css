@@ -1,0 +1,120 @@
+/*
+ * Writing mode (latex-writing-mode.ts): a .tex file's Visual page set as a
+ * sheet in a typewriter. Scoped under `.lx-writing`, the class the editor
+ * carries while the mode is on (visual-writing.ts), so Visual mode outside it
+ * is untouched; the two rules on the title bar read the root's
+ * `data-writing`, which the mode sets with itself.
+ *
+ * The face is iA Writer Duo (OFL-1.1, from @fontsource; the Latin subset in
+ * WOFF2, as assets/fonts/reading-aids takes its faces): a monospace whose M
+ * and W take a cell and a half, drawn for long prose. It downloads only when
+ * a page is first set in it. Text outside Latin falls back to the source face.
+ */
+
+@font-face {
+  font-family: "iA Writer Duo";
+  src: url("@fontsource/ia-writer-duo/files/ia-writer-duo-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Duo";
+  src: url("@fontsource/ia-writer-duo/files/ia-writer-duo-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Duo";
+  src: url("@fontsource/ia-writer-duo/files/ia-writer-duo-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Duo";
+  src: url("@fontsource/ia-writer-duo/files/ia-writer-duo-latin-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.source-editor .cm-editor.cm-latex-visual.lx-writing {
+  /* About 68 characters of the face at its usual size; the page grows with the size chosen in Settings. */
+  --lx-tex-measure: calc(41 * var(--prose-font-size));
+  --prose-font: "iA Writer Duo", var(--source-font);
+  --prose-line-height: 1.8;
+  /* Boxes and chips are drawn by their words alone. */
+  --lx-tex-chip-surface: transparent;
+  /* Everything but the sentence being written. */
+  --lx-write-quiet: color-mix(in srgb, var(--text-primary) 38%, transparent);
+}
+
+/* The measure wins over focus mode's own, which is set for source. */
+.source-editor .cm-editor.cm-latex-visual.lx-writing .cm-scroller {
+  padding-inline: max(var(--space-6), calc((100% - var(--lx-tex-measure)) / 2));
+}
+
+/* Room above the first line and below the last, so either can reach the middle of the pane. */
+.source-editor .cm-editor.cm-latex-visual.lx-writing .cm-content {
+  padding-block: calc(50vh - 7rem) !important;
+  font-variant-ligatures: none;
+}
+
+/* Nothing beside the page: no line numbers, no fold marks. */
+.source-editor .cm-editor.cm-latex-visual.lx-writing .cm-gutters { display: none; }
+
+/* Sentence focus. */
+.cm-latex-visual.lx-writing .cm-line { color: var(--lx-write-quiet); }
+.cm-latex-visual.lx-writing .lx-write-now { color: var(--text-primary); }
+.cm-latex-visual.lx-writing .cm-cursor { border-left-color: var(--control-active); border-left-width: 2px; }
+
+/* Headings are the page's own size, as in a typescript: weight tells them apart. */
+.cm-latex-visual.lx-writing .cm-line.lx-tex-heading { font-size: 1em; font-weight: 700; letter-spacing: 0; line-height: var(--prose-line-height); padding-top: 1.2em; }
+.cm-latex-visual.lx-writing .cm-line:is(.lx-tex-heading-0, .lx-tex-heading-1) { font-size: 1.2em; }
+
+/* Chips read as the words they stand for; a label is a quiet aside. */
+.cm-latex-visual.lx-writing .lx-tex-chip { padding-inline: 0; color: inherit; }
+.cm-latex-visual.lx-writing .lx-tex-label { color: var(--lx-write-quiet); font-size: 0.75em; }
+
+/* A note (a footnote, a citation in a notes style) is its number, raised: `\autocite[311]{kerman1980}` reads ². */
+.cm-latex-visual.lx-writing :is(.lx-tex-note-mark, .lx-tex-footnote-mark) {
+  padding-inline: 1px;
+  color: inherit;
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+  font-variant-numeric: tabular-nums;
+}
+.cm-latex-visual.lx-writing .lx-write-now :is(.lx-tex-note-mark, .lx-tex-footnote-mark) { color: var(--control-active); }
+.cm-latex-visual.lx-writing .lx-tex-footnote { color: inherit; font-size: 0.9em; }
+
+/* A music example or figure sits on the page without its box; its caption is centered under it. */
+.cm-latex-visual.lx-writing .cm-line.lx-tex-caption { text-align: center; font-size: 0.85em; }
+.cm-latex-visual.lx-writing .lx-tex-caption-label { color: inherit; font-weight: 400; }
+
+/* The folded preamble and the end of the document are there when looked for. */
+.cm-latex-visual.lx-writing :is(.lx-tex-preamble, .lx-tex-end-document) { opacity: 0; transition: opacity var(--motion-fast); }
+.cm-latex-visual.lx-writing :is(.lx-tex-preamble, .lx-tex-end-document):is(:hover, .is-open) { opacity: 1; }
+
+/* The word count, under the page. */
+.source-editor .cm-editor.lx-writing .cm-panels.cm-panels-bottom:has(.lx-writing-status) { border-top: 0; background: transparent; }
+.lx-writing-status {
+  padding: var(--space-3) var(--space-6);
+  color: var(--text-tertiary);
+  font-size: var(--type-caption-size);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* The title block is part of the page, not the sentence at hand. */
+.cm-latex-visual.lx-writing .lx-tex-title-block :is(.lx-tex-title, .lx-tex-authors, .lx-tex-author) { color: var(--lx-write-quiet); }
+.cm-latex-visual.lx-writing .lx-tex-title { font-size: 1.2em; font-weight: 700; letter-spacing: 0; }
+
+/* The editor's status bar leaves with the rest of the chrome: the count above is what a writer watches. */
+:root[data-writing] .editor-status-bar { display: none; }
+
+/* The title bar keeps the document's name; its controls come back under the pointer or the keyboard. */
+:root[data-writing] .focus-bar-actions { opacity: 0; transition: opacity var(--motion-fast); }
+:root[data-writing] .titlebar:is(:hover, :focus-within) .focus-bar-actions { opacity: 1; }

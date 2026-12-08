@@ -1012,6 +1012,10 @@ msgstr "{operation} request success"
 msgid "{paragraphs} changed paragraphs"
 msgstr "{paragraphs} changed paragraphs"
 
+#: src/editor/latex/visual/visual-writing.ts
+msgid "{part} of {whole}"
+msgstr "{part} of {whole}"
+
 #. placeholder {0}: checks.length
 #: src/project/manuscript-checklist.tsx
 msgid "{passing} of {0} checks pass"
@@ -1263,6 +1267,10 @@ msgstr "{when} your time ({zone})"
 msgid "{width} × {height} pixels"
 msgstr "{width} × {height} pixels"
 
+#: src/editor/latex/visual/visual-writing.ts
+msgid "{words} words"
+msgstr "{words} words"
+
 #: src/project/arxiv-export.ts
 msgid "{written} is {file} on disk, and {more} more; arXiv can fail to find them"
 msgstr "{written} is {file} on disk, and {more} more; arXiv can fail to find them"
@@ -1446,6 +1454,10 @@ msgstr "1 vote"
 #: src/papers/add-papers-sheet.tsx
 msgid "1 waits for your choice"
 msgstr "1 waits for your choice"
+
+#: src/editor/latex/visual/visual-writing.ts
+msgid "1 word"
+msgstr "1 word"
 
 #: src/project/manuscript-checklist.tsx
 msgid "1 word over"
@@ -19854,6 +19866,10 @@ msgstr "Write a reply first."
 #: src/trellis/trellis-titlebar.tsx
 msgid "Writing"
 msgstr "Writing"
+
+#: src/app/use-command-table.ts
+msgid "Writing mode"
+msgstr "Writing mode"
 
 #: src/build/build-log-messages.ts
 msgid "XeLaTeX and LuaLaTeX have no Times in their default encoding, so LaTeX fell back to Latin Modern: add {command} after the template, or build with pdfLaTeX."

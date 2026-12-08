@@ -19,7 +19,9 @@ import { imageSource, type LatexVisualHost } from "../latex-visual-switch";
 import { resolveProjectPath } from "../latex-symbols";
 import { overlaysTouch } from "../../source-overlays";
 import type { Construct, ScanFrame, Span } from "./visual-scan";
-import { BOXED_ENVIRONMENTS, FIGURE_ENVIRONMENTS, LIST_ENVIRONMENTS, TABLE_ENVIRONMENTS } from "./visual-symbols";
+import { BOXED_ENVIRONMENTS, LIST_ENVIRONMENTS, TABLE_ENVIRONMENTS } from "./visual-symbols";
+import { floatEnvironments, isNoteCitation, noteNumber } from "./visual-notes";
+import { isWriting } from "./visual-writing";
 import { macroRevision, mathHtml, visualMathSource } from "./visual-math";
 import {
   BarWidget, FigureWidget, ImageWidget, IncludeWidget, KeyedChipWidget, MarkerWidget, MathWidget, PlaceholderWidget, TextWidget, TitleWidget,
@@ -173,6 +175,10 @@ export function buildReplacements(
   const macros = data.katexMacros;
   const citations = indexed(citationIndex, data.citations, (citation) => citation.key);
   const preambleEnd = preamble.span?.to ?? -1;
+  const floats = floatEnvironments(state);
+  // Writing mode draws a note as its number: a footnote, and a citation that prints as one.
+  const writing = isWriting(state);
+  const noteMark = (from: number) => (writing ? noteNumber(state, from) : null);
   // Constructs inside a range already replaced whole are drawn by that range.
   let coveredTo = -1;
   const brace = (char: string) => Decoration.replace({ widget: new TextWidget(char, "lx-tex-brace") });
@@ -197,8 +203,9 @@ export function buildReplacements(
       case "link": {
         if (construct.open.to >= construct.close.from) return;
         const footnote = construct.kind === "style" && construct.style === "footnote";
+        const mark = footnote && !touched ? String(noteMark(construct.open.from) ?? "†") : "";
         add(construct.open.from, construct.open.to, touched ? brace("{")
-          : footnote ? Decoration.replace({ widget: new TextWidget("†", "lx-tex-footnote-mark") }) : hidden);
+          : footnote ? Decoration.replace({ widget: new TextWidget(mark, "lx-tex-footnote-mark") }) : hidden);
         add(construct.close.from, construct.close.to, touched ? brace("}") : hidden);
         return;
       }
@@ -257,12 +264,20 @@ export function buildReplacements(
           widget: new KeyedChipWidget(referenceParts(construct, context), classes("lx-tex-chip", "lx-tex-ref")),
         }));
         return;
-      case "citation":
+      case "citation": {
         if (touched) return;
+        const number = isNoteCitation(state, construct.command) ? noteMark(construct.from) : null;
+        if (number !== null) {
+          // The first key carries the hover card and the ⌘-click; the note's page is in its source.
+          const parts = [{ key: construct.keys[0], text: String(number) }];
+          add(construct.from, construct.to, Decoration.replace({ widget: new KeyedChipWidget(parts, classes("lx-tex-chip", "lx-tex-cite", "lx-tex-note-mark")) }));
+          return;
+        }
         add(construct.from, construct.to, Decoration.replace({
           widget: new KeyedChipWidget(citationParts(construct, citations), classes("lx-tex-chip", "lx-tex-cite")),
         }));
         return;
+      }
       case "compound": {
         if (touched) return;
         const number = construct.keys.map((key) => compoundNumber(key, context)).join(", ");
@@ -361,8 +376,8 @@ export function buildReplacements(
         const lines = wholeLines(state, construct.from, construct.to);
         if (!lines) return;
         const { name, begin } = construct;
-        if (LIST_ENVIRONMENTS.has(name) || name === "quote" || name === "quotation" || name === "center" || (FIGURE_ENVIRONMENTS.has(name))) {
-          const edge = FIGURE_ENVIRONMENTS.has(name) ? new BarWidget("", begin ? "lx-tex-float-top" : "lx-tex-float-bottom") : null;
+        if (LIST_ENVIRONMENTS.has(name) || name === "quote" || name === "quotation" || name === "center" || floats.has(name)) {
+          const edge = floats.has(name) ? new BarWidget("", begin ? "lx-tex-float-top" : "lx-tex-float-bottom") : null;
           add(lines.from, lines.to, Decoration.replace({ widget: edge ?? undefined, block: true }));
         } else if (BOXED_ENVIRONMENTS.has(name)) {
           const title = begin ? environmentTitle(name) + (construct.argument ? ` (${construct.argument})` : "") : "";
@@ -402,6 +417,7 @@ export function buildStyles(state: EditorState, constructs: readonly Construct[]
       if (line.to >= to || line.number >= state.doc.lines) break;
     }
   };
+  const floats = floatEnvironments(state);
   // Environments that style the lines inside them: lists indent, floats box, quotes rule.
   type Open = { name: string; from: number; depth: number };
   const stack: Open[] = [];
@@ -415,7 +431,7 @@ export function buildStyles(state: EditorState, constructs: readonly Construct[]
   const close = (entry: Open, to: number) => {
     if (to <= entry.from) return;
     if (LIST_ENVIRONMENTS.has(entry.name)) blocks.push({ from: entry.from, to, depth: entry.depth, className: "" });
-    else if (FIGURE_ENVIRONMENTS.has(entry.name)) blocks.push({ from: entry.from, to, depth: 0, className: "lx-tex-float" });
+    else if (floats.has(entry.name)) blocks.push({ from: entry.from, to, depth: 0, className: "lx-tex-float" });
     else if (entry.name === "quote" || entry.name === "quotation") blocks.push({ from: entry.from, to, depth: 0, className: "lx-tex-quote" });
     else if (entry.name === "center") blocks.push({ from: entry.from, to, depth: 0, className: "lx-tex-center" });
   };

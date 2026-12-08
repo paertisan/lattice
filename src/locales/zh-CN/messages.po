@@ -1012,6 +1012,10 @@ msgstr "{operation} 请求成功"
 msgid "{paragraphs} changed paragraphs"
 msgstr "{paragraphs} 个段落有改动"
 
+#: src/editor/latex/visual/visual-writing.ts
+msgid "{part} of {whole}"
+msgstr "{whole}中的 {part}"
+
 #. placeholder {0}: checks.length
 #: src/project/manuscript-checklist.tsx
 msgid "{passing} of {0} checks pass"
@@ -1263,6 +1267,10 @@ msgstr "你的时间 {when}（{zone}）"
 msgid "{width} × {height} pixels"
 msgstr "{width} × {height} 像素"
 
+#: src/editor/latex/visual/visual-writing.ts
+msgid "{words} words"
+msgstr "{words} 词"
+
 #: src/project/arxiv-export.ts
 msgid "{written} is {file} on disk, and {more} more; arXiv can fail to find them"
 msgstr "{written} 在磁盘上是 {file}，另有 {more} 个；arXiv 可能找不到它们"
@@ -1446,6 +1454,10 @@ msgstr "1 票"
 #: src/papers/add-papers-sheet.tsx
 msgid "1 waits for your choice"
 msgstr "1 篇等你选择"
+
+#: src/editor/latex/visual/visual-writing.ts
+msgid "1 word"
+msgstr "1 词"
 
 #: src/project/manuscript-checklist.tsx
 msgid "1 word over"
@@ -19854,6 +19866,10 @@ msgstr "请先输入回复"
 #: src/trellis/trellis-titlebar.tsx
 msgid "Writing"
 msgstr "写作"
+
+#: src/app/use-command-table.ts
+msgid "Writing mode"
+msgstr "写作模式"
 
 #: src/build/build-log-messages.ts
 msgid "XeLaTeX and LuaLaTeX have no Times in their default encoding, so LaTeX fell back to Latin Modern: add {command} after the template, or build with pdfLaTeX."

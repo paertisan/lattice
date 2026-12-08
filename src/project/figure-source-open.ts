@@ -14,25 +14,29 @@ export const isDrawingFile = (path: string) => DRAWING_FILE.test(path);
 const run = () => import("./figure-source-run");
 
 /**
- * A music example's source is a LilyPond score: text, which Lattice edits
- * itself. Whatever shows project files (the file tree) says how one opens
- * here; with nothing showing them, the host reveals the score like any other
- * file it has no program for.
+ * A music example's source is a LilyPond score. It opens in the score editor
+ * installed on this machine (Frescobaldi), where the music is engraved beside
+ * the text as it is written; saving there engraves the example here again.
+ * Without one, a score is text, which Lattice edits itself: whatever shows
+ * project files (the file tree) says how one opens here, and with nothing
+ * showing them the host reveals the score like any other file it has no
+ * program for.
  */
 let openScore: ((path: string) => void) | null = null;
 
-/** Opens scores with `open` until the returned function is called. */
+/** Opens scores with `open`, where no score editor takes them, until the returned function is called. */
 export function openScoresWith(open: (path: string) => void): () => void {
   openScore = open;
   return () => { if (openScore === open) openScore = null; };
 }
 
 export const openFigureSource = (source: string): Promise<void> => {
-  if (openScore && SCORE_FILE.test(source)) {
-    openScore(source);
-    return Promise.resolve();
-  }
-  return run().then((module) => module.openFigureSource(source));
+  if (!SCORE_FILE.test(source)) return run().then((module) => module.openFigureSource(source));
+  return run().then(async (module) => {
+    if (await module.openScoreInEditor(source)) return;
+    if (openScore) openScore(source);
+    else await module.openFigureSource(source);
+  });
 };
 
 /** Opens the drawing the first of these entry files that is a figure was made from; false when none is. */

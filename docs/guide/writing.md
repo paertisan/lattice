@@ -11,6 +11,19 @@ The choice applies to every `.tex` file and is remembered; it is also in the ⋯
 
 ![main.tex in Visual mode, with the title and abstract drawn in place](images/en-visual.webp)
 
+### Writing mode
+
+**Writing mode** (`⌘⇧Y`, or **Writing mode** in the command palette) is for the hours when you only write. It is [focus mode](workspaces.md) with the `.tex` file in Visual, set like a sheet in a typewriter:
+
+- The page is one narrow column in a writer's monospace (iA Writer Duo), with no line numbers, tabs, panels or status bar. The preamble stays folded, and the title bar keeps only the document's name; its controls come back under the pointer.
+- **Sentence focus**: the sentence you are in keeps its ink and the rest of the page goes quiet.
+- **Typewriter scrolling**: the line you are writing stays in the middle of the window.
+- **Notes are numbers.** A `\footnote`, and in a document whose citations print as footnotes (biblatex-chicago's notes style, `autocite=footnote`) an `\autocite` or `\footcite`, draws as its raised number, counted as LaTeX will count it. Rest the pointer on one for the source it cites; move the caret into it to edit its source (`\autocite[311]{kerman1980}`).
+- **Music examples and figures** sit in the text where they will print, without a box. Its **Edit drawing** button opens what it was made from; a [music example](#writing-about-music) opens in Frescobaldi when it is installed.
+- A word count under the page follows the document as you type, or counts the selection.
+
+`⌘⇧Y` or `Esc` leaves, and Source or Visual comes back as you had it. Outside writing mode nothing changes.
+
 Useful while writing:
 
 - **Format keys**: `⌘B` bold, `⌘I` emphasis, `⌘⇧M` inline math, `⌘/` comment a line, `⌘⌥E` wrap in an equation, `⌘⇧E` wrap in an environment, `⌘⌥I` an itemize list, `⌘⌥M` math symbols. The full list is in **Keyboard shortcuts** (`⌘?`).
@@ -34,7 +47,7 @@ A music example is a [LilyPond](https://lilypond.org) score kept in the project 
 
 1. Make a new file such as `figures/opening.ly`. It starts as a bar to write over, and opens in the editor with LilyPond highlighting.
 2. Right-click it in the Project panel and choose **Use as music example**. Lattice engraves the score, cropped to the music, and puts it at the cursor in the LaTeX file you were last in, as an example with its caption and label to fill in.
-3. Edit the score and it is engraved again when it saves. That happens on its own once **Allow shell escape** is on in the project's settings; otherwise a notice offers **Update figure**. `⌘`-double-click an example in the PDF to open its score.
+3. Edit the score and it is engraved again when it saves. That happens on its own once **Allow shell escape** is on in the project's settings; otherwise a notice offers **Update figure**. `⌘`-double-click an example in the PDF, or press its **Edit drawing** button in Visual mode, to open its score: in Frescobaldi when it is installed, where the music is engraved beside the text as you write it, and otherwise in Lattice's own editor. Saving in either engraves the example here again.
 
 The score needs only the music: Lattice sets the staff size, removes the indent and the tagline, and crops the page. Anything the score sets itself replaces those. LilyPond must be installed (`brew install lilypond`). A score can run code as it is engraved, so read one that someone else wrote before you update it.
 

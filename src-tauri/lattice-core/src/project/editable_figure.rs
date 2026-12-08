@@ -348,6 +348,47 @@ pub fn figure_source_to_open(
     })
 }
 
+/// The score editors a music example's source opens in, by bundle identifier:
+/// Frescobaldi for macOS, then Frescobaldi itself.
+#[cfg(target_os = "macos")]
+const SCORE_EDITORS: [&str; 2] = ["io.github.paertisan.frescobaldi", "org.frescobaldi.frescobaldi"];
+
+/// A LilyPond score inside the project, to hand to a score editor.
+pub fn score_to_open(root: &Path, source: &str) -> Result<PathBuf, String> {
+    let path = safe_path(root, source)?;
+    if !path.is_file() {
+        return Err(format!("{source} could not be found."));
+    }
+    match extension_of(&path).as_str() {
+        "ly" | "ily" => Ok(path),
+        _ => Err(format!("{source} is not a LilyPond score.")),
+    }
+}
+
+/// Opens `score` in the score editor installed here; false when there is
+/// none, and the score is then the caller's to open. The editor is named by
+/// its bundle identifier, never by whatever program the system has for the
+/// file, so a project's score only ever opens in a score editor.
+pub fn open_in_score_editor(score: &Path) -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        SCORE_EDITORS.iter().any(|editor| {
+            std::process::Command::new("/usr/bin/open")
+                .arg("-b")
+                .arg(editor)
+                .arg(score)
+                .stderr(std::process::Stdio::null())
+                .status()
+                .is_ok_and(|status| status.success())
+        })
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = score;
+        false
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -560,5 +601,20 @@ mod tests {
         }
         assert!(shown("figures/missing.reactio", false).is_err());
         assert!(shown("../a.reactio", true).is_err());
+    }
+
+    #[test]
+    fn hands_only_a_score_inside_the_project_to_a_score_editor() {
+        let fixture = Fixture::project("score-open");
+        fs::create_dir_all(fixture.root.join("figures")).unwrap();
+        for name in ["opening.ly", "motifs.ILY", "run.command"] {
+            fs::write(fixture.root.join("figures").join(name), "x").unwrap();
+        }
+        let score = |name: &str| score_to_open(&fixture.root, name);
+        assert!(score("figures/opening.ly").is_ok_and(|path| path.ends_with("figures/opening.ly")));
+        assert!(score("figures/motifs.ILY").is_ok());
+        assert!(score("figures/run.command").is_err());
+        assert!(score("figures/missing.ly").is_err());
+        assert!(score("../opening.ly").is_err());
     }
 }

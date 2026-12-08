@@ -34,8 +34,9 @@
       ],
       "project": ["src/**", "scripts/**", "tools/**"],
       // src/assets/fonts/reading-aids/reading-aids.css names these packages'
-      // WOFF2 files in url(), which Vite resolves and knip does not read.
-      "ignoreDependencies": ["@fontsource/atkinson-hyperlegible", "@fontsource/opendyslexic"]
+      // WOFF2 files in url(), which Vite resolves and knip does not read; so
+      // does writing mode's face in src/editor/latex/visual/latex-writing.css.
+      "ignoreDependencies": ["@fontsource/atkinson-hyperlegible", "@fontsource/opendyslexic", "@fontsource/ia-writer-duo"]
     },
     "tools/open-slide-runtime": {
       "entry": ["*.mjs"],

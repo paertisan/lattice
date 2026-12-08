@@ -211,9 +211,12 @@ the LaTeX editor last in use. In a document that declares an `example` float
 (`\DeclareFloatingEnvironment{example}`, as the Chicago music article template
 does) it goes in one, labelled `ex:`; otherwise in a `figure`.
 
-A score is text, so it is edited in Lattice: it opens from the tree like any
-source file, with LilyPond highlighting, and Cmd/Ctrl+double-click on the
-example in the PDF opens it too. A new `.ly` file starts as a bar to write
+A score is text, so Lattice edits it: it opens from the tree like any source
+file, with LilyPond highlighting. Cmd/Ctrl+double-click on the example in the
+PDF, and the example's Edit drawing button in Visual mode, open it in a score
+editor instead when one is installed: on macOS Frescobaldi, named by its bundle
+identifier (`open_in_score_editor`), never the program the system has for the
+file. Without one the score opens in Lattice as before. A new `.ly` file starts as a bar to write
 over. Saving it engraves the example again and rebuilds the document, under the
 same rule as a drawing: on its own in a trusted project for a score someone
 here made an example, otherwise behind **Update figure**.

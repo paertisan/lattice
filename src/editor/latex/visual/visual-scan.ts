@@ -8,7 +8,7 @@
  * that source stays as written.
  */
 import {
-  ACCENTS, BOXED_ENVIRONMENTS, CITATION_COMMANDS, COMPOUND_COMMANDS, DISPLAY_MATH_ENVIRONMENTS, FIGURE_ENVIRONMENTS,
+  ACCENTS, BOXED_ENVIRONMENTS, CITATION_COMMANDS, MULTICITE_COMMAND, COMPOUND_COMMANDS, DISPLAY_MATH_ENVIRONMENTS, FIGURE_ENVIRONMENTS,
   HEADING_LEVELS, IMPORT_COMMANDS, INCLUDE_COMMANDS, LAYOUT_COMMANDS, LIST_ENVIRONMENTS, LITERALS, MARKER_COMMANDS, REFERENCE_COMMANDS,
   SIZE_SWITCHES, SOURCE_ENVIRONMENTS, STYLE_COMMANDS, STYLE_SWITCHES, TABLE_ENVIRONMENTS, type TextStyle,
 } from "./visual-symbols";
@@ -82,10 +82,14 @@ const ARGUMENT_LIMIT = 1_000;
  * Scan `text`, which starts at `offset` in the document, with `open` the
  * environments already open there (outermost first; lists with their item
  * counts so far). Returns the constructs found, in source order of their
- * start, and the environments open at the end of `text`.
+ * start, and the environments open at the end of `text`. `floats` are the
+ * float environments of the document at hand, where its preamble declares
+ * its own (visual-notes.ts).
  */
-export function scanConstructs(text: string, offset: number, open: readonly ScanFrame[] = []): { constructs: Construct[]; open: ScanFrame[] } {
-  return new Scanner(text, offset, open).run();
+export function scanConstructs(
+  text: string, offset: number, open: readonly ScanFrame[] = [], floats: ReadonlySet<string> = FIGURE_ENVIRONMENTS,
+): { constructs: Construct[]; open: ScanFrame[] } {
+  return new Scanner(text, offset, open, floats).run();
 }
 
 class Scanner {
@@ -93,7 +97,9 @@ class Scanner {
   private readonly frames: Frame[] = [];
   private readonly environments: ScanFrame[];
 
-  constructor(private readonly text: string, private readonly offset: number, open: readonly ScanFrame[]) {
+  constructor(
+    private readonly text: string, private readonly offset: number, open: readonly ScanFrame[], private readonly floats: ReadonlySet<string>,
+  ) {
     this.environments = open.map((frame) => ({ ...frame }));
   }
 
@@ -411,7 +417,7 @@ class Scanner {
   private caption(at: number, end: number): number {
     const next = this.spaces(this.options(end, 1).end);
     if (this.text[next] !== "{") return end;
-    const float = [...this.environments].reverse().find((frame) => FIGURE_ENVIRONMENTS.has(frame.name))?.name ?? null;
+    const float = [...this.environments].reverse().find((frame) => this.floats.has(frame.name))?.name ?? null;
     this.frames.push({ type: "caption", at: next, open: this.span(at, next + 1), float });
     return next + 1;
   }
@@ -435,10 +441,19 @@ class Scanner {
     if (!group || /[{}\\]/.test(group.inner)) return end;
     const keys = group.inner.split(",").map((key) => key.trim()).filter(Boolean);
     if (!keys.length) return end;
-    this.push(at, group.end, citation
+    let last = group.end;
+    // A multicite's further sources follow at once, each with its own notes.
+    while (citation && MULTICITE_COMMAND.test(name)) {
+      const more = this.text[last] === "[" ? this.options(last, 2).end : last;
+      const source = this.text[more] === "{" ? this.group(more) : null;
+      if (!source || /[{}\\]/.test(source.inner)) break;
+      keys.push(...source.inner.split(",").map((key) => key.trim()).filter(Boolean));
+      last = source.end;
+    }
+    this.push(at, last, citation
       ? { kind: "citation", command: name, keys, notes: options.values }
       : { kind: "reference", command: name, keys });
-    return group.end;
+    return last;
   }
 
   private label(at: number, end: number): number {
@@ -522,7 +537,7 @@ class Scanner {
       const close = TABLE_ENVIRONMENTS.has(name) ? environmentClose(text, name, group.end) : verbatimClose(text, name, group.end);
       if (!close) return text.length;
       // A table outside a float draws as a table; in one, the float draws it.
-      if (TABLE_ENVIRONMENTS.has(name) && !this.environments.some((frame) => FIGURE_ENVIRONMENTS.has(frame.name))) {
+      if (TABLE_ENVIRONMENTS.has(name) && !this.environments.some((frame) => this.floats.has(frame.name))) {
         this.push(at, close.end, { kind: "block", name });
       }
       return close.end;
@@ -537,7 +552,7 @@ class Scanner {
       });
       return close + closeToken.length;
     }
-    const known = LIST_ENVIRONMENTS.has(name) || FIGURE_ENVIRONMENTS.has(name) || BOXED_ENVIRONMENTS.has(name) || name === "document";
+    const known = LIST_ENVIRONMENTS.has(name) || this.floats.has(name) || BOXED_ENVIRONMENTS.has(name) || name === "document";
     // An optional argument belongs to the token: `\begin{figure}[t]`, `\begin{theorem}[Fermat]`.
     const option = known ? this.group(this.spaces(group.end), "[", "]") : null;
     const stop = option ? option.end : group.end;
@@ -564,15 +579,15 @@ class Scanner {
     const depth = this.environments.filter((frame) => LIST_ENVIRONMENTS.has(frame.name)).length;
     if (index >= 0) {
       const { start, at: begin } = this.environments[index];
-      if (FIGURE_ENVIRONMENTS.has(name) && start !== undefined) this.numberCaptions(start);
+      if (this.floats.has(name) && start !== undefined) this.numberCaptions(start);
       // The outermost float, begun in this scan, draws as one block.
-      const outermost = !this.environments.slice(0, index).some((frame) => FIGURE_ENVIRONMENTS.has(frame.name));
-      if (FIGURE_ENVIRONMENTS.has(name) && outermost && begin !== undefined) {
+      const outermost = !this.environments.slice(0, index).some((frame) => this.floats.has(frame.name));
+      if (this.floats.has(name) && outermost && begin !== undefined) {
         this.constructs.push({ kind: "block", name, from: begin, to: this.offset + end });
       }
       this.environments.length = index;
     }
-    if (LIST_ENVIRONMENTS.has(name) || FIGURE_ENVIRONMENTS.has(name) || BOXED_ENVIRONMENTS.has(name) || name === "document") {
+    if (LIST_ENVIRONMENTS.has(name) || this.floats.has(name) || BOXED_ENVIRONMENTS.has(name) || name === "document") {
       this.push(at, end, { kind: "environment", name, begin: false, depth, argument: null });
     }
   }
