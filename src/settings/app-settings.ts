@@ -540,13 +540,14 @@ export function loadAppearance(): AppearanceSettings {
     hiddenTitlebarTools: [],
     tabStyle: "filled",
     tint: "graphite",
-    accent: "graphite",
+    // This fork: blue, and Weft & Warp below, whose caret takes the accent.
+    accent: "blue",
     theme: "",
     translucency: "subtle",
     // GitHub was the default before VS Code. A stored "github" stays: the whole
     // object is written on any change, so a defaulted one cannot be told
     // from one the writer picked.
-    codeTheme: "vscode",
+    codeTheme: "lattice",
     codeThemeVariant: "auto",
   };
   return safely(() => {

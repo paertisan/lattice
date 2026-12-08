@@ -94,8 +94,8 @@ textarea {
   --success: #2c785c;
   --warning: #8d6400;
   --info: #6488c5;
-  --brand-weft: #4e5c1d;
-  --brand-warp: #909e42;
+  --brand-weft: #0b4fa3;
+  --brand-warp: #4f96e3;
   --brand-glint: rgba(255, 255, 255, 0.85);
   /* File glyphs, one hue per kind; each clears 3:1 on the sheet, the lift
      and a selected row. Folders are manila. */
@@ -211,8 +211,8 @@ textarea {
   --warning: #d7a62b;
   --info: #8fabd8;
   --focus: #7f97ff;
-  --brand-weft: #8a9c3e;
-  --brand-warp: #c5ce80;
+  --brand-weft: #5b9bea;
+  --brand-warp: #a9cdf7;
   --brand-glint: rgba(255, 255, 255, 0.7);
   --glyph-tex: #8fa5ff;
   --glyph-style: #bba3f2;
