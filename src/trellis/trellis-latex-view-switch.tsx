@@ -21,6 +21,12 @@ import type { TrellisController } from "./trellis-controller";
 
 type Choice = LatexView | "writing";
 
+/** Outside the component: React Compiler does not compile one that holds an import(). */
+function choose(controller: TrellisController, choice: Choice): void {
+  if (choice !== "writing") return chooseLatexView(choice);
+  void import("../editor/latex/latex-writing-mode").then((mode) => mode.setWritingMode(controller, true));
+}
+
 export const LatexViewSwitch = memo(function LatexViewSwitch({ controller, active, reserve }: {
   controller: TrellisController;
   active: boolean;
@@ -37,10 +43,6 @@ export const LatexViewSwitch = memo(function LatexViewSwitch({ controller, activ
     { value: "visual" as const, label: <><Type size={14} /><span className="trellis-mode-name">{visualName}</span></>, title: visualName },
     { value: "writing" as const, label: <><PenLine size={14} /><span className="trellis-mode-name">{writingName}</span></>, title: writingName },
   ];
-  const choose = (choice: Choice) => {
-    if (choice !== "writing") return chooseLatexView(choice);
-    void import("../editor/latex/latex-writing-mode").then((mode) => mode.setWritingMode(controller, true));
-  };
   if (!active) return reserve(<SegmentedControl<Choice> value="source" onChange={() => {}} ariaLabel="" className="trellis-view-switcher" items={items} />);
-  return <SegmentedControl<Choice> value={view} onChange={choose} ariaLabel={t`LaTeX editor view`} className="trellis-view-switcher" items={items} />;
+  return <SegmentedControl<Choice> value={view} onChange={(choice) => choose(controller, choice)} ariaLabel={t`LaTeX editor view`} className="trellis-view-switcher" items={items} />;
 });
