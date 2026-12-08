@@ -27,14 +27,16 @@ import { LayoutSwitch } from "./trellis-workspace-switch";
 import { workspaceShortcut } from "./trellis-workspaces";
 import { FOCUS_MODE_KEY } from "./trellis-keymap";
 import { comboText } from "../app/key-combos";
+import { panelOn } from "../platform/fork-entry-points";
 
-const CORE_PANELS = [
+// Less the panels this fork switches off, here and among the tools below (platform/fork-entry-points.ts).
+const CORE_PANELS = ([
   { kind: "project", icon: <FolderTree size={14} /> },
   { kind: "papers", icon: <Library size={14} /> },
   { kind: "agent", icon: <Bot size={14} /> },
   { kind: "pdf", icon: <FileText size={14} /> },
   { kind: "terminal", icon: PANEL_ICONS.terminal },
-] as const satisfies ReadonlyArray<{ kind: TrellisSingleton; icon: unknown }>;
+] as const satisfies ReadonlyArray<{ kind: TrellisSingleton; icon: unknown }>).filter(({ kind }) => panelOn(kind));
 
 /**
  * The Panels menu's toggles, one per core panel: checked while the panel is
@@ -269,7 +271,7 @@ export const TrellisTitlebar = memo(function TrellisTitlebar({ controller, onSea
           <PanelToggles controller={controller} onShow={handOffFocus} />
           <DropdownMenuSeparator />
           <DropdownMenuLabel>{t`Tools`}</DropdownMenuLabel>
-          {TOOL_KINDS.map((kind) => (
+          {TOOL_KINDS.filter(panelOn).map((kind) => (
             <DropdownMenuItem key={kind} onSelect={() => showPanel(kind)}>{PANEL_ICONS[kind]}{title(kind)}</DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />

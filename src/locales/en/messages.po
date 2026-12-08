@@ -1515,14 +1515,6 @@ msgstr "A copy must keep a text file's extension, such as .tex or .txt."
 msgid "A deck from another project is open in another window"
 msgstr "A deck from another project is open in another window"
 
-#: src/settings/spelling-languages-row.tsx
-msgid "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-msgstr "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-
-#: src/project/figure-source-refresh.ts
-msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-msgstr "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-
 #: src/project/figure-source-refresh.ts
 msgid "A drawing changed: {path}"
 msgstr "A drawing changed: {path}"
@@ -1696,10 +1688,6 @@ msgstr "A spreadsheet must contain between 1 and 200 sheets"
 msgid "a terminal command"
 msgstr "a terminal command"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "A TeX error stops the document before its first page. Live preview starts once it compiles."
-msgstr "A TeX error stops the document before its first page. Live preview starts once it compiles."
-
 #: src/platform/host-errors-workspace.ts
 msgid "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
 msgstr "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
@@ -1743,10 +1731,6 @@ msgstr "abstract"
 #: src/project/paper-inspector.tsx
 msgid "Abstract"
 msgstr "Abstract"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Abstract environment"
-msgstr "Abstract environment"
 
 #: src/settings/grammar-settings.tsx
 #: src/settings/settings-search-index.ts
@@ -2852,6 +2836,10 @@ msgstr "BasicTeX installation progress"
 msgid "BasicTeX installed"
 msgstr "BasicTeX installed"
 
+#: src/onboarding/get-started-steps.ts
+msgid "BasicTeX is about 1 GB."
+msgstr "BasicTeX is about 1 GB."
+
 #: src/build/tex-package-updates.ts
 msgid "BasicTeX is installed, but its LaTeX packages could not be updated. Update them later from Settings → TeX doctor."
 msgstr "BasicTeX is installed, but its LaTeX packages could not be updated. Update them later from Settings → TeX doctor."
@@ -2927,10 +2915,6 @@ msgstr "Biber bibliography processor"
 msgid "biblatex bibliography file"
 msgstr "biblatex bibliography file"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Bibliographic citation (requires natbib or compatible package)"
-msgstr "Bibliographic citation (requires natbib or compatible package)"
-
 #: src/editor/latex/latex-diagnostics.ts
 #: src/trellis/trellis-build-sequence.tsx
 msgid "bibliography"
@@ -2962,17 +2946,9 @@ msgstr "BibTeX bibliography files"
 msgid "BibTeX bibliography processor"
 msgstr "BibTeX bibliography processor"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "BibTeX bibliography style"
-msgstr "BibTeX bibliography style"
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "BibTeX preview"
 msgstr "BibTeX preview"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Big section heading."
-msgstr "Big section heading."
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Big triangle down"
@@ -3015,10 +2991,6 @@ msgstr "Black text reads clearly"
 #: src/project/project-dialogs.tsx
 msgid "Blank article"
 msgstr "Blank article"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Block math equation rendered with KaTeX from a LaTeX source string."
-msgstr "Block math equation rendered with KaTeX from a LaTeX source string."
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Block quotation"
@@ -3069,10 +3041,6 @@ msgstr "Bold (\\textbf)"
 msgid "Bold math"
 msgstr "Bold math"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Bold text command"
-msgstr "Bold text command"
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "Book"
 msgstr "Book"
@@ -3102,10 +3070,6 @@ msgstr "Bottom center"
 #: src/settings/settings-search-index.ts
 msgid "Bottom right"
 msgstr "Bottom right"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Bottom table rule"
-msgstr "Bottom table rule"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Brace-delimited matrix"
@@ -3550,10 +3514,6 @@ msgstr "Capital xi"
 msgid "Caption"
 msgstr "Caption"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Caption of a figure or table"
-msgstr "Caption of a figure or table"
-
 #: src/editor/markdown/engine/views/component-views.tsx
 msgid "Caution"
 msgstr "Caution"
@@ -3569,10 +3529,6 @@ msgstr "Center"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Center the rest of this group"
 msgstr "Center the rest of this group"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Centered block"
-msgstr "Centered block"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Centered dot"
@@ -3632,10 +3588,6 @@ msgstr "Changes in {path}"
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Chapter"
 msgstr "Chapter"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Chapter heading"
-msgstr "Chapter heading"
 
 #: src/overleaf/overleaf-collab.tsx
 msgid "Chat"
@@ -3777,10 +3729,6 @@ msgstr "Checklist template"
 msgid "Checklist templates"
 msgstr "Checklist templates"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Checklist with checkboxes."
-msgstr "Checklist with checkboxes."
-
 #: src/project/arxiv-export-dialog.tsx
 msgid "Checks"
 msgstr "Checks"
@@ -3917,11 +3865,6 @@ msgstr "Choose files and folders to import into the project root"
 msgid "Choose folder…"
 msgstr "Choose folder…"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Choose Ignore on a grammar suggestion to add one"
-msgstr "Choose Ignore on a grammar suggestion to add one"
-
 #: src/editor/markdown/engine/chrome/pickers.tsx
 msgid "Choose image to upload"
 msgstr "Choose image to upload"
@@ -3937,10 +3880,6 @@ msgstr "Choose pdf, xelatex, or lualatex."
 #: src/project/local-templates.tsx
 msgid "Choose template source"
 msgstr "Choose template source"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Choose the document class"
-msgstr "Choose the document class"
 
 #: src/platform/host-errors-workspace.ts
 msgid "Choose the library's .bib file by its full path."
@@ -4124,10 +4063,6 @@ msgstr "citations or references"
 #: src/onboarding/get-started-steps.ts
 msgid "Cite a paper"
 msgstr "Cite a paper"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Cite bibliography entries"
-msgstr "Cite bibliography entries"
 
 #: src/papers/bib-visual-editor.tsx
 #: src/project/paper-library.tsx
@@ -4411,10 +4346,6 @@ msgstr "Collapse {name}"
 msgid "Collapsible"
 msgstr "Collapsible"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Collapsible section with a clickable summary."
-msgstr "Collapsible section with a clickable summary."
-
 #: src/telemetry/app-log.tsx
 msgid "Collecting runtime logs…"
 msgstr "Collecting runtime logs…"
@@ -4428,10 +4359,6 @@ msgstr "color"
 #: src/settings/theme-settings.tsx
 msgid "Color theme"
 msgstr "Color theme"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Colored text"
-msgstr "Colored text"
 
 #. placeholder {0}: c + 1
 #: src/editor/insert/table-generator-dialog.tsx
@@ -5492,10 +5419,6 @@ msgstr "Credentials are masked, but paths and document text may remain"
 msgid "credits licenses fonts open source libraries third-party notices"
 msgstr "credits licenses fonts open source libraries third-party notices"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Cross-reference label"
-msgstr "Cross-reference label"
-
 #: src/papers/bibliography-audit.tsx
 msgid "Crossref"
 msgstr "Crossref"
@@ -5669,23 +5592,10 @@ msgstr "Default"
 msgid "Default provider"
 msgstr "Default provider"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define a command"
-msgstr "Define a command"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define a theorem-like environment"
-msgstr "Define a theorem-like environment"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define an environment"
-msgstr "Define an environment"
-
 #: src/project/references-panel.tsx
 msgid "definition"
 msgstr "definition"
 
-#: src/editor/latex/latex-command-completions.ts
 #: src/editor/markdown/engine/lattice-visual-editor.tsx
 msgid "Definition"
 msgstr "Definition"
@@ -5854,10 +5764,6 @@ msgstr "Diagnostic log saved"
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Diagram from Mermaid source — flowchart, sequence, class, state, ER, gantt, pie."
-msgstr "Diagram from Mermaid source — flowchart, sequence, class, state, ER, gantt, pie."
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Diamond operator"
 msgstr "Diamond operator"
@@ -5947,14 +5853,6 @@ msgstr "Dock below the page"
 msgid "Dock beside documents"
 msgstr "Dock beside documents"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document authors"
-msgstr "Document authors"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document date"
-msgstr "Document date"
-
 #: src/app/format-document.ts
 msgid "Document is already formatted."
 msgstr "Document is already formatted."
@@ -5966,10 +5864,6 @@ msgstr "Document outline"
 #: src/editor/markdown/document-heading-rail.tsx
 msgid "Document sections"
 msgstr "Document sections"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document title"
-msgstr "Document title"
 
 #: src/app/focus-mode-bar.tsx
 #: src/trellis/trellis-header-tools.tsx
@@ -6130,8 +6024,8 @@ msgid "Downloading full text and figures…"
 msgstr "Downloading full text and figures…"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
-msgstr "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
+msgid "Downloading rtex, about 4 MB"
+msgstr "Downloading rtex, about 4 MB"
 
 #: src/live-preview/live-preview-settings.tsx
 msgid "Downloading rtex… {percent}%"
@@ -6369,10 +6263,6 @@ msgid "Edit table"
 msgstr "Edit table"
 
 #: src/onboarding/get-started-steps.ts
-msgid "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
-msgstr "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
-
-#: src/onboarding/get-started-steps.ts
 msgid "Edit the title line in main.tex and press {saveKeys} to update the PDF beside it."
 msgstr "Edit the title line in main.tex and press {saveKeys} to update the PDF beside it."
 
@@ -6449,20 +6339,12 @@ msgid "Ellipsis"
 msgstr "Ellipsis"
 
 #: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Embed an image with optional alt text."
-msgstr "Embed an image with optional alt text."
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
 msgid "Emoji"
 msgstr "Emoji"
 
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Emphasis (\\emph)"
 msgstr "Emphasis (\\emph)"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Emphasized text command"
-msgstr "Emphasized text command"
 
 #: src/trellis/trellis-workspace.tsx
 msgid "Empty"
@@ -6499,10 +6381,6 @@ msgstr "Empty set (variant)"
 #: src/history/versions-timeline.tsx
 msgid "Enable version tracking"
 msgstr "Enable version tracking"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "End an environment"
-msgstr "End an environment"
 
 #: src/editor/latex/visual/visual-decorations.ts
 msgid "End of document"
@@ -6687,10 +6565,6 @@ msgstr "Every panel is closed"
 msgid "Every spot decided"
 msgstr "Every spot decided"
 
-#: src/app/use-tex-setup.ts
-msgid "Every tool Lattice needs is installed"
-msgstr "Every tool Lattice needs is installed"
-
 #: src/history/history-drawer.tsx
 msgid "Everything"
 msgstr "Everything"
@@ -6860,10 +6734,6 @@ msgstr "Failed to send \"{path}\" to Overleaf: {error}"
 msgid "Failed to upload \"{path}\" to Overleaf: {cause}"
 msgstr "Failed to upload \"{path}\" to Overleaf: {cause}"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fenced code block with monospace text."
-msgstr "Fenced code block with monospace text."
-
 #: src/overleaf/overleaf-review.tsx
 msgid "Fetching the Overleaf copy…"
 msgstr "Fetching the Overleaf copy…"
@@ -6887,10 +6757,6 @@ msgstr "Fields"
 #: src/papers/bibliography-audit.tsx
 msgid "Fields and BibTeX"
 msgstr "Fields and BibTeX"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fifth-level heading."
-msgstr "Fifth-level heading."
 
 #: src/editor/insert/figure-insert-dialog.tsx
 msgid "fig:name (optional)"
@@ -7039,11 +6905,6 @@ msgstr "Filter project changes"
 msgid "Filter shortcuts"
 msgstr "Filter shortcuts"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Filter to find a rule; these apply to every project"
-msgstr "Filter to find a rule; these apply to every project"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Final sigma"
 msgstr "Final sigma"
@@ -7176,14 +7037,6 @@ msgstr "Float"
 msgid "Float over the page"
 msgstr "Float over the page"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Floating figure with image, caption, and label (requires graphicx)"
-msgstr "Floating figure with image, caption, and label (requires graphicx)"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Floating table with ruled rows (requires booktabs)"
-msgstr "Floating table with ruled rows (requires booktabs)"
-
 #: src/canvas/proofread-card.tsx
 msgid "flow"
 msgstr "flow"
@@ -7225,6 +7078,10 @@ msgstr "Folder {source}"
 msgid "Folders"
 msgstr "Folders"
 
+#: src/settings/spelling-languages-row.tsx
+msgid "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
+msgstr "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
+
 #: src/settings/editor-font-settings.tsx
 #: src/settings/settings-search-index.ts
 msgid "Font"
@@ -7257,10 +7114,6 @@ msgid "Footnote {label}"
 msgstr "Footnote {label}"
 
 #: src/editor/latex/latex-vocabulary.ts
-msgid "Footnote at the cursor"
-msgstr "Footnote at the cursor"
-
-#: src/editor/latex/latex-vocabulary.ts
 msgid "For all"
 msgstr "For all"
 
@@ -7286,10 +7139,6 @@ msgstr "Format document"
 msgid "Format selected LaTeX"
 msgstr "Format selected LaTeX"
 
-#: src/app/format-document.ts
-msgid "Formatted with latexindent."
-msgstr "Formatted with latexindent."
-
 #: src/canvas/markdown-source-toolbar.tsx
 #: src/editor/markdown/engine/chrome/selection-toolbar.tsx
 #: src/papers/bibliography-audit.tsx
@@ -7308,10 +7157,6 @@ msgstr "Formulas"
 msgctxt "Document history"
 msgid "Forward"
 msgstr "Forward"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fourth-level heading."
-msgstr "Fourth-level heading."
 
 #: src/history/compare-versions.tsx
 msgid "From"
@@ -7627,10 +7472,6 @@ msgstr "Greater than or equal"
 msgid "Green"
 msgstr "Green"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Grid of rows and columns with a header row."
-msgstr "Grid of rows and columns with a header row."
-
 #: src/project/paper-list-toolbar.tsx
 msgid "Group"
 msgstr "Group"
@@ -7810,10 +7651,6 @@ msgstr "Highlight color"
 msgid "Highlight on p. {0}"
 msgstr "Highlight on p. {0}"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Highlight tips, warnings, and notes."
-msgstr "Highlight tips, warnings, and notes."
-
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Highlight: {lastHighlight}"
 msgstr "Highlight: {lastHighlight}"
@@ -7856,18 +7693,6 @@ msgstr "Hook right arrow"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Horizontal rule in a table"
 msgstr "Horizontal rule in a table"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Horizontal rule that divides sections."
-msgstr "Horizontal rule that divides sections."
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Horizontal space"
-msgstr "Horizontal space"
-
-#: src/settings/model-endpoint-settings.tsx
-msgid "How the endpoint expects requests."
-msgstr "How the endpoint expects requests."
 
 #: src/papers/bib-entry-dialog.tsx
 msgid "How the entry reads"
@@ -8042,14 +7867,6 @@ msgstr "Import ZIP"
 msgid "Important"
 msgstr "Important"
 
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into {targetDirectory}"
-msgstr "Imported “{name}” into {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into the project root"
-msgstr "Imported “{name}” into the project root"
-
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}” — cite it with {citationCommand}."
 msgstr "Imported “{title}” — cite it with {citationCommand}."
@@ -8057,35 +7874,6 @@ msgstr "Imported “{title}” — cite it with {citationCommand}."
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}”."
 msgstr "Imported “{title}”."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into {targetDirectory}."
-msgstr "Imported {count} figure into {targetDirectory}."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into the project root."
-msgstr "Imported {count} figure into the project root."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into {targetDirectory}."
-msgstr "Imported {count} figures into {targetDirectory}."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into the project root."
-msgstr "Imported {count} figures into the project root."
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into {targetDirectory}"
-msgstr "Imported {count} items into {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into the project root"
-msgstr "Imported {count} items into the project root"
-
-#. placeholder {0}: work.arxivId
-#: src/papers/literature-discovery-panel.tsx
-msgid "Imported arXiv:{0}"
-msgstr "Imported arXiv:{0}"
 
 #: src/app/use-project-tree.ts
 msgid "Importing files…"
@@ -8141,10 +7929,6 @@ msgstr "In progress"
 msgid "In Terminal:"
 msgstr "In Terminal:"
 
-#: src/onboarding/get-started-steps.ts
-msgid "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-msgstr "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-
 #: src/platform/host-errors-workspace.ts
 msgid "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
 msgstr "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
@@ -8152,6 +7936,11 @@ msgstr "In the newer version, {chain} read each other with \\input, so latexdiff
 #: src/platform/host-errors-workspace.ts
 msgid "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
 msgstr "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
+
+#: src/settings/settings-dialog.tsx
+#: src/settings/settings-search-index.ts
+msgid "In the project’s .research/build folder; the PDF stays beside the document"
+msgstr "In the project’s .research/build folder; the PDF stays beside the document"
 
 #: src/app/app-command-overlays.tsx
 #: src/editor/latex/highlight-palette.tsx
@@ -8179,10 +7968,6 @@ msgstr "In use"
 msgctxt "margin review"
 msgid "In view"
 msgstr "In view"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Include another TeX file"
-msgstr "Include another TeX file"
 
 #: src/telemetry/app-log.tsx
 msgid "Include app and Agent runtime logs"
@@ -8219,10 +8004,6 @@ msgstr "Increment year"
 #: src/editor/editor-keymap.ts
 msgid "Indent or outdent"
 msgstr "Indent or outdent"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Indented blockquote for citations."
-msgstr "Indented blockquote for citations."
 
 #: src/papers/audit-messages.ts
 msgid "Independent metadata unavailable"
@@ -8262,10 +8043,6 @@ msgstr "Inline another TeX file"
 msgid "Inline code"
 msgstr "Inline code"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Inline LaTeX math rendered with KaTeX."
-msgstr "Inline LaTeX math rendered with KaTeX."
-
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Inline math"
 msgstr "Inline math"
@@ -8303,10 +8080,6 @@ msgstr "Insert \\cite{…}"
 msgid "Insert \\ref{…}"
 msgstr "Insert \\ref{…}"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Insert a footnote reference + matching definition stub."
-msgstr "Insert a footnote reference + matching definition stub."
-
 #: src/editor/spreadsheet/spreadsheet-univer.ts
 msgid "Insert a formula"
 msgstr "Insert a formula"
@@ -8318,10 +8091,6 @@ msgstr "Insert a line below"
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Insert a math symbol…"
 msgstr "Insert a math symbol…"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Insert an image path (requires graphicx)"
-msgstr "Insert an image path (requires graphicx)"
 
 #: src/app/app-search-dialogs.tsx
 #: src/app/use-command-table.ts
@@ -8385,10 +8154,6 @@ msgstr "Install"
 #: src/platform/host-errors-project.ts
 msgid "Install {tool} to update this figure."
 msgstr "Install {tool} to update this figure."
-
-#: src/settings/theme-settings.tsx
-msgid "Install a .lattice-theme.json file. Lattice keeps its own copy."
-msgstr "Install a .lattice-theme.json file. Lattice keeps its own copy."
 
 #: src/plugins/plugin-details.tsx
 msgid "Install and turn on"
@@ -8718,10 +8483,6 @@ msgstr "It works through the AI tools you are signed in to there. Proofread, Pol
 msgid "Italic"
 msgstr "Italic"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Italic text"
-msgstr "Italic text"
-
 #: src/project/submission-items.tsx
 msgid "Item"
 msgstr "Item"
@@ -8793,11 +8554,6 @@ msgstr "Keep"
 msgctxt "decimal places left blank"
 msgid "Keep"
 msgstr "Keep"
-
-#: src/settings/settings-dialog.tsx
-#: src/settings/settings-search-index.ts
-msgid "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
-msgstr "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
 
 #: src/plugins/plugin-details.tsx
 msgid "Keep {current}"
@@ -8906,11 +8662,6 @@ msgstr "Kept as written"
 #: src/overleaf/overleaf-review.tsx
 msgid "Kept here"
 msgstr "Kept here"
-
-#: src/settings/model-endpoint-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Kept in the macOS keychain. Leave it empty for a local server that needs none."
-msgstr "Kept in the macOS keychain. Leave it empty for a local server that needs none."
 
 #: src/app/use-document-save.ts
 msgid "Kept overlapping external edits in {path} with conflict markers."
@@ -9142,10 +8893,6 @@ msgstr "Lattice"
 #: src/telemetry/app-updater.tsx
 msgid "Lattice {version} is ready"
 msgstr "Lattice {version} is ready"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
-msgstr "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
 
 #: src/onboarding/get-started-steps.ts
 msgid "Lattice builds your PDF with the TeX Live on this computer. Install it from your distribution’s packages, then choose Recheck."
@@ -9390,10 +9137,6 @@ msgstr "Left-right arrow"
 msgid "Left-right double arrow / iff"
 msgstr "Left-right double arrow / iff"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Lemma"
-msgstr "Lemma"
-
 #: src/build/compile-explain.ts
 msgid "Lengths need a unit: write 0.5\\linewidth, 2em or 10pt rather than a bare number."
 msgstr "Lengths need a unit: write 0.5\\linewidth, 2em or 10pt rather than a bare number."
@@ -9581,10 +9324,6 @@ msgstr "Link definition"
 msgid "Link this folder"
 msgstr "Link this folder"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Link to a page or external URL."
-msgstr "Link to a page or external URL."
-
 #: src/plugins/plugin-settings.tsx
 msgid "Link to the .zip (https://…)"
 msgstr "Link to the .zip (https://…)"
@@ -9617,10 +9356,6 @@ msgstr "Links"
 #: src/project/submission-review.tsx
 msgid "Links to your accounts"
 msgstr "Links to your accounts"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "List item"
-msgstr "List item"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Literal code / text block"
@@ -9692,10 +9427,6 @@ msgid "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Li
 msgstr "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Live or BasicTeX, then open the project again"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-msgstr "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-
-#: src/live-preview/live-preview-status.tsx
 msgid "Live preview stopped"
 msgstr "Live preview stopped"
 
@@ -9715,10 +9446,6 @@ msgstr "Live with Overleaf"
 #: src/canvas/editor-status-bar.tsx
 msgid "Ln {line}, Col {column}"
 msgstr "Ln {line}, Col {column}"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Load a package"
-msgstr "Load a package"
 
 #: src/history/history-drawer.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -9820,10 +9547,6 @@ msgstr "Loading versions…"
 #: src/overleaf/overleaf-project-picker.tsx
 msgid "Loading your Overleaf projects…"
 msgstr "Loading your Overleaf projects…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Loading your preamble into LuaLaTeX."
-msgstr "Loading your preamble into LuaLaTeX."
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -10057,10 +9780,6 @@ msgstr "Math symbols"
 msgid "Maths, figures and citations are left unmarked: the fully marked document did not build."
 msgstr "Maths, figures and citations are left unmarked: the fully marked document did not build."
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Matrix"
-msgstr "Matrix"
-
 #: src/settings/model-endpoint-settings.tsx
 #: src/settings/settings-search-index.ts
 msgid "Max output"
@@ -10103,10 +9822,6 @@ msgstr "Meaning of {color}"
 #: src/editor/markdown/engine/chrome/slash-items.ts
 msgid "Media"
 msgstr "Media"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Medium section heading."
-msgstr "Medium section heading."
 
 #: src/project/arxiv-export-dialog.tsx
 msgid "Merge \\input files into {rootDocument}"
@@ -10168,10 +9883,6 @@ msgstr "Metadata source (cached)"
 msgctxt "why a passage cites a paper"
 msgid "Method"
 msgstr "Method"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Middle table rule"
-msgstr "Middle table rule"
 
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
@@ -10432,10 +10143,6 @@ msgstr "name@example.org"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Named operator"
 msgstr "Named operator"
-
-#: src/settings/model-endpoint-settings.tsx
-msgid "Names as the endpoint spells them. Test connection tries the first."
-msgstr "Names as the endpoint spells them. Test connection tries the first."
 
 #: src/settings/acknowledgements-settings.tsx
 msgid "Native app"
@@ -10808,10 +10515,6 @@ msgstr "No hits. Try broader terms or turn off precise mode."
 msgid "No image found on the clipboard."
 msgstr "No image found on the clipboard."
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "No indent for this paragraph"
-msgstr "No indent for this paragraph"
-
 #: src/papers/bibliography-audit.tsx
 msgid "No independent metadata to verify a possible record"
 msgstr "No independent metadata to verify a possible record"
@@ -11157,6 +10860,7 @@ msgstr "none"
 
 #: src/project/local-templates.tsx
 #: src/project/submission-review.tsx
+#: src/settings/grammar-settings.tsx
 msgid "None"
 msgstr "None"
 
@@ -11274,6 +10978,10 @@ msgstr "Not reached"
 #: src/plugins/plugin-settings.tsx
 msgid "Not reviewed"
 msgstr "Not reviewed"
+
+#: src/settings/agent-environment-settings.tsx
+msgid "Not running"
+msgstr "Not running"
 
 #: src/plugins/plugin-settings.tsx
 msgid "Not saved"
@@ -11409,10 +11117,6 @@ msgstr "Notify me"
 msgid "Now"
 msgstr "Now"
 
-#: src/history/use-git-versions.ts
-msgid "Now tracking versions of this project."
-msgstr "Now tracking versions of this project."
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Nu"
 msgstr "Nu"
@@ -11429,10 +11133,6 @@ msgstr "Number sets like R, N"
 #: src/editor/markdown/engine/engine-shortcuts.ts
 msgid "Numbered list"
 msgstr "Numbered list"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Numbered list of items."
-msgstr "Numbered list of items."
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Numbered single-line equation"
@@ -11536,6 +11236,10 @@ msgstr "Only a Lattice window can open the PDF in a window of its own."
 msgid "Only binary files would change"
 msgstr "Only binary files would change"
 
+#: src/settings/grammar-settings.tsx
+msgid "Only changed rules are listed; filter to search all {ruleCount}"
+msgstr "Only changed rules are listed; filter to search all {ruleCount}"
+
 #: src/build/compile-explain.ts
 msgid "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
 msgstr "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
@@ -11564,10 +11268,6 @@ msgstr "Only project PDFs are saved as copies."
 #: src/platform/host-errors-project.ts
 msgid "Only project sidecar files can be written under .research."
 msgstr "Only project sidecar files can be written under .research."
-
-#: src/settings/grammar-settings.tsx
-msgid "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
-msgstr "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
 
 #: src/build/build-log-messages.ts
 msgid "Only the first {shown} of {total} errors and warnings are listed. The raw build log has the rest."
@@ -12014,10 +11714,6 @@ msgstr "Operation metadata"
 #: src/app/shortcut-sheet.tsx
 msgid "or"
 msgstr "or"
-
-#: src/onboarding/get-started-panel.tsx
-msgid "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
-msgstr "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
 
 #: src/components/ui/color-picker.tsx
 #: src/editor/latex/highlighters.ts
@@ -12574,16 +12270,13 @@ msgid "Parenthesized matrix"
 msgstr "Parenthesized matrix"
 
 #: src/editor/latex/latex-command-completions.ts
+#: src/editor/latex/latex-vocabulary.ts
 msgid "Parenthetical citation"
 msgstr "Parenthetical citation"
 
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Part"
 msgstr "Part"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Part heading"
-msgstr "Part heading"
 
 #: src/papers/citation-candidates.tsx
 msgid "Partial author information"
@@ -12822,10 +12515,6 @@ msgstr "Pi is a one-time download of about 150 MB. Install it under Providers �
 #: src/settings/settings-search-index.ts
 msgid "Pi runtime"
 msgstr "Pi runtime"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Pick an emoji to insert at the cursor."
-msgstr "Pick an emoji to insert at the cursor."
 
 #: src/components/ui/color-picker.tsx
 msgid "Pick color from screen"
@@ -13192,10 +12881,6 @@ msgstr "Projects"
 msgid "Projects in this window"
 msgstr "Projects in this window"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Proof environment (requires amsthm)"
-msgstr "Proof environment (requires amsthm)"
-
 #: src/canvas/proofread-card.tsx
 #: src/canvas/proofread-layer.tsx
 #: src/editor/latex/latex-selection-toolbar.tsx
@@ -13265,10 +12950,6 @@ msgstr "Providers"
 #: src/settings/settings-search-index.ts
 msgid "proxy key endpoint shell restart"
 msgstr "proxy key endpoint shell restart"
-
-#: src/settings/agent-environment-settings.tsx
-msgid "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
-msgstr "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Psi"
@@ -13550,17 +13231,9 @@ msgstr "Record identity"
 msgid "Recreate"
 msgstr "Recreate"
 
-#: src/app/vanished-file.ts
-msgid "Recreated {path}"
-msgstr "Recreated {path}"
-
 #: src/components/ui/color-picker.tsx
 msgid "Red"
 msgstr "Red"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Redefine a command"
-msgstr "Redefine a command"
 
 #: src/editor/editor-keymap.ts
 msgid "Redo"
@@ -13583,14 +13256,6 @@ msgstr "reference"
 #: src/app/app-search-dialogs.tsx
 msgid "Reference"
 msgstr "Reference"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Reference an equation label"
-msgstr "Reference an equation label"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Reference an existing label"
-msgstr "Reference an existing label"
 
 #: src/papers/bibliography-audit.tsx
 msgid "Reference as written"
@@ -14052,10 +13717,6 @@ msgstr "Replacement text"
 #: src/project/citation-health.ts
 msgid "Replacement/new version"
 msgstr "Replacement/new version"
-
-#: src/project/project-replace-dialog.tsx
-msgid "Replacements are recorded in project history"
-msgstr "Replacements are recorded in project history"
 
 #: src/project/project-replace-dialog.tsx
 msgid "Replacing…"
@@ -14715,17 +14376,9 @@ msgstr "rtex could not load the preamble for live typing. The preview still upda
 msgid "rtex exited with status {code}."
 msgstr "rtex exited with status {code}."
 
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-msgstr "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-
 #: src/live-preview/live-preview-session.ts
 msgid "rtex stopped {times} times in five minutes. Click to restart it."
 msgstr "rtex stopped {times} times in five minutes. Click to restart it."
-
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex stopped. The PDF still updates with each build."
-msgstr "rtex stopped. The PDF still updates with each build."
 
 #: src/live-preview/live-preview-session.ts
 msgid "rtex was ended by signal {signal}."
@@ -14987,10 +14640,6 @@ msgid "Saved version"
 msgstr "Saved version"
 
 #: src/app/vanished-file.ts
-msgid "Saved your edits as {nextPath}"
-msgstr "Saved your edits as {nextPath}"
-
-#: src/app/vanished-file.ts
 msgid "Saved your edits to {written}"
 msgstr "Saved your edits to {written}"
 
@@ -15163,10 +14812,6 @@ msgstr "Searching saved text…"
 #: src/project/project-replace-dialog.tsx
 msgid "Searching…"
 msgstr "Searching…"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Second-level heading"
-msgstr "Second-level heading"
 
 #: src/editor/latex/latex-text.ts
 msgid "section"
@@ -15660,10 +15305,6 @@ msgstr "Similar to"
 msgid "Simplified Chinese"
 msgstr "Simplified Chinese"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Sixth-level heading."
-msgstr "Sixth-level heading."
-
 #: src/editor/latex/latex-command-completions.ts
 msgid "Sized closing delimiter"
 msgstr "Sized closing delimiter"
@@ -15715,10 +15356,6 @@ msgstr "Slides run on your Mac"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Small capitals"
 msgstr "Small capitals"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Small section heading."
-msgstr "Small section heading."
 
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
@@ -15980,25 +15617,9 @@ msgstr "Standard"
 msgid "Star operator"
 msgstr "Star operator"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start a new page"
-msgstr "Start a new page"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start an environment"
-msgstr "Start an environment"
-
 #: src/onboarding/get-started-steps.ts
 msgid "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
 msgstr "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
-
-#: src/onboarding/get-started-steps.ts
-msgid "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
-msgstr "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start the appendices"
-msgstr "Start the appendices"
 
 #: src/history/use-git-versions.ts
 msgid "Start tracking versions"
@@ -16120,10 +15741,6 @@ msgstr "structure"
 #: src/project/manuscript-checklist.tsx
 msgid "Submission checklist"
 msgstr "Submission checklist"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Subparagraph heading"
-msgstr "Subparagraph heading"
 
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Subsection"
@@ -16410,10 +16027,6 @@ msgstr "Table data"
 #: src/editor/insert/table-generator-dialog.tsx
 msgid "Table generator"
 msgstr "Table generator"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Table of contents"
-msgstr "Table of contents"
 
 #. Search words for the Tab style setting, space-separated
 #: src/settings/settings-search-index.ts
@@ -16800,10 +16413,6 @@ msgstr "The agent could not send the request. It is waiting in the agent's compo
 msgid "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 msgstr "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 
-#: src/settings/agent-environment-settings.tsx
-msgid "The agent reads these each time it starts."
-msgstr "The agent reads these each time it starts."
-
 #: src/settings/model-endpoint-settings.tsx
 msgid "The agent restarted with the endpoint."
 msgstr "The agent restarted with the endpoint."
@@ -17072,10 +16681,6 @@ msgstr "The disk is full."
 msgid "The disk is read-only."
 msgstr "The disk is read-only."
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "The document body"
-msgstr "The document body"
-
 #: src/app/use-project-lifecycle.ts
 msgid "The document changed while saving. Save it, then switch projects again."
 msgstr "The document changed while saving. Save it, then switch projects again."
@@ -17308,10 +16913,6 @@ msgstr "The key works. Testing doesn’t save it"
 msgid "The label {label} is used twice"
 msgstr "The label {label} is used twice"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "The LaTeX logo"
-msgstr "The LaTeX logo"
-
 #: src/build/build-log-messages.ts
 msgid "The LaTeX tool ''{tool}'' was not found. Add it to your {distribution}, then restart Lattice."
 msgstr "The LaTeX tool ''{tool}'' was not found. Add it to your {distribution}, then restart Lattice."
@@ -17495,10 +17096,6 @@ msgstr "The paper cites {key} again, so its entry was kept."
 #: src/project/arxiv-export.ts
 msgid "The paper has no figures"
 msgstr "The paper has no figures"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
-msgstr "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
 
 #: src/canvas/annotation-review.tsx
 msgid "The passage changed after the agent read it. Try again to have it read the passage as it is now."
@@ -17757,10 +17354,6 @@ msgstr "The required tools"
 #: src/platform/host-errors-papers.ts
 msgid "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
 msgstr "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
-
-#: src/telemetry/panel-error-boundary.tsx
-msgid "The rest of the window keeps working."
-msgstr "The rest of the window keeps working."
 
 #: src/platform/host-errors-workspace.ts
 msgid "The rtex archive contained a link at {path}"
@@ -18063,10 +17656,6 @@ msgstr "Theta"
 #: src/project/figure-needs-actions.ts
 msgid "They do more than define commands, so Lattice does not add them. Add them yourself if you trust the figure:"
 msgstr "They do more than define commands, so Lattice does not add them. Add them yourself if you trust the figure:"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Third-level heading"
-msgstr "Third-level heading"
 
 #: src/settings/acknowledgements-settings.tsx
 msgid "Third-party notices"
@@ -18530,10 +18119,6 @@ msgstr "This workspace is already open in your browser."
 msgid "this Zotero database (schema {schema}) has no {table}.{column}"
 msgstr "this Zotero database (schema {schema}) has no {table}.{column}"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "TikZ drawing"
-msgstr "TikZ drawing"
-
 #: src/editor/latex/visual/visual-float-widget.ts
 msgid "TikZ picture"
 msgstr "TikZ picture"
@@ -18634,10 +18219,6 @@ msgstr "toast notification"
 msgid "Today"
 msgstr "Today"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Today's date"
-msgstr "Today's date"
-
 #: src/canvas/editor-status-bar.tsx
 #: src/project/manuscript-checklist.tsx
 #: src/trellis/trellis-titles.ts
@@ -18689,14 +18270,6 @@ msgstr "Top center"
 #: src/settings/settings-search-index.ts
 msgid "Top right"
 msgstr "Top right"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Top table rule"
-msgstr "Top table rule"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Top-level section heading"
-msgstr "Top-level section heading"
 
 #: src/canvas/canvas-toolbar.tsx
 #: src/history/review-mode-store.ts
@@ -18814,6 +18387,10 @@ msgstr "Turn on {name}?"
 msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
 msgstr "Turn on Allow shell escape in this project's settings to see this example engraved."
 
+#: src/project/figure-source-refresh.ts
+msgid "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
+msgstr "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
+
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."
 msgstr "Two places set {command}, so references to it may point at the wrong one. Rename one of them."
@@ -18843,18 +18420,6 @@ msgstr "Type family by Timeless Ventures Private Limited, Chennai, used under th
 msgid "Type, icons and sound"
 msgstr "Type, icons and sound"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset a URL"
-msgstr "Typeset a URL"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset the bibliography"
-msgstr "Typeset the bibliography"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset the title block"
-msgstr "Typeset the title block"
-
 #: src/platform/host-errors-workspace.ts
 msgid "Typesetting the paper for the export stopped."
 msgstr "Typesetting the paper for the export stopped."
@@ -18862,10 +18427,6 @@ msgstr "Typesetting the paper for the export stopped."
 #: src/project/journal-export.ts
 msgid "Typesetting the paper to cut out its figures…"
 msgstr "Typesetting the paper to cut out its figures…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Typesetting the whole document once. Typing shows here as soon as it finishes."
-msgstr "Typesetting the whole document once. Typing shows here as soon as it finishes."
 
 #: src/telemetry/panel-error-boundary.tsx
 #: src/telemetry/root-error-boundary.tsx
@@ -19050,10 +18611,6 @@ msgstr "Unnumbered centered equations"
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Unnumbered single-line equation"
 msgstr "Unnumbered single-line equation"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Unordered list of items."
-msgstr "Unordered list of items."
 
 #: src/papers/bibliography-audit.tsx
 msgid "Unpaywall"
@@ -19389,10 +18946,6 @@ msgstr "Use this record"
 msgid "Use valid CSV or TSV with at most 20 rows and 20 columns."
 msgstr "Use valid CSV or TSV with at most 20 rows and 20 columns."
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-msgstr "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
 msgid "User Guide"
@@ -19542,10 +19095,6 @@ msgstr "Version named."
 msgid "Version or year"
 msgstr "Version or year"
 
-#: src/history/use-git-versions.ts
-msgid "Version saved."
-msgstr "Version saved."
-
 #. placeholder {0}: props.position
 #: src/history/conflict-resolver.tsx
 msgid "Version to keep for spot {0}"
@@ -19568,10 +19117,6 @@ msgstr "Versions"
 #: src/history/compare-versions.tsx
 msgid "Versions to compare"
 msgstr "Versions to compare"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Vertical space"
-msgstr "Vertical space"
 
 #: src/app/palette-sections.ts
 msgid "View"
@@ -19739,10 +19284,6 @@ msgstr "What’s New in {name}"
 #: src/app/use-command-table.ts
 msgid "What’s new in Lattice"
 msgstr "What’s new in Lattice"
-
-#: src/settings/literature-settings.tsx
-msgid "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
-msgstr "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
 
 #: src/overleaf/overleaf-connect.tsx
 #: src/settings/settings-search-index.ts

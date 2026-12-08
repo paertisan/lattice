@@ -200,10 +200,7 @@ export function useProjectTree(deps: ProjectTreeDeps) {
       const imported = await invoke<string[]>("import_project_assets", { paths, targetDirectory, projectRoot });
       for (const importedPath of imported) allowViewState(importedPath);
       await depsRef.current.library.refreshProject();
-      const count = imported.length;
-      trace.ok(targetDirectory
-        ? count === 1 ? t`Imported ${count} figure into ${targetDirectory}.` : t`Imported ${count} figures into ${targetDirectory}.`
-        : count === 1 ? t`Imported ${count} figure into the project root.` : t`Imported ${count} figures into the project root.`);
+      trace.finish("success");
       return imported;
     };
     return run().catch((reason: unknown) => {
@@ -290,17 +287,14 @@ export function useProjectTree(deps: ProjectTreeDeps) {
     }
     const { entries, skipped } = result;
     trace.enrich({ entries: entries.length, files: result.files.length, skipped: skipped.length });
-    const [entry] = entries;
-    const name = entry?.split("/").at(-1) ?? "";
     const count = entries.length;
-    const title = !count ? t`Nothing imported`
-      : targetDirectory
-        ? count === 1 ? t`Imported “${name}” into ${targetDirectory}` : t`Imported ${count} items into ${targetDirectory}`
-        : count === 1 ? t`Imported “${name}” into the project root` : t`Imported ${count} items into the project root`;
     const skippedCount = skipped.length;
-    const detail = skippedCount === 1 ? t`Skipped “${skipped[0]}”, which is already there.`
+    const skippedNote = skippedCount === 1 ? t`Skipped “${skipped[0]}”, which is already there.`
       : skippedCount ? t`Skipped ${skippedCount} items that are already there.` : undefined;
-    trace.ok(title, { detail, dedupeKey: IMPORT_TOAST });
+    // The tree reveals what landed, so only what did not land is said.
+    if (!count) trace.ok(t`Nothing imported`, { detail: skippedNote, dedupeKey: IMPORT_TOAST });
+    else if (skippedNote) trace.ok(skippedNote, { dedupeKey: IMPORT_TOAST });
+    else trace.finish("success");
     if (!count) return;
     setRevealRequest((previous) => ({ paths: entries, serial: (previous?.serial ?? 0) + 1 }));
     // As with a new file, a live-synced Overleaf project gets the imports now

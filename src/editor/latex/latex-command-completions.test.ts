@@ -69,12 +69,14 @@ describe("built-in LaTeX hover", () => {
   };
 
   it("describes a known command or environment", () => {
-    expect(hoverText("\\sec|tion{Intro}")).toBe("\\section\nTop-level section heading");
+    expect(hoverText("\\para|graph{Intro}")).toBe("\\paragraph\nRun-in paragraph heading");
     expect(hoverText("\\begin{ali|gn}")).toBe("align\nMulti-line aligned equations");
-    expect(hoverText("\\toprule|")).toBe("\\toprule\nTop table rule (booktabs)");
+    expect(hoverText("\\citep|")).toBe("\\citep\nParenthetical citation (natbib)");
+    expect(hoverText("\\toprule|")).toBe("\\toprule\nbooktabs");
   });
 
-  it("stays quiet for unknown commands and plain text", () => {
+  it("stays quiet for unknown commands, plain text and a command its name already describes", () => {
+    expect(hoverText("\\sec|tion{Intro}")).toBeNull();
     expect(hoverText("\\myMa|cro")).toBeNull();
     expect(hoverText("pl|ain")).toBeNull();
   });

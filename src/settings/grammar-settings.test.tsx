@@ -31,7 +31,7 @@ it("lists what the academic profile turns off with its reason, and finds any rul
   expect(screen.getByText(/^Off for academic writing: The serial comma/)).toBeInTheDocument();
   expect(switchFor("Oxford comma")).not.toBeChecked();
   expect(screen.queryByText("An a")).not.toBeInTheDocument();
-  expect(screen.getByText(/There are 4 rules in all; type in the filter to search every one/)).toBeInTheDocument();
+  expect(screen.getByText("Only changed rules are listed; filter to search all 4")).toBeInTheDocument();
 
   fireEvent.change(screen.getByLabelText("Filter grammar rules"), { target: { value: "vowel" } });
   expect(screen.getByText("Use an before a vowel sound.")).toBeInTheDocument();
@@ -66,7 +66,7 @@ it("names and finds rules in Chinese as well as English", async () => {
   render(<GrammarSettingsGroup ignores={{ rules: ["AnA"], sentences: [] }} onIgnoresChange={vi.fn()} />);
   expect(await screen.findByRole("switch", { name: "标点：牛津逗号" })).not.toBeChecked();
   expect(screen.getByText(/^学术写作中关闭：是否使用连续逗号/)).toBeInTheDocument();
-  expect(screen.getByText("这里只列出语法风格或你改动过的规则。共有 4 条规则，在筛选框中输入即可搜索全部规则。")).toBeInTheDocument();
+  expect(screen.getByText("这里只列出改动过的规则；筛选可搜索全部 4 条")).toBeInTheDocument();
   expect(screen.getByRole("list", { name: "已忽略的语法规则" })).toHaveTextContent("冠词：a 与 an");
 
   const filter = screen.getByRole("textbox");
@@ -92,5 +92,5 @@ it("says where ignores come from", () => {
   const { rerender } = render(<GrammarSettingsGroup ignores={null} onIgnoresChange={vi.fn()} />);
   expect(screen.getByText("Open a project to ignore rules or sentences")).toBeInTheDocument();
   rerender(<GrammarSettingsGroup ignores={{ rules: [], sentences: [] }} onIgnoresChange={vi.fn()} />);
-  expect(screen.getByText("Choose Ignore on a grammar suggestion to add one")).toBeInTheDocument();
+  expect(screen.queryByText("Open a project to ignore rules or sentences")).not.toBeInTheDocument();
 });

@@ -281,6 +281,9 @@ export default defineConfig(() => ({
     // is upstream's, and its update would replace this app with one that has
     // none of the fork's work (src/telemetry/updates-itself.ts).
     "import.meta.env.LATTICE_SELF_UPDATE": "false",
+    // This fork hides what an academic music writer never uses; the table of
+    // what is hidden is src/platform/fork-features.ts.
+    "import.meta.env.LATTICE_FORK_FEATURES": "true",
   },
   plugins: [
     // React Compiler auto-memoizes components it can prove safe, and silently

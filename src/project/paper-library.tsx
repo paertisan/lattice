@@ -37,6 +37,7 @@ import { usePaperListKeys } from "./paper-list-keys";
 import type { SymbolOccurrence } from "./references-panel";
 import { observeListSteps, observeRowSteps } from "./paper-list-steps";
 import type { EditorComment } from "../editor/comments/editor-comment-data";
+import { panelOn } from "../platform/fork-entry-points";
 
 
 export type PaperLibraryProps = {
@@ -190,7 +191,7 @@ export function PaperLibrary(props: PaperLibraryProps) {
     return (
       <div className="paper-add">
         {addRow}
-        {kind === "title" && (
+        {kind === "title" && panelOn("literature") && (
           <button type="button" className="paper-add-row" data-quiet="" onClick={() => props.onSearchLiterature(query)}>
             <ArrowRight size={13} className="paper-add-icon" aria-hidden="true" />
             <span className="paper-add-text">

@@ -3,6 +3,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { msg } from "@lingui/core/macro";
 import { i18n } from "../i18n";
 import { isBrowserHosted } from "../platform/browser-runtime";
+import { featureOn } from "../platform/fork-features";
 import { loadAppearance, type InterfaceLanguage } from "../settings/app-settings";
 import { disposeWhenSettled } from "./effect-helpers";
 import { marginReviewAvailable, marginReviewMode, subscribeMarginReview, type MarginReviewMode } from "../overleaf/margin-review-mode";
@@ -25,10 +26,11 @@ export type NativeMenuLabels = {
   openFolder: string;
   openRecent: string;
   cloneRepository: string;
-  openFromOverleaf: string;
-  importZip: string;
+  /** Null leaves the item out: what this fork switches off (platform/fork-features.ts). */
+  openFromOverleaf: string | null;
+  importZip: string | null;
   exportZip: string;
-  exportArxiv: string;
+  exportArxiv: string | null;
   /** File ▸ Open Recent: the newest other projects, then (when it leaves some out) "All Recent Projects…". */
   recentProjects: { name: string; path: string }[];
   moreRecentProjects: boolean;
@@ -115,10 +117,10 @@ export function nativeMenuLabels(): NativeMenuLabels {
     openFolder: i18n._(msg({ context: "macOS menu bar", message: "Open…" })),
     openRecent: i18n._(msg({ context: "macOS menu bar", message: "Open Recent" })),
     cloneRepository: i18n._(msg({ context: "macOS menu bar", message: "Clone Repository…" })),
-    openFromOverleaf: i18n._(msg({ context: "macOS menu bar", message: "Open from Overleaf…" })),
-    importZip: i18n._(msg({ context: "macOS menu bar", message: "Import Overleaf ZIP…" })),
+    openFromOverleaf: featureOn("overleaf") ? i18n._(msg({ context: "macOS menu bar", message: "Open from Overleaf…" })) : null,
+    importZip: featureOn("overleaf") ? i18n._(msg({ context: "macOS menu bar", message: "Import Overleaf ZIP…" })) : null,
     exportZip: i18n._(msg({ context: "macOS menu bar", message: "Export ZIP…" })),
-    exportArxiv: i18n._(msg({ context: "macOS menu bar", message: "Export for arXiv…" })),
+    exportArxiv: featureOn("arxivExport") ? i18n._(msg({ context: "macOS menu bar", message: "Export for arXiv…" })) : null,
     recentProjects: fileMenu.recentProjects,
     moreRecentProjects: fileMenu.moreRecentProjects,
     allRecentProjects: i18n._(msg({ context: "macOS menu bar", message: "All Recent Projects…" })),

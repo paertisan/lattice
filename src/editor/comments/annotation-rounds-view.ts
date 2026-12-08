@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { AnnotationRound, EditorComment } from "./editor-comment-data";
 import { pendingProposals, revisable, roundProgress, type AnnotationRounds } from "../../app/annotation-rounds";
+import { featureOn } from "../../platform/fork-features";
 
 /** What the panel shows and asks of the revision rounds (`app/annotation-rounds.ts`). */
 export type AnnotationRoundsView = {
@@ -44,7 +45,8 @@ export function useRoundsView(
     annotationRounds?.subscribe ?? noSubscription,
     annotationRounds ? () => annotationRounds.getSnapshot().reviewPdfReady : notReady,
   );
-  return useMemo(() => annotationRounds && {
+  // Revising is the agent's: without it the panel only lists notes (platform/fork-features.ts).
+  return useMemo(() => !annotationRounds || !featureOn("agent") ? undefined : {
     running,
     progress: roundProgress(roundsList, comments, running),
     proposals: pendingProposals(comments),

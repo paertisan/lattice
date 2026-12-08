@@ -10,6 +10,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
 import type { TitlebarTool } from "../settings/app-settings";
+import { featureOn } from "../platform/fork-features";
 
 type CanvasToolbarProps = {
   activePath: string;
@@ -110,7 +111,7 @@ const CanvasToolbarView = memo(function CanvasToolbarView(props: CanvasToolbarPr
             )}
           </>
         )}
-        {shows("overleaf") && (props.onOverleafSync || props.onOverleafOpen) && (
+        {shows("overleaf") && featureOn("overleaf") && (props.onOverleafSync || props.onOverleafOpen) && (
           <div className={props.overleafLinked ? "overleaf-toolbar-group" : undefined}>
             <Tip label={overleafLabel()}>
               <button

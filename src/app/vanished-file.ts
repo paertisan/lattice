@@ -129,7 +129,6 @@ async function recreate({ store, save }: VanishedContext, vanished: VanishedFile
   }
   settleVanished(vanishedRef, vanished);
   void depsRef.current.refreshProject().catch(() => undefined);
-  notifySuccess(source(), i18n._(msg`Recreated ${path}`));
 }
 
 /** Ask where the edits go: into the project, the tab follows; outside it, a copy is written and the tab closes. */
@@ -171,7 +170,6 @@ async function saveElsewhere(context: VanishedContext, vanished: VanishedFile) {
     // What the buffer grew from is the base its next save merges against.
     if (!store.accept(nextPath, result.content, { text })) store.setSavedText(text);
     depsRef.current.onSaved(root, [nextPath]);
-    notifySuccess(source(), i18n._(msg`Saved your edits as ${nextPath}`));
   } catch (reason) {
     notifyError(source(), i18n._(msg`Could not save ${name}`), { detail: toMessage(reason) });
     vanished.announce();

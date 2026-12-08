@@ -111,9 +111,7 @@ export function GrammarSettingsGroup({ ignores, onIgnoresChange }: {
         className="settings-grammar-rules-row"
         data-setting="grammar-rules"
         label={t`Grammar rules`}
-        description={changedCount > 0
-          ? t`${changedCount} changed from the grammar style`
-          : t`Filter to find a rule; these apply to every project`}
+        description={changedCount > 0 ? t`${changedCount} changed from the grammar style` : undefined}
       >
         <div className="settings-grammar-rules">
           <div className="settings-grammar-rules-filter">
@@ -142,7 +140,7 @@ export function GrammarSettingsGroup({ ignores, onIgnoresChange }: {
       })}
       {rules && !filter.trim() && (
         <p className="settings-grammar-note">
-          {t`Only rules the grammar style or you changed are listed. There are ${ruleCount} rules in all; type in the filter to search every one.`}
+          {t`Only changed rules are listed; filter to search all ${ruleCount}`}
         </p>
       )}
       {rules && filter.trim() && shown.length === 0 && (
@@ -169,9 +167,7 @@ function ProjectGrammarIgnores({ ignores, onIgnoresChange, catalog }: {
       className="settings-grammar-rules-row"
       data-setting="grammar-ignored"
       label={t`Ignored in this project`}
-      description={!ignores
-        ? t`Open a project to ignore rules or sentences`
-        : empty ? t`Choose Ignore on a grammar suggestion to add one` : undefined}
+      description={!ignores ? t`Open a project to ignore rules or sentences` : empty ? t`None` : undefined}
     >
       {ignores && !empty && (
         <div className="settings-grammar-ignored">

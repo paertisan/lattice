@@ -7,24 +7,25 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-export type VocabularyEntry = { name: string; detail: MessageDescriptor; template?: string; package?: string; math?: boolean };
+/** `detail` is left out where the name already says what the command is; every math command has one, as the symbol palette's label. */
+export type VocabularyEntry = { name: string; detail?: MessageDescriptor; template?: string; package?: string; math?: boolean };
 
 /** Text commands (`math: false`) and math commands, in the order completion ranks them. */
 export const VOCABULARY_COMMANDS: VocabularyEntry[] = [
-  { name: "\\section", detail: msg`Top-level section heading`, template: "\\section{}", math: false },
-  { name: "\\subsection", detail: msg`Second-level heading`, template: "\\subsection{}", math: false },
-  { name: "\\subsubsection", detail: msg`Third-level heading`, template: "\\subsubsection{}", math: false },
+  { name: "\\section", template: "\\section{}", math: false },
+  { name: "\\subsection", template: "\\subsection{}", math: false },
+  { name: "\\subsubsection", template: "\\subsubsection{}", math: false },
   { name: "\\paragraph", detail: msg`Run-in paragraph heading`, template: "\\paragraph{}", math: false },
-  { name: "\\label", detail: msg`Cross-reference label`, template: "\\label{}", math: false },
-  { name: "\\ref", detail: msg`Reference an existing label`, template: "\\ref{}", math: false },
-  { name: "\\eqref", detail: msg`Reference an equation label`, template: "\\eqref{}", math: false },
-  { name: "\\citep", detail: msg`Bibliographic citation (requires natbib or compatible package)`, template: "\\citep{}", math: false },
-  { name: "\\textbf", detail: msg`Bold text command`, template: "\\textbf{}", math: false },
-  { name: "\\emph", detail: msg`Emphasized text command`, template: "\\emph{}", math: false },
-  { name: "\\footnote", detail: msg`Footnote at the cursor`, template: "\\footnote{}", math: false },
-  { name: "\\includegraphics", detail: msg`Insert an image path (requires graphicx)`, template: "\\includegraphics[width=\\linewidth]{}", math: false },
+  { name: "\\label", template: "\\label{}", math: false },
+  { name: "\\ref", template: "\\ref{}", math: false },
+  { name: "\\eqref", template: "\\eqref{}", math: false },
+  { name: "\\citep", detail: msg`Parenthetical citation`, template: "\\citep{}", package: "natbib", math: false },
+  { name: "\\textbf", template: "\\textbf{}", math: false },
+  { name: "\\emph", template: "\\emph{}", math: false },
+  { name: "\\footnote", template: "\\footnote{}", math: false },
+  { name: "\\includegraphics", template: "\\includegraphics[width=\\linewidth]{}", package: "graphicx", math: false },
   { name: "\\input", detail: msg`Inline another TeX file`, template: "\\input{}", math: false },
-  { name: "\\include", detail: msg`Include another TeX file`, template: "\\include{}", math: false },
+  { name: "\\include", template: "\\include{}", math: false },
   { name: "\\frac", detail: msg`a over b`, template: "\\frac{}{}", math: true },
   { name: "\\dfrac", detail: msg`Larger fraction`, template: "\\dfrac{}{}", math: true },
   { name: "\\sqrt", detail: msg`Radical`, template: "\\sqrt{}", math: true },
@@ -241,8 +242,8 @@ export const VOCABULARY_COMMANDS: VocabularyEntry[] = [
 ];
 
 export const VOCABULARY_ENVIRONMENTS: VocabularyEntry[] = [
-  { name: "figure", detail: msg`Floating figure with image, caption, and label (requires graphicx)` },
-  { name: "table", detail: msg`Floating table with ruled rows (requires booktabs)` },
+  { name: "figure" },
+  { name: "table" },
   { name: "equation", detail: msg`Numbered single-line equation` },
   // eslint-disable-next-line lingui/no-unlocalized-strings -- a LaTeX environment name
   { name: "equation*", detail: msg`Unnumbered single-line equation` },
@@ -263,13 +264,13 @@ export const VOCABULARY_ENVIRONMENTS: VocabularyEntry[] = [
   { name: "enumerate", detail: msg`Numbered list` },
   { name: "description", detail: msg`Labeled description list` },
   { name: "quote", detail: msg`Block quotation` },
-  { name: "abstract", detail: msg`Abstract environment` },
+  { name: "abstract" },
   { name: "theorem", detail: msg`Theorem block (requires amsthm and a \\newtheorem declaration)` },
-  { name: "proof", detail: msg`Proof environment (requires amsthm)` },
+  { name: "proof", package: "amsthm" },
   { name: "verbatim", detail: msg`Literal code / text block` },
   { name: "algorithm", detail: msg`Algorithm block (requires algorithm and algpseudocode)` },
   { name: "lstlisting", detail: msg`Syntax-highlighted listing (listings)` },
   { name: "minipage", detail: msg`Side-by-side column block` },
-  { name: "center", detail: msg`Centered block` },
+  { name: "center" },
   { name: "pmatrix", detail: msg`Parenthesized matrix` },
 ];

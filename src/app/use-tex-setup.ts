@@ -98,7 +98,7 @@ export function useTexSetup(rebuild: () => void) {
     if (isRequiredSetupMissing(doctorReport)) setWizardOpen(true);
     const report = await runDoctor({ openWizardIfMissing: true, reportFailure: true });
     if (report && !isRequiredSetupMissing(report)) {
-      notifySuccess(t`LaTeX setup`, t`LaTeX is ready to build`, { detail: t`Every tool Lattice needs is installed` });
+      notifySuccess(t`LaTeX setup`, t`LaTeX is ready to build`);
     }
   }, [doctorReport, runDoctor, t]);
 

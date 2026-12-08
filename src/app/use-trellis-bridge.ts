@@ -21,6 +21,7 @@ import type { useReferenceImages } from "./use-reference-images";
 import type { useReferenceImport } from "./use-reference-import";
 import type { useSynaraHost } from "./use-synara-host";
 import type { ToolDrawers } from "./use-tool-drawers";
+import { panelOn } from "../platform/fork-entry-points";
 
 /** What the Trellis workspace reads from App: the open documents, the project, and the actions its panels call. */
 export type TrellisBridgeApp = {
@@ -131,7 +132,7 @@ export function useTrellisBridge(app: TrellisBridgeApp) {
         }
         if (kind === "papers") {
           return [
-            { id: "discover", label: t`Discover literature`, run: () => tools.open("literature") },
+            ...(panelOn("literature") ? [{ id: "discover", label: t`Discover literature`, run: () => tools.open("literature") }] : []),
             { id: "bib-entry", label: t`Add papers`, run: () => referenceImport.openAddSheet() },
             {
               id: "check-references", label: t`Check references`, run: () => {

@@ -37,7 +37,8 @@ export async function formatDocument({ path, text, replace }: FormatTarget) {
       showWarning(i18n._(msg`${path} changed while it was being formatted, so the result was not applied. Run Format document again.`), source);
       return;
     }
-    trace.ok(i18n._(msg`Formatted with latexindent.`));
+    // The text on screen is the report.
+    trace.finish("success");
   } catch (reason) {
     trace.fail(reason);
   }

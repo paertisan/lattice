@@ -19,7 +19,8 @@ import { chunk, lazyChunk } from "../lib/lazy-chunk";
 import { WelcomeLattice } from "./welcome-lattice";
 import { welcomeDeskProjects } from "./first-pages";
 import { WelcomeDesk } from "./welcome-desk";
-import { PROJECT_VENUES } from "./project-venues";
+import { offeredVenues } from "./project-venues";
+import { featureOn } from "../platform/fork-features";
 
 // Loaded on demand: only the new-project dialog needs it, and the eager-JS budget is tight.
 const loadLocalTemplates = chunk(() => import("./local-templates"));
@@ -134,14 +135,17 @@ export function Welcome(props: {
           <button className="welcome-more-action" onClick={props.onClone}>
             <GitBranch size={15} /> {t`Clone repository`}
           </button>
-          {props.onOpenOverleaf && (
+          {/* Import ZIP takes an Overleaf download, so it goes with Overleaf (platform/fork-features.ts). */}
+          {featureOn("overleaf") && props.onOpenOverleaf && (
             <button className="welcome-more-action" onClick={props.onOpenOverleaf}>
               <Cloud size={15} /> {t`Open from Overleaf`}
             </button>
           )}
-          <button className="welcome-more-action" onClick={props.onImportZip}>
-            <FileArchive size={15} /> {t`Import ZIP`}
-          </button>
+          {featureOn("overleaf") && (
+            <button className="welcome-more-action" onClick={props.onImportZip}>
+              <FileArchive size={15} /> {t`Import ZIP`}
+            </button>
+          )}
           <button className="welcome-more-action" onClick={props.onInstallTex}>
             <Wrench size={15} /> {t`Install LaTeX tools`}
           </button>
@@ -193,8 +197,8 @@ export function CreateProjectDialog(props: {
             </SelectTrigger>
             <SelectContent className="venue-picker-content" position="popper" align="start">
               <SelectItem value="blank">{t`Blank article`}</SelectItem>
-              <SelectItem value="chinese-article">{t`Chinese article (ctexart)`}</SelectItem>
-              {PROJECT_VENUES.map(({ id, label: name, edition, preprint, rebuttal }) => (
+              {featureOn("venueTemplates") && <SelectItem value="chinese-article">{t`Chinese article (ctexart)`}</SelectItem>}
+              {offeredVenues().map(({ id, label: name, edition, preprint, rebuttal }) => (
                 // The trigger shows the chosen item, so its edition and draft
                 // mode are part of the name: ICLR's and CVPR's styles have no
                 // preprint mode, a rebuttal is named apart from its paper, a

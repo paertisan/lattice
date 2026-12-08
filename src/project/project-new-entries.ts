@@ -1,5 +1,6 @@
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
+import { featureOn } from "../platform/fork-features";
 
 /** What the Project panel's + menu (and its ⋯ menu) can add: a new entry, or files imported from the Mac. */
 export type NewEntryType = "latex" | "markdown" | "folder" | "import" | "spreadsheet" | "board" | "presentation";
@@ -20,7 +21,11 @@ export const NEW_ENTRIES: readonly { type: NewEntryType; label: MessageDescripto
   { type: "markdown", label: msg`New Markdown file` },
   { type: "folder", label: msg`New folder` },
   { type: "import", label: msg`Import files…` },
-  { type: "spreadsheet", label: msg`New spreadsheet`, separated: true },
-  { type: "board", label: msg`New board` },
-  { type: "presentation", label: msg`New presentation` },
+  // Only the creation goes when the canvases are switched off
+  // (platform/fork-features.ts): a project that holds one still opens it.
+  ...(featureOn("canvasCreation") ? [
+    { type: "spreadsheet", label: msg`New spreadsheet`, separated: true },
+    { type: "board", label: msg`New board` },
+    { type: "presentation", label: msg`New presentation` },
+  ] as const : []),
 ];

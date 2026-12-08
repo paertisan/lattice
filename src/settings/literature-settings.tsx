@@ -102,7 +102,6 @@ export function LiteratureSettings() {
         <SwitchField
           data-setting="literature-full-text"
           label={t`Also save full text (Markdown)`}
-          description={t`When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row.`}
           checked={saveFullText}
           onChange={setSaveFullText}
         />

@@ -227,10 +227,7 @@ export function ModelEndpointSettings(props: { openTab: (tab: SettingsTab) => vo
 
   return (
     <div className="settings-section model-endpoint-settings" aria-busy={busy !== null}>
-      <SettingsSectionHeader
-        title={t`Model endpoint`}
-        description={t`Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install.`}
-      />
+      <SettingsSectionHeader title={t`Model endpoint`} />
       {busy === "load" && <InfinityLoader size={16} />}
       <SettingsGroup title={t`Before you start`} data-setting="model-endpoint-limits">
         <InlineMessage level="info">
@@ -252,7 +249,7 @@ export function ModelEndpointSettings(props: { openTab: (tab: SettingsTab) => vo
         onSubmit={(event) => { event.preventDefault(); void save(keyUpdate); }}
       >
         <SettingsGroup title={t`Endpoint`} data-setting="model-endpoint-address">
-          <SettingsRow label={t`Protocol`} description={t`How the endpoint expects requests.`}>
+          <SettingsRow label={t`Protocol`}>
             <SettingsSelect
               label={t`Protocol`}
               value={draft.protocol}
@@ -278,7 +275,7 @@ export function ModelEndpointSettings(props: { openTab: (tab: SettingsTab) => vo
           <SettingsRow
             label={t`API key`}
             htmlFor="model-endpoint-key"
-            description={saved?.keySaved ? t`Saved in the keychain. Enter a new one to replace it.` : t`Kept in the macOS keychain. Leave it empty for a local server that needs none.`}
+            description={saved?.keySaved ? t`Saved in the keychain. Enter a new one to replace it.` : undefined}
             data-setting="model-endpoint-key"
           >
             {saved?.keySaved && (
@@ -294,7 +291,7 @@ export function ModelEndpointSettings(props: { openTab: (tab: SettingsTab) => vo
           </div>
         </SettingsGroup>
         <SettingsGroup title={t`Models`} data-setting="model-endpoint-models">
-          <SettingsRow label={t`Models to offer`} description={t`Names as the endpoint spells them. Test connection tries the first.`}>
+          <SettingsRow label={t`Models to offer`}>
             <Button size="compact" variant="secondary" disabled={disabled || draft.models.length >= 16} onClick={() => dispatch({ type: "add-model" })}>
               <Plus size={13} /> {t`Add model`}
             </Button>

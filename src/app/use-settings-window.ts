@@ -3,6 +3,7 @@
  * opened (app-settings-dialog.tsx renders it).
  */
 import { useState, useTransition } from "react";
+import { settingsTabOn } from "../platform/fork-entry-points";
 import { isSynaraSettingsTab, loadSettingsTab, persistSettingsTab } from "../settings/app-settings";
 import type { SettingsSearchEntry } from "../settings/settings-search-index";
 import type { SynaraSettingsTarget } from "./use-synara-host";
@@ -36,8 +37,13 @@ export function useSettingsWindow(requestSynaraRuntime: () => void) {
   // drawer is (`useToolDrawers`), with the same loading shell.
   const [opening, startOpen] = useTransition();
   const late = useLoadingShell(opening, opening || open);
-  const [tab, setTab] = useState<SettingsTab>(loadSettingsTab);
-  const showTab = (next: SettingsTab) => {
+  // A page this fork switches off (platform/fork-entry-points.ts) is not in
+  // the nav, so nothing may land on it: not the page Settings was last left
+  // on by an earlier build, nor a caller asking for it by name.
+  const offered = (tab: SettingsTab): SettingsTab => (settingsTabOn(tab) ? tab : "appearance");
+  const [tab, setTab] = useState<SettingsTab>(() => offered(loadSettingsTab()));
+  const showTab = (requested: SettingsTab) => {
+    const next = offered(requested);
     if (isSynaraSettingsTab(next)) requestSynaraRuntime();
     setTab(next);
     persistSettingsTab(next);
@@ -58,7 +64,7 @@ export function useSettingsWindow(requestSynaraRuntime: () => void) {
     },
     /** The agent's provider settings, as the agent panel asks for them; on `target`, if given. */
     openProviderSettings: (target?: SynaraSettingsTarget) => {
-      setTab("agent");
+      setTab(offered("agent"));
       setEntry({ returnFocus: null, reveal: null, page: true, synaraTarget: target ? { target } : null });
       startOpen(() => setOpen(true));
     },

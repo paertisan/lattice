@@ -37,7 +37,6 @@ function StatusPill({ state, snapshot, onRetry, onReinstall }: {
   snapshot: LivePreviewSnapshot | null;
 } & Actions) {
   const { t } = useLingui();
-  const about = t`Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build.`;
   let tone: Tone = "busy";
   let label: string;
   let detail: string | null = null;
@@ -48,35 +47,31 @@ function StatusPill({ state, snapshot, onRetry, onReinstall }: {
   if (state.kind === "downloading") {
     const percent = Math.round(state.progress * 100);
     label = t`Setting up live preview… ${percent}%`;
-    detail = t`Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds.`;
+    detail = t`Downloading rtex, about 4 MB`;
   } else if (snapshot?.overdue) {
     tone = "pending";
     action = onReinstall;
     actionLabel = t`Reinstall live preview`;
     label = t`Live preview is taking long`;
     detail = [
-      t`rtex loaded your preamble over a minute ago and has not laid the document out yet.`,
       t`Something in the document may keep LuaLaTeX busy, such as a loop or a package waiting for input: that needs a fix in the document, which a reinstall will not bring. The PDF still updates with each build.`,
       t`If it persists with a document that compiles, click to reinstall live preview: rtex downloads again and lays the document out from scratch. You can also turn it off in Settings › Editor & builds.`,
     ].join("\n\n");
   } else if (state.kind === "starting" || snapshot?.phase === "starting") {
     label = t`Starting live preview…`;
-    detail = t`Loading your preamble into LuaLaTeX.`;
   } else if (state.kind === "failed") {
     tone = "stopped";
     label = t`Live preview stopped`;
     detail = state.message;
   } else if (snapshot?.phase === "first-layout") {
     label = t`First layout…`;
-    detail = t`Typesetting the whole document once. Typing shows here as soon as it finishes.`;
   } else if (snapshot?.phase === "exited") {
     tone = "stopped";
     label = t`Live preview stopped`;
-    detail = snapshot.detail ?? t`rtex stopped. The PDF still updates with each build.`;
+    detail = snapshot.detail;
   } else if (snapshot?.phase === "uncompiled") {
     tone = "pending";
     label = t`Waiting for the document to compile`;
-    detail = t`A TeX error stops the document before its first page. Live preview starts once it compiles.`;
   } else if (snapshot?.phase === "paused") {
     tone = "pending";
     label = t`Live typing paused`;
@@ -84,7 +79,6 @@ function StatusPill({ state, snapshot, onRetry, onReinstall }: {
   } else if (snapshot?.layoutPending) {
     tone = "pending";
     label = t`Layout updating`;
-    detail = t`The paragraph you typed is shown. Page breaks and what follows it catch up in a moment.`;
   } else {
     tone = "live";
     label = t`Live`;
@@ -95,10 +89,12 @@ function StatusPill({ state, snapshot, onRetry, onReinstall }: {
   // "Updating…", which a quiet build does not show (quiet-builds.ts).
   const rebuilding = !stopped && snapshot?.rebuilding === true;
   const rebuildNote = rebuilding ? t`The full PDF is rebuilding in the background. Page breaks, references and jumps to the source catch up when it finishes.` : null;
-  const tip = [label, detail, rebuildNote, about].filter(Boolean).join("\n\n");
+  // Only what the pill does not already say: with nothing to add there is no tip, and a click is named when nothing else explains it.
+  const more = [detail ?? (action ? actionLabel : null), rebuildNote].filter(Boolean);
+  const tip = more.length > 0 ? [label, ...more].join("\n\n") : null;
   return (
     <div className="live-preview-status-host" data-rebuilding={rebuilding || undefined}>
-      <Tip label={<span className="live-preview-status-tip">{tip}</span>} side="top">
+      <Tip label={tip && <span className="live-preview-status-tip">{tip}</span>} side="top">
         {action ? (
           <button type="button" className="live-preview-status" data-tone={tone} onClick={action} aria-label={t`${label}. ${actionLabel}`}>
             <span className="live-preview-status-dot" aria-hidden="true" />

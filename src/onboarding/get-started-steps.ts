@@ -3,10 +3,10 @@
  * them: LaTeX on this computer, a visible build, the PDF↔source jump, a
  * citation, the Agent, and a paper of the writer's own.
  *
- * Each step names what it is and one sentence of why. That sentence is the
+ * Each step names what it is. A sentence under the name (`why`) is the
  * onboarding exception to the interface's no-helper-text rule
- * (docs/design-system.md): a first-time writer needs it, and it lives only
- * here. Where a step's place is on screen, "Show me" reveals it (`reveal`)
+ * (docs/design-system.md), kept only where the name and "Show me" leave out
+ * something a first-time writer needs. Where a step's place is on screen, "Show me" reveals it (`reveal`)
  * and rings it (`target`, read every frame because panels move) without
  * dimming anything. Steps are marked done where they really happen (see
  * get-started-progress.ts), never by a click near them.
@@ -19,6 +19,7 @@ import { comboText } from "../app/key-combos";
 import { REVEAL_IN_PDF_KEY } from "../pdf/pdf-keys";
 import type { TrellisController, TrellisSingleton } from "../trellis/trellis-controller";
 import { isTitle, readSampleManuscript, SAMPLE_MANUSCRIPT, type GetStartedStepId } from "./get-started-progress";
+import { featureOn } from "../platform/fork-features";
 
 export type ShowMeContext = {
   controller: TrellisController;
@@ -28,7 +29,7 @@ export type ShowMeContext = {
 export type GetStartedStep = {
   id: GetStartedStepId;
   title: MessageDescriptor;
-  why: MessageDescriptor;
+  why?: MessageDescriptor;
   /** What the ring says over the place "Show me" brings up. */
   hint?: MessageDescriptor;
   reveal?: (context: ShowMeContext) => void;
@@ -85,14 +86,14 @@ const GET_STARTED = ({ saveKeys, jumpKeys, citeKeys }: StepKeys): readonly GetSt
   {
     id: "latex",
     title: msg`Install LaTeX`,
-    why: msg`Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB.`,
+    why: msg`BasicTeX is about 1 GB.`,
   },
   {
     id: "build",
     title: import.meta.env.LATTICE_WEB_DEMO ? msg`Build, then fix an error` : msg`Change the title, then build`,
     why: import.meta.env.LATTICE_WEB_DEMO
       ? msg`Press Build, read how Lattice explains the typo this copy has on purpose, apply the fix, and build again.`
-      : msg`Edit the \\title line in main.tex and press ${saveKeys} to see the PDF beside it update in about a second.`,
+      : undefined,
     hint: import.meta.env.LATTICE_WEB_DEMO ? msg`Press Build` : msg`Edit the title, then press ${saveKeys}`,
     reveal: (context) => void titleLine(context.controller).then((line) => showManuscript(context, line)),
     target: ({ controller }) => manuscriptPanel(controller),
@@ -108,7 +109,6 @@ const GET_STARTED = ({ saveKeys, jumpKeys, citeKeys }: StepKeys): readonly GetSt
   {
     id: "cite",
     title: msg`Cite a paper`,
-    why: msg`In the editor, press ${citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title.`,
     hint: msg`Click in the text, then press ${citeKeys}`,
     reveal: (context) => showManuscript(context),
     target: ({ controller }) => manuscriptPanel(controller),
@@ -128,7 +128,7 @@ const GET_STARTED = ({ saveKeys, jumpKeys, citeKeys }: StepKeys): readonly GetSt
     title: msg`Start your own paper`,
     why: import.meta.env.LATTICE_WEB_DEMO
       ? msg`Download Lattice for Mac to write your own, from a venue template or an Overleaf project.`
-      : msg`Start from a venue template, open a folder on this Mac, or bring a project from Overleaf.`,
+      : undefined,
   },
 ];
 
@@ -179,7 +179,8 @@ export function getStartedSteps(): readonly GetStartedStep[] {
   if (!steps) {
     const { without, rewrite } = HOST_STEPS[host];
     const keys = stepKeys();
-    steps = GET_STARTED(keys).filter((step) => !without.includes(step.id)).map((step) => ({ ...step, ...rewrite(step.id, keys) }));
+    // The agent's step goes with the agent, on any host (platform/fork-features.ts).
+    steps = GET_STARTED(keys).filter((step) => !without.includes(step.id) && (step.id !== "agent" || featureOn("agent"))).map((step) => ({ ...step, ...rewrite(step.id, keys) }));
     stepsByHost.set(host, steps);
   }
   return steps;

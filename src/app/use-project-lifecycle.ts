@@ -13,6 +13,7 @@ import {
 import { useRecentProjectMarks } from "./use-recent-project-marks";
 import type { CreateProjectForm } from "./app-project-dialogs";
 import type { UnopenedProject } from "../project/project-dialogs";
+import { defaultVenue } from "../project/project-venues";
 import { showError, showNotice } from "./notify";
 import { saveEveryEdit, settleWithin } from "./save-every-edit";
 import { useSaveBeforeClose } from "./use-save-before-close";
@@ -134,7 +135,7 @@ export function useProjectLifecycle(deps: ProjectLifecycleDeps) {
   const [launching, setLaunching] = useState(true);
 
   // An empty name is the field's placeholder, "Untitled research" in the interface language.
-  const [createForm, setCreateForm] = useState<CreateProjectForm>({ open: false, error: null, name: "", venue: "neurips" });
+  const [createForm, setCreateForm] = useState<CreateProjectForm>({ open: false, error: null, name: "", venue: defaultVenue() });
   const updateCreateForm = useCallback((update: Partial<CreateProjectForm>) => {
     setCreateForm((form) => ({ ...form, error: null, ...update }));
   }, []);

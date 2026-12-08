@@ -1,15 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
-import { notifySuccess } from "../telemetry/app-notify";
 import { LiteratureDiscoveryPanel } from "./literature-discovery-panel";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
-vi.mock("../telemetry/app-notify", () => ({ notifySuccess: vi.fn() }));
 afterEach(() => {
   cleanup();
   vi.mocked(invoke).mockReset();
-  vi.mocked(notifySuccess).mockReset();
 });
 
 const hit = (arxivId: string, title: string) => ({ source: "alphaxiv", arxivId, title, authors: ["Lee"], year: 2026 });
@@ -27,7 +24,6 @@ describe("adding a result to Papers", () => {
   it("says nothing was imported when the import added nothing", async () => {
     const { first } = await openWithResults(async () => false);
     await act(async () => { fireEvent.click(first); });
-    expect(notifySuccess).not.toHaveBeenCalled();
     expect(screen.queryByText("In Papers")).toBeNull();
   });
 
@@ -40,7 +36,7 @@ describe("adding a result to Papers", () => {
     fireEvent.click(second);
     expect(onImport).toHaveBeenCalledTimes(1);
     await act(async () => { finish(true); });
-    expect(notifySuccess).toHaveBeenCalledWith(expect.anything(), "Imported arXiv:2601.00001");
+    expect(await screen.findByText("In Papers")).toBeInTheDocument();
     expect(second).toBeEnabled();
   });
 });

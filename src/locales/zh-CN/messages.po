@@ -1515,14 +1515,6 @@ msgstr "副本须保留文本文件的扩展名，如 .tex 或 .txt"
 msgid "A deck from another project is open in another window"
 msgstr "另一个窗口里开着别的项目的幻灯片"
 
-#: src/settings/spelling-languages-row.tsx
-msgid "A document whose babel or polyglossia language isn't English is checked for spelling in that language. Its dictionary downloads from wooorm/dictionaries the first time it's needed."
-msgstr "如果文档的 babel 或 polyglossia 语言不是英语，则按该语言检查拼写。首次需要时会从 wooorm/dictionaries 下载其词典。"
-
-#: src/project/figure-source-refresh.ts
-msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-msgstr "绘图可能来自任何人，因此 Lattice 只在你要求时才运行绘图程序。若想让插图随绘图自动更新，请在本项目设置中打开「允许 shell escape」。"
-
 #: src/project/figure-source-refresh.ts
 msgid "A drawing changed: {path}"
 msgstr "绘图已更改：{path}"
@@ -1696,10 +1688,6 @@ msgstr "工作表数量须在 1–200 之间"
 msgid "a terminal command"
 msgstr "1 个终端命令"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "A TeX error stops the document before its first page. Live preview starts once it compiles."
-msgstr "TeX 错误使文档在第一页之前停止。文档能编译后实时预览即会开始。"
-
 #: src/platform/host-errors-workspace.ts
 msgid "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
 msgstr "生成 TIFF 需要 Ghostscript 或 pdftoppm（Poppler）；PDF 已写出。"
@@ -1743,10 +1731,6 @@ msgstr "摘要"
 #: src/project/paper-inspector.tsx
 msgid "Abstract"
 msgstr "摘要"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Abstract environment"
-msgstr "摘要环境"
 
 #: src/settings/grammar-settings.tsx
 #: src/settings/settings-search-index.ts
@@ -2852,6 +2836,10 @@ msgstr "BasicTeX 安装进度"
 msgid "BasicTeX installed"
 msgstr "BasicTeX 已安装"
 
+#: src/onboarding/get-started-steps.ts
+msgid "BasicTeX is about 1 GB."
+msgstr "BasicTeX 约 1 GB。"
+
 #: src/build/tex-package-updates.ts
 msgid "BasicTeX is installed, but its LaTeX packages could not be updated. Update them later from Settings → TeX doctor."
 msgstr "BasicTeX 已安装，但其 LaTeX 组件未能更新。稍后可在 设置 → TeX 检查 中更新。"
@@ -2927,10 +2915,6 @@ msgstr "Biber 参考文献处理器"
 msgid "biblatex bibliography file"
 msgstr "biblatex 参考文献文件"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Bibliographic citation (requires natbib or compatible package)"
-msgstr "文献引用（需要 natbib 或兼容宏包）"
-
 #: src/editor/latex/latex-diagnostics.ts
 #: src/trellis/trellis-build-sequence.tsx
 msgid "bibliography"
@@ -2962,17 +2946,9 @@ msgstr "BibTeX 参考文献文件"
 msgid "BibTeX bibliography processor"
 msgstr "BibTeX 参考文献处理器"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "BibTeX bibliography style"
-msgstr "BibTeX 参考文献样式"
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "BibTeX preview"
 msgstr "条目预览"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Big section heading."
-msgstr "大标题"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Big triangle down"
@@ -3015,10 +2991,6 @@ msgstr "黑色文字清晰可读"
 #: src/project/project-dialogs.tsx
 msgid "Blank article"
 msgstr "空白文章"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Block math equation rendered with KaTeX from a LaTeX source string."
-msgstr "独立一行的公式"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Block quotation"
@@ -3069,10 +3041,6 @@ msgstr "粗体（\\textbf）"
 msgid "Bold math"
 msgstr "数学粗体"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Bold text command"
-msgstr "粗体文字命令"
-
 #: src/papers/bib-entry-dialog.tsx
 msgid "Book"
 msgstr "书籍"
@@ -3102,10 +3070,6 @@ msgstr "底部居中"
 #: src/settings/settings-search-index.ts
 msgid "Bottom right"
 msgstr "右下角"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Bottom table rule"
-msgstr "表格底线"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Brace-delimited matrix"
@@ -3550,10 +3514,6 @@ msgstr "大写克西"
 msgid "Caption"
 msgstr "表题"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Caption of a figure or table"
-msgstr "图或表的标题"
-
 #: src/editor/markdown/engine/views/component-views.tsx
 msgid "Caution"
 msgstr "注意"
@@ -3569,10 +3529,6 @@ msgstr "居中"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Center the rest of this group"
 msgstr "将本组其余内容居中"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Centered block"
-msgstr "居中块"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Centered dot"
@@ -3632,10 +3588,6 @@ msgstr "{path} 的改动"
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Chapter"
 msgstr "章"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Chapter heading"
-msgstr "章标题"
 
 #: src/overleaf/overleaf-collab.tsx
 msgid "Chat"
@@ -3777,10 +3729,6 @@ msgstr "清单模板"
 msgid "Checklist templates"
 msgstr "清单模板"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Checklist with checkboxes."
-msgstr "带勾选框的清单"
-
 #: src/project/arxiv-export-dialog.tsx
 msgid "Checks"
 msgstr "检查项"
@@ -3917,11 +3865,6 @@ msgstr "选择要导入到项目根目录的文件和文件夹"
 msgid "Choose folder…"
 msgstr "选择文件夹…"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Choose Ignore on a grammar suggestion to add one"
-msgstr "在语法提示上选择“忽略”后会列在这里"
-
 #: src/editor/markdown/engine/chrome/pickers.tsx
 msgid "Choose image to upload"
 msgstr "选择图片"
@@ -3937,10 +3880,6 @@ msgstr "请选择 pdf、xelatex 或 lualatex"
 #: src/project/local-templates.tsx
 msgid "Choose template source"
 msgstr "选择模板来源"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Choose the document class"
-msgstr "选择文档类"
 
 #: src/platform/host-errors-workspace.ts
 msgid "Choose the library's .bib file by its full path."
@@ -4124,10 +4063,6 @@ msgstr "引用或交叉引用"
 #: src/onboarding/get-started-steps.ts
 msgid "Cite a paper"
 msgstr "引用一篇论文"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Cite bibliography entries"
-msgstr "引用参考文献条目"
 
 #: src/papers/bib-visual-editor.tsx
 #: src/project/paper-library.tsx
@@ -4411,10 +4346,6 @@ msgstr "收起 {name}"
 msgid "Collapsible"
 msgstr "可折叠"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Collapsible section with a clickable summary."
-msgstr "点标题可展开/收起"
-
 #: src/telemetry/app-log.tsx
 msgid "Collecting runtime logs…"
 msgstr "正在收集日志…"
@@ -4428,10 +4359,6 @@ msgstr "颜色 色彩"
 #: src/settings/theme-settings.tsx
 msgid "Color theme"
 msgstr "颜色主题"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Colored text"
-msgstr "彩色文本"
 
 #. placeholder {0}: c + 1
 #: src/editor/insert/table-generator-dialog.tsx
@@ -5492,10 +5419,6 @@ msgstr "密码已隐藏，但可能含路径和正文"
 msgid "credits licenses fonts open source libraries third-party notices"
 msgstr "致谢 许可证 字体 开源 库 第三方 声明 软件"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Cross-reference label"
-msgstr "交叉引用标签"
-
 #: src/papers/bibliography-audit.tsx
 msgid "Crossref"
 msgstr "Crossref"
@@ -5669,23 +5592,10 @@ msgstr "默认"
 msgid "Default provider"
 msgstr "默认提供商"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define a command"
-msgstr "定义命令"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define a theorem-like environment"
-msgstr "定义类定理环境"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Define an environment"
-msgstr "定义环境"
-
 #: src/project/references-panel.tsx
 msgid "definition"
 msgstr "定义"
 
-#: src/editor/latex/latex-command-completions.ts
 #: src/editor/markdown/engine/lattice-visual-editor.tsx
 msgid "Definition"
 msgstr "定义"
@@ -5854,10 +5764,6 @@ msgstr "诊断日志已保存"
 msgid "Diagnostics"
 msgstr "问题"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Diagram from Mermaid source — flowchart, sequence, class, state, ER, gantt, pie."
-msgstr "用文字画流程图、时序图、甘特图等"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Diamond operator"
 msgstr "菱形运算符"
@@ -5947,14 +5853,6 @@ msgstr "停靠下方"
 msgid "Dock beside documents"
 msgstr "停在旁边"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document authors"
-msgstr "文档作者"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document date"
-msgstr "文档日期"
-
 #: src/app/format-document.ts
 msgid "Document is already formatted."
 msgstr "格式已经整齐"
@@ -5966,10 +5864,6 @@ msgstr "文档大纲"
 #: src/editor/markdown/document-heading-rail.tsx
 msgid "Document sections"
 msgstr "文档章节"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Document title"
-msgstr "文档标题"
 
 #: src/app/focus-mode-bar.tsx
 #: src/trellis/trellis-header-tools.tsx
@@ -6130,8 +6024,8 @@ msgid "Downloading full text and figures…"
 msgstr "正在下载全文和图片…"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
-msgstr "只需下载一次 rtex，约 4 MB。下载期间编译照常进行。可在 设置 › 编辑编译 中关闭。"
+msgid "Downloading rtex, about 4 MB"
+msgstr "正在下载 rtex，约 4 MB"
 
 #: src/live-preview/live-preview-settings.tsx
 msgid "Downloading rtex… {percent}%"
@@ -6369,10 +6263,6 @@ msgid "Edit table"
 msgstr "编辑表格"
 
 #: src/onboarding/get-started-steps.ts
-msgid "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
-msgstr "改一下 main.tex 里的 \\title 这一行并按 {saveKeys}，旁边的 PDF 大约一秒后就会更新。"
-
-#: src/onboarding/get-started-steps.ts
 msgid "Edit the title line in main.tex and press {saveKeys} to update the PDF beside it."
 msgstr "修改 main.tex 中的标题行，然后按 {saveKeys} 更新旁边的 PDF。"
 
@@ -6449,20 +6339,12 @@ msgid "Ellipsis"
 msgstr "省略号"
 
 #: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Embed an image with optional alt text."
-msgstr "插入图片，可加说明文字"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
 msgid "Emoji"
 msgstr "表情"
 
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Emphasis (\\emph)"
 msgstr "强调（\\emph）"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Emphasized text command"
-msgstr "强调文字命令"
 
 #: src/trellis/trellis-workspace.tsx
 msgid "Empty"
@@ -6499,10 +6381,6 @@ msgstr "空集（变体）"
 #: src/history/versions-timeline.tsx
 msgid "Enable version tracking"
 msgstr "记录版本"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "End an environment"
-msgstr "结束环境"
 
 #: src/editor/latex/visual/visual-decorations.ts
 msgid "End of document"
@@ -6687,10 +6565,6 @@ msgstr "面板都已关闭"
 msgid "Every spot decided"
 msgstr "全部选好了"
 
-#: src/app/use-tex-setup.ts
-msgid "Every tool Lattice needs is installed"
-msgstr "Lattice 所需的工具均已安装"
-
 #: src/history/history-drawer.tsx
 msgid "Everything"
 msgstr "全部"
@@ -6860,10 +6734,6 @@ msgstr "无法把“{path}”发送到 Overleaf：{error}"
 msgid "Failed to upload \"{path}\" to Overleaf: {cause}"
 msgstr "无法把“{path}”上传到 Overleaf：{cause}"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fenced code block with monospace text."
-msgstr "等宽字体的代码"
-
 #: src/overleaf/overleaf-review.tsx
 msgid "Fetching the Overleaf copy…"
 msgstr "正在获取 Overleaf 版本…"
@@ -6887,10 +6757,6 @@ msgstr "字段"
 #: src/papers/bibliography-audit.tsx
 msgid "Fields and BibTeX"
 msgstr "字段与 BibTeX"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fifth-level heading."
-msgstr "五级标题"
 
 #: src/editor/insert/figure-insert-dialog.tsx
 msgid "fig:name (optional)"
@@ -7039,11 +6905,6 @@ msgstr "筛选改动"
 msgid "Filter shortcuts"
 msgstr "找快捷键"
 
-#: src/settings/grammar-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Filter to find a rule; these apply to every project"
-msgstr "输入关键词查找规则；设置对所有项目生效"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Final sigma"
 msgstr "词尾西格马"
@@ -7176,14 +7037,6 @@ msgstr "浮动"
 msgid "Float over the page"
 msgstr "浮在上方"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Floating figure with image, caption, and label (requires graphicx)"
-msgstr "浮动图，含图片、题注与标签（需要 graphicx）"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Floating table with ruled rows (requires booktabs)"
-msgstr "浮动表格，三线表样式（需要 booktabs）"
-
 #: src/canvas/proofread-card.tsx
 msgid "flow"
 msgstr "流畅"
@@ -7225,6 +7078,10 @@ msgstr "文件夹 {source}"
 msgid "Folders"
 msgstr "分类"
 
+#: src/settings/spelling-languages-row.tsx
+msgid "Follows the document’s babel or polyglossia language; its dictionary downloads on first use"
+msgstr "按文档的 babel 或 polyglossia 语言检查；首次使用时下载其词典"
+
 #: src/settings/editor-font-settings.tsx
 #: src/settings/settings-search-index.ts
 msgid "Font"
@@ -7257,10 +7114,6 @@ msgid "Footnote {label}"
 msgstr "脚注 {label}"
 
 #: src/editor/latex/latex-vocabulary.ts
-msgid "Footnote at the cursor"
-msgstr "在光标处插入脚注"
-
-#: src/editor/latex/latex-vocabulary.ts
 msgid "For all"
 msgstr "任意"
 
@@ -7286,10 +7139,6 @@ msgstr "整理排版"
 msgid "Format selected LaTeX"
 msgstr "格式"
 
-#: src/app/format-document.ts
-msgid "Formatted with latexindent."
-msgstr "已整理排版"
-
 #: src/canvas/markdown-source-toolbar.tsx
 #: src/editor/markdown/engine/chrome/selection-toolbar.tsx
 #: src/papers/bibliography-audit.tsx
@@ -7308,10 +7157,6 @@ msgstr "公式"
 msgctxt "Document history"
 msgid "Forward"
 msgstr "前进"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Fourth-level heading."
-msgstr "四级标题"
 
 #: src/history/compare-versions.tsx
 msgid "From"
@@ -7627,10 +7472,6 @@ msgstr "大于或等于"
 msgid "Green"
 msgstr "绿色"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Grid of rows and columns with a header row."
-msgstr "带表头的表格"
-
 #: src/project/paper-list-toolbar.tsx
 msgid "Group"
 msgstr "分组"
@@ -7810,10 +7651,6 @@ msgstr "高亮颜色"
 msgid "Highlight on p. {0}"
 msgstr "第 {0} 页的高亮"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Highlight tips, warnings, and notes."
-msgstr "突出提示、警告、备注"
-
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Highlight: {lastHighlight}"
 msgstr "高亮：{lastHighlight}"
@@ -7856,18 +7693,6 @@ msgstr "带钩右箭头"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Horizontal rule in a table"
 msgstr "表格横线"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Horizontal rule that divides sections."
-msgstr "分隔各部分的横线"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Horizontal space"
-msgstr "水平间距"
-
-#: src/settings/model-endpoint-settings.tsx
-msgid "How the endpoint expects requests."
-msgstr "接口接受的请求格式。"
 
 #: src/papers/bib-entry-dialog.tsx
 msgid "How the entry reads"
@@ -8042,14 +7867,6 @@ msgstr "导入 ZIP"
 msgid "Important"
 msgstr "重要"
 
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into {targetDirectory}"
-msgstr "已导入“{name}”到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported “{name}” into the project root"
-msgstr "已导入“{name}”到项目根目录"
-
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}” — cite it with {citationCommand}."
 msgstr "已导入“{title}”，用 {citationCommand} 引用"
@@ -8057,35 +7874,6 @@ msgstr "已导入“{title}”，用 {citationCommand} 引用"
 #: src/app/use-reference-import.ts
 msgid "Imported “{title}”."
 msgstr "已导入“{title}”"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into {targetDirectory}."
-msgstr "已导入 {count} 张图片到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figure into the project root."
-msgstr "已导入 {count} 张图片到项目根目录"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into {targetDirectory}."
-msgstr "已导入 {count} 张图片到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} figures into the project root."
-msgstr "已导入 {count} 张图片到项目根目录"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into {targetDirectory}"
-msgstr "已导入 {count} 项到 {targetDirectory}"
-
-#: src/app/use-project-tree.ts
-msgid "Imported {count} items into the project root"
-msgstr "已导入 {count} 项到项目根目录"
-
-#. placeholder {0}: work.arxivId
-#: src/papers/literature-discovery-panel.tsx
-msgid "Imported arXiv:{0}"
-msgstr "已导入 arXiv:{0}"
 
 #: src/app/use-project-tree.ts
 msgid "Importing files…"
@@ -8141,10 +7929,6 @@ msgstr "进行中"
 msgid "In Terminal:"
 msgstr "在终端中运行："
 
-#: src/onboarding/get-started-steps.ts
-msgid "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-msgstr "在编辑器里按 {citeKeys}，从本项目的论文里选一篇，或在论文库里用 arXiv 号、DOI 或标题添加自己的论文。"
-
 #: src/platform/host-errors-workspace.ts
 msgid "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
 msgstr "较新的版本里，{chain} 用 \\input 互相读入，latexdiff 会永远停不下来。请删掉让它们绕成一圈的那个 \\input，然后再导出。"
@@ -8152,6 +7936,11 @@ msgstr "较新的版本里，{chain} 用 \\input 互相读入，latexdiff 会永
 #: src/platform/host-errors-workspace.ts
 msgid "In the older version, {chain} read each other with \\input, so latexdiff would never finish. Compare from a version after the loop was removed."
 msgstr "较旧的版本里，{chain} 用 \\input 互相读入，latexdiff 会永远停不下来。请改为从去掉这个循环之后的版本开始比较。"
+
+#: src/settings/settings-dialog.tsx
+#: src/settings/settings-search-index.ts
+msgid "In the project’s .research/build folder; the PDF stays beside the document"
+msgstr "放在项目的 .research/build 文件夹中；PDF 仍保留在文档旁边"
 
 #: src/app/app-command-overlays.tsx
 #: src/editor/latex/highlight-palette.tsx
@@ -8179,10 +7968,6 @@ msgstr "实际使用"
 msgctxt "margin review"
 msgid "In view"
 msgstr "当前可见"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Include another TeX file"
-msgstr "引入另一个 TeX 文件"
 
 #: src/telemetry/app-log.tsx
 msgid "Include app and Agent runtime logs"
@@ -8219,10 +8004,6 @@ msgstr "年份加一"
 #: src/editor/editor-keymap.ts
 msgid "Indent or outdent"
 msgstr "调整缩进"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Indented blockquote for citations."
-msgstr "引用他人原话"
 
 #: src/papers/audit-messages.ts
 msgid "Independent metadata unavailable"
@@ -8262,10 +8043,6 @@ msgstr "就地嵌入另一个 TeX 文件"
 msgid "Inline code"
 msgstr "代码"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Inline LaTeX math rendered with KaTeX."
-msgstr "写在句中的公式"
-
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Inline math"
 msgstr "句中公式"
@@ -8303,10 +8080,6 @@ msgstr "插入 \\cite{…}"
 msgid "Insert \\ref{…}"
 msgstr "插入 \\ref{…}"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Insert a footnote reference + matching definition stub."
-msgstr "插入脚注编号和注释"
-
 #: src/editor/spreadsheet/spreadsheet-univer.ts
 msgid "Insert a formula"
 msgstr "插入公式"
@@ -8318,10 +8091,6 @@ msgstr "插入新行"
 #: src/editor/latex/latex-shortcuts.ts
 msgid "Insert a math symbol…"
 msgstr "插入数学符号…"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Insert an image path (requires graphicx)"
-msgstr "插入图片路径（需要 graphicx）"
 
 #: src/app/app-search-dialogs.tsx
 #: src/app/use-command-table.ts
@@ -8385,10 +8154,6 @@ msgstr "安装"
 #: src/platform/host-errors-project.ts
 msgid "Install {tool} to update this figure."
 msgstr "请安装 {tool} 以更新此图。"
-
-#: src/settings/theme-settings.tsx
-msgid "Install a .lattice-theme.json file. Lattice keeps its own copy."
-msgstr "安装一个 .lattice-theme.json 文件，Lattice 会保存一份副本。"
 
 #: src/plugins/plugin-details.tsx
 msgid "Install and turn on"
@@ -8718,10 +8483,6 @@ msgstr "它通过你在 Mac 上登录的 AI 工具工作。这里的校对、润
 msgid "Italic"
 msgstr "斜体"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Italic text"
-msgstr "斜体文本"
-
 #: src/project/submission-items.tsx
 msgid "Item"
 msgstr "事项"
@@ -8793,11 +8554,6 @@ msgstr "保留"
 msgctxt "decimal places left blank"
 msgid "Keep"
 msgstr "保留原值"
-
-#: src/settings/settings-dialog.tsx
-#: src/settings/settings-search-index.ts
-msgid "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
-msgstr "将 .aux、.log、SyncTeX 等临时文件放在项目隐藏的 .research/build 文件夹中，PDF 仍保留在文档旁边。若某个宏包不遵循 TeX 的输出目录（例如 minted 2.x）导致文档在那里编译失败，该文档会改为在其所在文件夹中编译。"
 
 #: src/plugins/plugin-details.tsx
 msgid "Keep {current}"
@@ -8906,11 +8662,6 @@ msgstr "已保留原文"
 #: src/overleaf/overleaf-review.tsx
 msgid "Kept here"
 msgstr "保留本机"
-
-#: src/settings/model-endpoint-settings.tsx
-#: src/settings/settings-search-index.ts
-msgid "Kept in the macOS keychain. Leave it empty for a local server that needs none."
-msgstr "保存在 macOS 钥匙串中。本地服务不需要密钥时留空即可。"
 
 #: src/app/use-document-save.ts
 msgid "Kept overlapping external edits in {path} with conflict markers."
@@ -9142,10 +8893,6 @@ msgstr "Lattice"
 #: src/telemetry/app-updater.tsx
 msgid "Lattice {version} is ready"
 msgstr "Lattice {version} 已就绪"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
-msgstr "Lattice 用这台 Mac 上的 LaTeX 编译 PDF，BasicTeX 约 1 GB。"
 
 #: src/onboarding/get-started-steps.ts
 msgid "Lattice builds your PDF with the TeX Live on this computer. Install it from your distribution’s packages, then choose Recheck."
@@ -9390,10 +9137,6 @@ msgstr "左右箭头"
 msgid "Left-right double arrow / iff"
 msgstr "左右双线箭头 / 当且仅当"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Lemma"
-msgstr "引理"
-
 #: src/build/compile-explain.ts
 msgid "Lengths need a unit: write 0.5\\linewidth, 2em or 10pt rather than a bare number."
 msgstr "长度需要单位：写 0.5\\linewidth、2em 或 10pt，而不是一个裸数字。"
@@ -9581,10 +9324,6 @@ msgstr "链接定义"
 msgid "Link this folder"
 msgstr "关联此文件夹"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Link to a page or external URL."
-msgstr "链接到页面或网址"
-
 #: src/plugins/plugin-settings.tsx
 msgid "Link to the .zip (https://…)"
 msgstr "指向 .zip 的链接（https://…）"
@@ -9617,10 +9356,6 @@ msgstr "链接"
 #: src/project/submission-review.tsx
 msgid "Links to your accounts"
 msgstr "指向作者账号的链接"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "List item"
-msgstr "列表项"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Literal code / text block"
@@ -9692,10 +9427,6 @@ msgid "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Li
 msgstr "实时预览需要 LuaLaTeX，但 Lattice 无法运行它。安装 TeX Live 或 BasicTeX 后，重新打开项目即可"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-msgstr "实时预览借助 rtex 和你本机的 LuaLaTeX，在几毫秒内重绘你正在输入的段落。分页、引用、导出的 PDF 和跳转到源码仍以常规编译为准。"
-
-#: src/live-preview/live-preview-status.tsx
 msgid "Live preview stopped"
 msgstr "实时预览已停止"
 
@@ -9715,10 +9446,6 @@ msgstr "与 Overleaf 已连线"
 #: src/canvas/editor-status-bar.tsx
 msgid "Ln {line}, Col {column}"
 msgstr "第 {line} 行，第 {column} 列"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Load a package"
-msgstr "加载宏包"
 
 #: src/history/history-drawer.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -9820,10 +9547,6 @@ msgstr "正在加载版本…"
 #: src/overleaf/overleaf-project-picker.tsx
 msgid "Loading your Overleaf projects…"
 msgstr "正在加载项目…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Loading your preamble into LuaLaTeX."
-msgstr "正在把导言区载入 LuaLaTeX。"
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -10057,10 +9780,6 @@ msgstr "数学符号"
 msgid "Maths, figures and citations are left unmarked: the fully marked document did not build."
 msgstr "公式、图和引用未标记：全部标记的文档没能编译通过。"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Matrix"
-msgstr "矩阵"
-
 #: src/settings/model-endpoint-settings.tsx
 #: src/settings/settings-search-index.ts
 msgid "Max output"
@@ -10103,10 +9822,6 @@ msgstr "{color}的含义"
 #: src/editor/markdown/engine/chrome/slash-items.ts
 msgid "Media"
 msgstr "图片和媒体"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Medium section heading."
-msgstr "中标题"
 
 #: src/project/arxiv-export-dialog.tsx
 msgid "Merge \\input files into {rootDocument}"
@@ -10168,10 +9883,6 @@ msgstr "资料来源（缓存）"
 msgctxt "why a passage cites a paper"
 msgid "Method"
 msgstr "方法"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Middle table rule"
-msgstr "表格中线"
 
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
@@ -10432,10 +10143,6 @@ msgstr "name@example.org"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Named operator"
 msgstr "命名算子"
-
-#: src/settings/model-endpoint-settings.tsx
-msgid "Names as the endpoint spells them. Test connection tries the first."
-msgstr "按接口中的写法填写名称。测试连接会使用第一个。"
 
 #: src/settings/acknowledgements-settings.tsx
 msgid "Native app"
@@ -10808,10 +10515,6 @@ msgstr "没有结果，换宽泛点的词或关掉精确搜索"
 msgid "No image found on the clipboard."
 msgstr "剪贴板里没有图片"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "No indent for this paragraph"
-msgstr "本段不缩进"
-
 #: src/papers/bibliography-audit.tsx
 msgid "No independent metadata to verify a possible record"
 msgstr "没有可核对的资料"
@@ -11157,6 +10860,7 @@ msgstr "无"
 
 #: src/project/local-templates.tsx
 #: src/project/submission-review.tsx
+#: src/settings/grammar-settings.tsx
 msgid "None"
 msgstr "无"
 
@@ -11274,6 +10978,10 @@ msgstr "未到达"
 #: src/plugins/plugin-settings.tsx
 msgid "Not reviewed"
 msgstr "未经审核"
+
+#: src/settings/agent-environment-settings.tsx
+msgid "Not running"
+msgstr "未运行"
 
 #: src/plugins/plugin-settings.tsx
 msgid "Not saved"
@@ -11409,10 +11117,6 @@ msgstr "提醒我"
 msgid "Now"
 msgstr "现在"
 
-#: src/history/use-git-versions.ts
-msgid "Now tracking versions of this project."
-msgstr "已开启版本记录"
-
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Nu"
 msgstr "纽"
@@ -11429,10 +11133,6 @@ msgstr "数集，如 R、N"
 #: src/editor/markdown/engine/engine-shortcuts.ts
 msgid "Numbered list"
 msgstr "编号列表"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Numbered list of items."
-msgstr "带编号的列表"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Numbered single-line equation"
@@ -11536,6 +11236,10 @@ msgstr "只有 Lattice 窗口才能把 PDF 放进单独的窗口"
 msgid "Only binary files would change"
 msgstr "只有二进制文件有改动"
 
+#: src/settings/grammar-settings.tsx
+msgid "Only changed rules are listed; filter to search all {ruleCount}"
+msgstr "这里只列出改动过的规则；筛选可搜索全部 {ruleCount} 条"
+
 #: src/build/compile-explain.ts
 msgid "Only definitions and \\usepackage belong in the preamble. Move this text after {BEGIN_DOCUMENT}, or check for a stray character above it."
 msgstr "导言区只能放定义和 \\usepackage。把这段文字移到 {BEGIN_DOCUMENT} 之后，或检查上面是否有多余的字符。"
@@ -11564,10 +11268,6 @@ msgstr "只能另存项目中的 PDF"
 #: src/platform/host-errors-project.ts
 msgid "Only project sidecar files can be written under .research."
 msgstr ".research 下只能写入项目的附属文件"
-
-#: src/settings/grammar-settings.tsx
-msgid "Only rules the grammar style or you changed are listed. There are {ruleCount} rules in all; type in the filter to search every one."
-msgstr "这里只列出语法风格或你改动过的规则。共有 {ruleCount} 条规则，在筛选框中输入即可搜索全部规则。"
 
 #: src/build/build-log-messages.ts
 msgid "Only the first {shown} of {total} errors and warnings are listed. The raw build log has the rest."
@@ -12014,10 +11714,6 @@ msgstr "操作记录"
 #: src/app/shortcut-sheet.tsx
 msgid "or"
 msgstr "或"
-
-#: src/onboarding/get-started-panel.tsx
-msgid "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
-msgstr "也可以连接模型接口：填写你自己的 API 地址、密钥和模型名称，无需安装命令行工具。"
 
 #: src/components/ui/color-picker.tsx
 #: src/editor/latex/highlighters.ts
@@ -12574,16 +12270,13 @@ msgid "Parenthesized matrix"
 msgstr "圆括号矩阵"
 
 #: src/editor/latex/latex-command-completions.ts
+#: src/editor/latex/latex-vocabulary.ts
 msgid "Parenthetical citation"
 msgstr "括号式引用"
 
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Part"
 msgstr "部分"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Part heading"
-msgstr "部分标题"
 
 #: src/papers/citation-candidates.tsx
 msgid "Partial author information"
@@ -12822,10 +12515,6 @@ msgstr "Pi 需要一次性下载，约 150 MB。请在 模型 › Pi 中安装�
 #: src/settings/settings-search-index.ts
 msgid "Pi runtime"
 msgstr "Pi 运行环境"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Pick an emoji to insert at the cursor."
-msgstr "选个表情插入"
 
 #: src/components/ui/color-picker.tsx
 msgid "Pick color from screen"
@@ -13192,10 +12881,6 @@ msgstr "项目"
 msgid "Projects in this window"
 msgstr "此窗口中的项目"
 
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Proof environment (requires amsthm)"
-msgstr "证明环境（需要 amsthm）"
-
 #: src/canvas/proofread-card.tsx
 #: src/canvas/proofread-layer.tsx
 #: src/editor/latex/latex-selection-toolbar.tsx
@@ -13265,10 +12950,6 @@ msgstr "模型"
 #: src/settings/settings-search-index.ts
 msgid "proxy key endpoint shell restart"
 msgstr "代理 密钥 端点 接口地址 shell 重启 环境变量"
-
-#: src/settings/agent-environment-settings.tsx
-msgid "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
-msgstr "代理设置，以及模型服务的接口地址和密钥。和终端里看到的一样，从登录 shell 和 macOS 网络设置中读取。密钥只显示末尾几位。"
 
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Psi"
@@ -13550,17 +13231,9 @@ msgstr "文献身份"
 msgid "Recreate"
 msgstr "重新创建"
 
-#: src/app/vanished-file.ts
-msgid "Recreated {path}"
-msgstr "已重新创建 {path}"
-
 #: src/components/ui/color-picker.tsx
 msgid "Red"
 msgstr "红色"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Redefine a command"
-msgstr "重新定义命令"
 
 #: src/editor/editor-keymap.ts
 msgid "Redo"
@@ -13583,14 +13256,6 @@ msgstr "引用"
 #: src/app/app-search-dialogs.tsx
 msgid "Reference"
 msgstr "引用"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Reference an equation label"
-msgstr "引用公式标签"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Reference an existing label"
-msgstr "引用已有的标签"
 
 #: src/papers/bibliography-audit.tsx
 msgid "Reference as written"
@@ -14052,10 +13717,6 @@ msgstr "替换成"
 #: src/project/citation-health.ts
 msgid "Replacement/new version"
 msgstr "有新版本"
-
-#: src/project/project-replace-dialog.tsx
-msgid "Replacements are recorded in project history"
-msgstr "替换可在历史中撤回"
 
 #: src/project/project-replace-dialog.tsx
 msgid "Replacing…"
@@ -14715,17 +14376,9 @@ msgstr "rtex 无法为实时排版载入导言区。每次整篇排版和编译�
 msgid "rtex exited with status {code}."
 msgstr "rtex 以状态 {code} 退出。"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-msgstr "rtex 载入导言区已超过一分钟，仍未完成文档排版。"
-
 #: src/live-preview/live-preview-session.ts
 msgid "rtex stopped {times} times in five minutes. Click to restart it."
 msgstr "rtex 在五分钟内停止了 {times} 次。点击可重新启动。"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex stopped. The PDF still updates with each build."
-msgstr "rtex 已停止。PDF 仍会随每次编译更新。"
 
 #: src/live-preview/live-preview-session.ts
 msgid "rtex was ended by signal {signal}."
@@ -14987,10 +14640,6 @@ msgid "Saved version"
 msgstr "手动保存"
 
 #: src/app/vanished-file.ts
-msgid "Saved your edits as {nextPath}"
-msgstr "修改已保存为 {nextPath}"
-
-#: src/app/vanished-file.ts
 msgid "Saved your edits to {written}"
 msgstr "修改已保存到 {written}"
 
@@ -15163,10 +14812,6 @@ msgstr "正在搜索论文全文…"
 #: src/project/project-replace-dialog.tsx
 msgid "Searching…"
 msgstr "正在搜索…"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Second-level heading"
-msgstr "二级标题"
 
 #: src/editor/latex/latex-text.ts
 msgid "section"
@@ -15660,10 +15305,6 @@ msgstr "相似"
 msgid "Simplified Chinese"
 msgstr "简体中文"
 
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Sixth-level heading."
-msgstr "六级标题"
-
 #: src/editor/latex/latex-command-completions.ts
 msgid "Sized closing delimiter"
 msgstr "可伸缩右定界符"
@@ -15715,10 +15356,6 @@ msgstr "幻灯片在你的 Mac 上运行"
 #: src/editor/latex/latex-command-completions.ts
 msgid "Small capitals"
 msgstr "小型大写字母"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Small section heading."
-msgstr "小标题"
 
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
@@ -15980,25 +15617,9 @@ msgstr "标准"
 msgid "Star operator"
 msgstr "星形运算符"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start a new page"
-msgstr "另起一页"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start an environment"
-msgstr "开始环境"
-
 #: src/onboarding/get-started-steps.ts
 msgid "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
 msgstr "从会议模板开始，打开此计算机上的文件夹，或从 Overleaf 导入项目。"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
-msgstr "用会议模板新建、打开这台 Mac 上的文件夹，或从 Overleaf 导入项目。"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Start the appendices"
-msgstr "开始附录"
 
 #: src/history/use-git-versions.ts
 msgid "Start tracking versions"
@@ -16120,10 +15741,6 @@ msgstr "结构"
 #: src/project/manuscript-checklist.tsx
 msgid "Submission checklist"
 msgstr "投稿检查"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Subparagraph heading"
-msgstr "子段落标题"
 
 #: src/editor/latex/latex-selection-toolbar.tsx
 msgid "Subsection"
@@ -16410,10 +16027,6 @@ msgstr "表格数据"
 #: src/editor/insert/table-generator-dialog.tsx
 msgid "Table generator"
 msgstr "插入表格"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Table of contents"
-msgstr "目录"
 
 #. Search words for the Tab style setting, space-separated
 #: src/settings/settings-search-index.ts
@@ -16800,10 +16413,6 @@ msgstr "AI 助手未能发送这条请求，它仍在输入框中等待发送。
 msgid "The agent is waiting for your answer. The request is in its composer; send it once you have answered."
 msgstr "AI 助手正在等你回答。请求已放进输入框，回答后再发送。"
 
-#: src/settings/agent-environment-settings.tsx
-msgid "The agent reads these each time it starts."
-msgstr "AI 助手每次启动时都会重新读取这些设置。"
-
 #: src/settings/model-endpoint-settings.tsx
 msgid "The agent restarted with the endpoint."
 msgstr "AI 助手已重启并使用该接口。"
@@ -17072,10 +16681,6 @@ msgstr "磁盘空间已满"
 msgid "The disk is read-only."
 msgstr "磁盘是只读的"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "The document body"
-msgstr "文档正文"
-
 #: src/app/use-project-lifecycle.ts
 msgid "The document changed while saving. Save it, then switch projects again."
 msgstr "保存时文档又变了，请先保存再切换"
@@ -17308,10 +16913,6 @@ msgstr "密钥可用（测试不会保存）"
 msgid "The label {label} is used twice"
 msgstr "标签 {label} 用了两次"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "The LaTeX logo"
-msgstr "LaTeX 标志"
-
 #: src/build/build-log-messages.ts
 msgid "The LaTeX tool ''{tool}'' was not found. Add it to your {distribution}, then restart Lattice."
 msgstr "未找到 LaTeX 工具“{tool}”。请把它添加到你的 {distribution} 中，然后重新启动 Lattice。"
@@ -17495,10 +17096,6 @@ msgstr "论文又引用了 {key}，因此保留了这条文献。"
 #: src/project/arxiv-export.ts
 msgid "The paper has no figures"
 msgstr "论文中没有图片"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
-msgstr "已显示你输入的段落。分页和其后的内容稍后跟上。"
 
 #: src/canvas/annotation-review.tsx
 msgid "The passage changed after the agent read it. Try again to have it read the passage as it is now."
@@ -17757,10 +17354,6 @@ msgstr "所需工具"
 #: src/platform/host-errors-papers.ts
 msgid "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
 msgstr "解析到的标题与所请求的不同，请改为提供 DOI 或 arXiv 链接"
-
-#: src/telemetry/panel-error-boundary.tsx
-msgid "The rest of the window keeps working."
-msgstr "窗口的其他部分不受影响。"
 
 #: src/platform/host-errors-workspace.ts
 msgid "The rtex archive contained a link at {path}"
@@ -18063,10 +17656,6 @@ msgstr "西塔"
 #: src/project/figure-needs-actions.ts
 msgid "They do more than define commands, so Lattice does not add them. Add them yourself if you trust the figure:"
 msgstr "这些行不只是定义命令，因此 Lattice 不会自动添加。如果你信任这个图，请自行添加："
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Third-level heading"
-msgstr "三级标题"
 
 #: src/settings/acknowledgements-settings.tsx
 msgid "Third-party notices"
@@ -18530,10 +18119,6 @@ msgstr "此工作区已在浏览器中打开"
 msgid "this Zotero database (schema {schema}) has no {table}.{column}"
 msgstr "这个 Zotero 数据库（架构 {schema}）没有 {table}.{column}"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "TikZ drawing"
-msgstr "TikZ 绘图"
-
 #: src/editor/latex/visual/visual-float-widget.ts
 msgid "TikZ picture"
 msgstr "TikZ 图"
@@ -18634,10 +18219,6 @@ msgstr "通知 提示 toast"
 msgid "Today"
 msgstr "今天"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Today's date"
-msgstr "今天的日期"
-
 #: src/canvas/editor-status-bar.tsx
 #: src/project/manuscript-checklist.tsx
 #: src/trellis/trellis-titles.ts
@@ -18689,14 +18270,6 @@ msgstr "顶部居中"
 #: src/settings/settings-search-index.ts
 msgid "Top right"
 msgstr "右上角"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Top table rule"
-msgstr "表格顶线"
-
-#: src/editor/latex/latex-vocabulary.ts
-msgid "Top-level section heading"
-msgstr "顶级章节标题"
 
 #: src/canvas/canvas-toolbar.tsx
 #: src/history/review-mode-store.ts
@@ -18814,6 +18387,10 @@ msgstr "启用 {name}？"
 msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
 msgstr "在此项目的设置中打开“允许 shell escape”，即可在此看到这个谱例。"
 
+#: src/project/figure-source-refresh.ts
+msgid "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
+msgstr "若想让插图随绘图自动更新，请在本项目设置中打开「允许 shell escape」。"
+
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."
 msgstr "有两处都写了 {command}，引用可能指向错误的那一处。给其中一个改名。"
@@ -18843,18 +18420,6 @@ msgstr "由钦奈的 Timeless Ventures Private Limited 设计的字体家族，�
 msgid "Type, icons and sound"
 msgstr "字体、图标与音效"
 
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset a URL"
-msgstr "排版网址"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset the bibliography"
-msgstr "排版参考文献"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Typeset the title block"
-msgstr "排版标题区"
-
 #: src/platform/host-errors-workspace.ts
 msgid "Typesetting the paper for the export stopped."
 msgstr "为导出排版论文的过程已停止。"
@@ -18862,10 +18427,6 @@ msgstr "为导出排版论文的过程已停止。"
 #: src/project/journal-export.ts
 msgid "Typesetting the paper to cut out its figures…"
 msgstr "正在排版论文以裁出其中的图…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Typesetting the whole document once. Typing shows here as soon as it finishes."
-msgstr "正在对整篇文档排版一次。完成后，你的输入会立即显示在这里。"
 
 #: src/telemetry/panel-error-boundary.tsx
 #: src/telemetry/root-error-boundary.tsx
@@ -19050,10 +18611,6 @@ msgstr "不编号的居中公式"
 #: src/editor/latex/latex-vocabulary.ts
 msgid "Unnumbered single-line equation"
 msgstr "不编号的单行公式"
-
-#: src/editor/markdown/engine/chrome/slash-items.ts
-msgid "Unordered list of items."
-msgstr "带圆点的列表"
 
 #: src/papers/bibliography-audit.tsx
 msgid "Unpaywall"
@@ -19389,10 +18946,6 @@ msgstr "使用这条记录"
 msgid "Use valid CSV or TSV with at most 20 rows and 20 columns."
 msgstr "请使用有效的 CSV 或 TSV，最多支持 20 行、20 列。"
 
-#: src/settings/model-endpoint-settings.tsx
-msgid "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
-msgstr "填写地址、密钥和模型名称，使用你自己的兼容 OpenAI 或 Anthropic 的 API。AI 助手通过 Pi 运行它，无需安装命令行工具。"
-
 #: src/app/native-locale.ts
 msgctxt "macOS menu bar"
 msgid "User Guide"
@@ -19542,10 +19095,6 @@ msgstr "已命名"
 msgid "Version or year"
 msgstr "版本或年份"
 
-#: src/history/use-git-versions.ts
-msgid "Version saved."
-msgstr "版本已保存"
-
 #. placeholder {0}: props.position
 #: src/history/conflict-resolver.tsx
 msgid "Version to keep for spot {0}"
@@ -19568,10 +19117,6 @@ msgstr "版本"
 #: src/history/compare-versions.tsx
 msgid "Versions to compare"
 msgstr "要对比的版本"
-
-#: src/editor/latex/latex-command-completions.ts
-msgid "Vertical space"
-msgstr "垂直间距"
 
 #: src/app/palette-sections.ts
 msgid "View"
@@ -19739,10 +19284,6 @@ msgstr "{name} 新功能"
 #: src/app/use-command-table.ts
 msgid "What’s new in Lattice"
 msgstr "Lattice 新功能"
-
-#: src/settings/literature-settings.tsx
-msgid "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
-msgstr "关闭时，添加文献只会加入它的引用条目。之后仍可在该文献所在行保存它的全文。"
 
 #: src/overleaf/overleaf-connect.tsx
 #: src/settings/settings-search-index.ts

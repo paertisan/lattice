@@ -83,7 +83,7 @@ describe("texlabHover", () => {
 
   it("still describes the same command outside math, and a math environment's own delimiter", async () => {
     expect(await hoverAt("text \\ti|mes text", true)).toBe("TexLab says");
-    expect(await hoverAt("\\sec|tion{Intro} $n$", false)).toBe("\\section\nTop-level section heading");
+    expect(await hoverAt("\\para|graph{Intro} $n$", false)).toBe("\\paragraph\nRun-in paragraph heading");
     expect(await hoverAt("\\begin{ali|gn}\n  a = b\n\\end{align}", false)).toBe("align\nMulti-line aligned equations");
   });
 });

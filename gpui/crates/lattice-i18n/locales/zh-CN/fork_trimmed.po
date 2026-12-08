@@ -1,0 +1,263 @@
+msgid "A TeX error stops the document before its first page. Live preview starts once it compiles."
+msgstr "TeX 错误使文档在第一页之前停止。文档能编译后实时预览即会开始。"
+
+msgid "Abstract environment"
+msgstr "摘要环境"
+
+msgid "BibTeX bibliography style"
+msgstr "BibTeX 参考文献样式"
+
+msgid "Bibliographic citation (requires natbib or compatible package)"
+msgstr "文献引用（需要 natbib 或兼容宏包）"
+
+msgid "Bold text command"
+msgstr "粗体文字命令"
+
+msgid "Bottom table rule"
+msgstr "表格底线"
+
+msgid "Caption of a figure or table"
+msgstr "图或表的标题"
+
+msgid "Centered block"
+msgstr "居中块"
+
+msgid "Chapter heading"
+msgstr "章标题"
+
+msgid "Choose the document class"
+msgstr "选择文档类"
+
+msgid "Cite bibliography entries"
+msgstr "引用参考文献条目"
+
+msgid "Colored text"
+msgstr "彩色文本"
+
+msgid "Cross-reference label"
+msgstr "交叉引用标签"
+
+msgid "Define a command"
+msgstr "定义命令"
+
+msgid "Define a theorem-like environment"
+msgstr "定义类定理环境"
+
+msgid "Define an environment"
+msgstr "定义环境"
+
+msgid "Document authors"
+msgstr "文档作者"
+
+msgid "Document date"
+msgstr "文档日期"
+
+msgid "Document title"
+msgstr "文档标题"
+
+msgid "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
+msgstr "只需下载一次 rtex，约 4 MB。下载期间编译照常进行。可在 设置 › 编辑编译 中关闭。"
+
+msgid "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
+msgstr "改一下 main.tex 里的 \\title 这一行并按 {saveKeys}，旁边的 PDF 大约一秒后就会更新。"
+
+msgid "Emphasized text command"
+msgstr "强调文字命令"
+
+msgid "End an environment"
+msgstr "结束环境"
+
+msgid "Every tool Lattice needs is installed"
+msgstr "Lattice 所需的工具均已安装"
+
+msgid "Floating figure with image, caption, and label (requires graphicx)"
+msgstr "浮动图，含图片、题注与标签（需要 graphicx）"
+
+msgid "Floating table with ruled rows (requires booktabs)"
+msgstr "浮动表格，三线表样式（需要 booktabs）"
+
+msgid "Footnote at the cursor"
+msgstr "在光标处插入脚注"
+
+msgid "Formatted with latexindent."
+msgstr "已整理排版"
+
+msgid "Horizontal space"
+msgstr "水平间距"
+
+msgid "How the endpoint expects requests."
+msgstr "接口接受的请求格式。"
+
+msgid "Imported arXiv:{0}"
+msgstr "已导入 arXiv:{0}"
+
+msgid "Imported {count} items into the project root"
+msgstr "已导入 {count} 项到项目根目录"
+
+msgid "Imported {count} items into {targetDirectory}"
+msgstr "已导入 {count} 项到 {targetDirectory}"
+
+msgid "Imported “{name}” into the project root"
+msgstr "已导入“{name}”到项目根目录"
+
+msgid "Imported “{name}” into {targetDirectory}"
+msgstr "已导入“{name}”到 {targetDirectory}"
+
+msgid "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
+msgstr "在编辑器里按 {citeKeys}，从本项目的论文里选一篇，或在论文库里用 arXiv 号、DOI 或标题添加自己的论文。"
+
+msgid "Include another TeX file"
+msgstr "引入另一个 TeX 文件"
+
+msgid "Insert an image path (requires graphicx)"
+msgstr "插入图片路径（需要 graphicx）"
+
+msgid "Install a .lattice-theme.json file. Lattice keeps its own copy."
+msgstr "安装一个 .lattice-theme.json 文件，Lattice 会保存一份副本。"
+
+msgid "Italic text"
+msgstr "斜体文本"
+
+msgid "Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead."
+msgstr "将 .aux、.log、SyncTeX 等临时文件放在项目隐藏的 .research/build 文件夹中，PDF 仍保留在文档旁边。若某个宏包不遵循 TeX 的输出目录（例如 minted 2.x）导致文档在那里编译失败，该文档会改为在其所在文件夹中编译。"
+
+msgid "Kept in the macOS keychain. Leave it empty for a local server that needs none."
+msgstr "保存在 macOS 钥匙串中。本地服务不需要密钥时留空即可。"
+
+msgid "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
+msgstr "Lattice 用这台 Mac 上的 LaTeX 编译 PDF，BasicTeX 约 1 GB。"
+
+msgid "Lemma"
+msgstr "引理"
+
+msgid "List item"
+msgstr "列表项"
+
+msgid "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
+msgstr "实时预览借助 rtex 和你本机的 LuaLaTeX，在几毫秒内重绘你正在输入的段落。分页、引用、导出的 PDF 和跳转到源码仍以常规编译为准。"
+
+msgid "Load a package"
+msgstr "加载宏包"
+
+msgid "Loading your preamble into LuaLaTeX."
+msgstr "正在把导言区载入 LuaLaTeX。"
+
+msgid "Matrix"
+msgstr "矩阵"
+
+msgid "Middle table rule"
+msgstr "表格中线"
+
+msgid "Names as the endpoint spells them. Test connection tries the first."
+msgstr "按接口中的写法填写名称。测试连接会使用第一个。"
+
+msgid "No indent for this paragraph"
+msgstr "本段不缩进"
+
+msgid "Now tracking versions of this project."
+msgstr "已开启版本记录"
+
+msgid "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
+msgstr "也可以连接模型接口：填写你自己的 API 地址、密钥和模型名称，无需安装命令行工具。"
+
+msgid "Part heading"
+msgstr "部分标题"
+
+msgid "Proof environment (requires amsthm)"
+msgstr "证明环境（需要 amsthm）"
+
+msgid "Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened."
+msgstr "代理设置，以及模型服务的接口地址和密钥。和终端里看到的一样，从登录 shell 和 macOS 网络设置中读取。密钥只显示末尾几位。"
+
+msgid "Recreated {path}"
+msgstr "已重新创建 {path}"
+
+msgid "Redefine a command"
+msgstr "重新定义命令"
+
+msgid "Reference an equation label"
+msgstr "引用公式标签"
+
+msgid "Reference an existing label"
+msgstr "引用已有的标签"
+
+msgid "Saved your edits as {nextPath}"
+msgstr "修改已保存为 {nextPath}"
+
+msgid "Second-level heading"
+msgstr "二级标题"
+
+msgid "Start a new page"
+msgstr "另起一页"
+
+msgid "Start an environment"
+msgstr "开始环境"
+
+msgid "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
+msgstr "用会议模板新建、打开这台 Mac 上的文件夹，或从 Overleaf 导入项目。"
+
+msgid "Start the appendices"
+msgstr "开始附录"
+
+msgid "Subparagraph heading"
+msgstr "子段落标题"
+
+msgid "Table of contents"
+msgstr "目录"
+
+msgid "The LaTeX logo"
+msgstr "LaTeX 标志"
+
+msgid "The agent reads these each time it starts."
+msgstr "AI 助手每次启动时都会重新读取这些设置。"
+
+msgid "The document body"
+msgstr "文档正文"
+
+msgid "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
+msgstr "已显示你输入的段落。分页和其后的内容稍后跟上。"
+
+msgid "Third-level heading"
+msgstr "三级标题"
+
+msgid "TikZ drawing"
+msgstr "TikZ 绘图"
+
+msgid "Today's date"
+msgstr "今天的日期"
+
+msgid "Top table rule"
+msgstr "表格顶线"
+
+msgid "Top-level section heading"
+msgstr "顶级章节标题"
+
+msgid "Typeset a URL"
+msgstr "排版网址"
+
+msgid "Typeset the bibliography"
+msgstr "排版参考文献"
+
+msgid "Typeset the title block"
+msgstr "排版标题区"
+
+msgid "Typesetting the whole document once. Typing shows here as soon as it finishes."
+msgstr "正在对整篇文档排版一次。完成后，你的输入会立即显示在这里。"
+
+msgid "Use your own OpenAI- or Anthropic-compatible API with an address, a key and model names. The agent runs it through Pi, with no command-line tool to install."
+msgstr "填写地址、密钥和模型名称，使用你自己的兼容 OpenAI 或 Anthropic 的 API。AI 助手通过 Pi 运行它，无需安装命令行工具。"
+
+msgid "Version saved."
+msgstr "版本已保存"
+
+msgid "Vertical space"
+msgstr "垂直间距"
+
+msgid "When off, adding a paper adds only its citation. Its full text can still be saved later from the paper’s row."
+msgstr "关闭时，添加文献只会加入它的引用条目。之后仍可在该文献所在行保存它的全文。"
+
+msgid "rtex loaded your preamble over a minute ago and has not laid the document out yet."
+msgstr "rtex 载入导言区已超过一分钟，仍未完成文档排版。"
+
+msgid "rtex stopped. The PDF still updates with each build."
+msgstr "rtex 已停止。PDF 仍会随每次编译更新。"

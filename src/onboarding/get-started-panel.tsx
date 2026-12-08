@@ -40,6 +40,7 @@ import {
 } from "./get-started-progress";
 import { getStartedSteps, type GetStartedStep, type ShowMeContext } from "./get-started-steps";
 import "./get-started.css";
+import { featureOn } from "../platform/fork-features";
 
 const CLAUDE_CODE_URL = "https://github.com/anthropics/claude-code";
 const CODEX_URL = "https://github.com/openai/codex";
@@ -257,7 +258,7 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
         <>
           <Button size="compact" variant="primary" onClick={props.newProject}>{t`New project`}</Button>
           <Button size="compact" variant="secondary" onClick={() => void props.openFolder()}>{t`Open folder`}</Button>
-          {props.openOverleaf && <Button size="compact" variant="secondary" onClick={props.openOverleaf}>{t`From Overleaf`}</Button>}
+          {featureOn("overleaf") && props.openOverleaf && <Button size="compact" variant="secondary" onClick={props.openOverleaf}>{t`From Overleaf`}</Button>}
         </>
       );
     }
@@ -297,7 +298,6 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
           </div>
         </details>
         <div className="get-started-aside">
-          <p>{t`Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install.`}</p>
           <Button size="compact" variant="secondary" onClick={() => props.openSettings("model-endpoint")}>{t`Connect a model endpoint`}</Button>
         </div>
         </>
@@ -347,7 +347,7 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
               </button>
               {isOpen && (
                 <div className="get-started-step-body">
-                  <p>{withKeys(i18n._(step.why))}</p>
+                  {step.why && <p>{withKeys(i18n._(step.why))}</p>}
                   {extraOf(step)}
                   <div className="get-started-actions">{actionsOf(step)}</div>
                 </div>

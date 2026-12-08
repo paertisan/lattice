@@ -45,10 +45,11 @@ pub(crate) struct MenuLabels {
     open_folder: String,
     open_recent: String,
     clone_repository: String,
-    open_from_overleaf: String,
-    import_zip: String,
+    /// `None` leaves the item out (src/platform/fork-features.ts).
+    open_from_overleaf: Option<String>,
+    import_zip: Option<String>,
     export_zip: String,
-    export_arxiv: String,
+    export_arxiv: Option<String>,
     /// The newest other projects, then, when that leaves some out, an item
     /// that opens the page's finder over all of them (`open-recent-project`).
     recent_projects: Vec<RecentProjectItem>,
@@ -277,16 +278,23 @@ pub(crate) fn build_menu<R: Runtime>(
             &open_recent,
             &PredefinedMenuItem::separator(app)?,
             &page_command("clone-repository", &labels.clone_repository, true, None)?,
-            &page_command("overleaf-open", &labels.open_from_overleaf, true, None)?,
-            &page_command("import-zip", &labels.import_zip, true, None)?,
             &PredefinedMenuItem::separator(app)?,
             &page_command("export-zip", &labels.export_zip, labels.project_open, None)?,
-            &page_command("export-arxiv", &labels.export_arxiv, labels.project_open, None)?,
             &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, CLOSE_TAB, &labels.close_tab, true, Some("CmdOrCtrl+W"))?,
             &close_window()?,
         ],
     )?;
+    // Last first, so each position is still the one counted above.
+    for (at, command, title, enabled) in [
+        (7, "export-arxiv", &labels.export_arxiv, labels.project_open),
+        (5, "import-zip", &labels.import_zip, true),
+        (5, "overleaf-open", &labels.open_from_overleaf, true),
+    ] {
+        if let Some(title) = title {
+            file_menu.insert(&page_command(command, title, enabled, None)?, at)?;
+        }
+    }
     let edit_menu = Submenu::with_items(
         app,
         &labels.edit,

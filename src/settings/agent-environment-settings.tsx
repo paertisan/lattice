@@ -92,19 +92,16 @@ export function AgentEnvironmentSettings(props: { runtime: SynaraRuntimeInfo }) 
 
   return (
     <div className="settings-section agent-environment-settings" aria-busy={state.reading}>
-      <SettingsSectionHeader
-        title={t`Environment`}
-        description={t`Proxy settings and provider endpoints and keys, read from your login shell and the macOS network settings as a terminal would see them. Keys are shown shortened.`}
-      />
+      <SettingsSectionHeader title={t`Environment`} />
       {state.error && <InlineMessage level="error">{state.error}</InlineMessage>}
       <SettingsGroup data-setting="agent-restart">
         <SettingsRow
           label={t`Agent service`}
-          description={!report?.running
-            ? t`The agent reads these each time it starts.`
+          description={report && (!report.running
+            ? t`Not running`
             : report.stale
               ? t`The running agent started with different values. Restarting it stops any running turns.`
-              : t`Restarting the agent stops any running turns.`}
+              : t`Restarting the agent stops any running turns.`)}
         >
           {(state.reading || state.restarting) && <InfinityLoader size={14} />}
           {report?.running && (

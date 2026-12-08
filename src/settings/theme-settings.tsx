@@ -124,7 +124,7 @@ export function ThemeSettingsGroup(props: ThemeSettingsProps) {
       <SettingsRow
         data-setting="theme-files"
         label={t`Theme files`}
-        description={themesError ?? t`Install a .lattice-theme.json file. Lattice keeps its own copy.`}
+        description={themesError}
       >
         <ThemeFileActions
           chosen={chosen}

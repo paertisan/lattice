@@ -13,6 +13,7 @@ import {
 import { NEW_ENTRIES, type NewEntryType } from "../project/project-new-entries";
 import type { SynaraHost } from "../app/use-synara-host";
 import { MENU_ICONS } from "./trellis-icons";
+import { panelOn } from "../platform/fork-entry-points";
 
 // The installed RadioGroup's Base UI dependency stays outside startup chunks.
 const SynaraPermissionPicker = lazy(() => import("../agent/synara-permission-picker"));
@@ -33,7 +34,7 @@ export function PanelActions({ mode, synara, ...props }: PanelActionsProps) {
   const chosenRef = useRef<NewEntryType | null>(null);
   // Icon-only buttons: Tip names each one after its label.
   const paperActions = [
-    { icon: <BookOpen size={14} />, label: t`Discover literature`, run: props.onDiscoverLiterature },
+    ...(panelOn("literature") ? [{ icon: <BookOpen size={14} />, label: t`Discover literature`, run: props.onDiscoverLiterature }] : []),
     { icon: <BookMarked size={14} />, label: t`Add papers`, run: () => props.openAddPapers() },
     { icon: <ClipboardCheck size={14} aria-hidden="true" />, label: t`Check references`, run: props.onCheckReferences },
   ];

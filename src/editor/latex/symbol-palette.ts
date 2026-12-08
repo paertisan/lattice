@@ -30,7 +30,7 @@ function paletteSymbols(): PaletteSymbol[] {
       // A command KaTeX cannot draw shows its name instead.
     }
     const glyph = html.replace(/<[^>]+>/g, "").replace(/\s+/g, "");
-    return { name, insert, detail: i18n._(detail), html, glyph };
+    return { name, insert, detail: detail ? i18n._(detail) : "", html, glyph };
   });
   return symbols;
 }
@@ -108,7 +108,7 @@ function paletteDom(view: EditorView, close: () => void): { dom: HTMLElement; in
       option.id = `symbol-palette-option-${index}`;
       option.tabIndex = -1;
       option.setAttribute("role", "option");
-      option.title = `${symbol.name} (${symbol.detail})`;
+      option.title = symbol.detail ? `${symbol.name} (${symbol.detail})` : symbol.name;
       option.setAttribute("aria-label", option.title);
       if (symbol.html) option.innerHTML = symbol.html;
       else option.textContent = symbol.name;

@@ -17,6 +17,7 @@ import { FOCUS_MODE_EXIT_KEY, TRELLIS_KEYMAP, TRELLIS_SHORTCUTS } from "../trell
 import { comboKeys, parseKeyName } from "./key-combos";
 import { commandCombo, type AppCommand } from "./use-app-commands";
 import { PALETTE_SECTIONS } from "./palette-sections";
+import { featureOn } from "../platform/fork-features";
 
 export type ShortcutRow = {
   label: string;
@@ -64,7 +65,8 @@ export function shortcutGroups(commands: readonly AppCommand[], i18n: I18n): Sho
     return names.every(Boolean) ? [{ label: i18n._(label), combos: names.map((name) => keysOf(name!)) }] : [];
   });
   const editorRows = editorShortcuts().map(({ label, keys }) => ({ label: i18n._(label), combos: keys.map(keysOf) }));
-  const latexRows = Object.values(LATEX_SHORTCUTS).map(({ label, key }) => ({ label: i18n._(label), combos: [keysOf(key)] }));
+  // Proofread is the agent's key (platform/fork-features.ts).
+  const latexRows = Object.values(LATEX_SHORTCUTS).filter((row) => row !== LATEX_SHORTCUTS.proofread || featureOn("agent")).map(({ label, key }) => ({ label: i18n._(label), combos: [keysOf(key)] }));
   const markdownRows = Object.values(ENGINE_SHORTCUTS).map(({ label, keys }) => ({ label: i18n._(label), combos: keys.map(keysOf) }));
   const referenceRows = Object.values(REFERENCE_CHECK_SHORTCUTS).map(({ label, key }) => ({ label: i18n._(label), combos: [keysOf(key)] }));
   for (const [id, entries] of [["panels", panelRows], ["editor", editorRows], ["latex", latexRows], ["markdown", markdownRows], ["references", referenceRows]] as const) {

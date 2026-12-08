@@ -258,7 +258,12 @@ export async function createAppSizeReport(workspace = process.cwd()) {
 // command table that loads at startup, and a score's "Edit drawing" asks for
 // a score editor first; the mode itself loads with Visual mode
 // (1,475,345 -> 1,475,698 bytes locally).
-const EAGER_JS_BUDGET_BYTES = Math.floor(1.4 * 1024 * 1024) + 7_957;
+// Raised by 1,300 bytes on 2026-12-07 for the fork's feature switches
+// (src/platform/fork-features.ts): the lists that offer a feature are the
+// ones that load at startup (the command table, the Panels menu, the default
+// layout, the title bar's tools), so the table and each list's question of it
+// load with them (1,475,823 -> 1,477,050 bytes locally).
+const EAGER_JS_BUDGET_BYTES = Math.floor(1.4 * 1024 * 1024) + 9_257;
 // A perf-lab build (VITE_PERF_LAB=1, scripts/perf-lab.mjs) compiles in the
 // lab's hooks (~0.3 KB eager on 2026-11-04). They never ship, so they must not
 // spend the release budget: a release at its limit would fail every lab build.

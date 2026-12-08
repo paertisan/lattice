@@ -23,7 +23,6 @@ export type SlashItem = {
   id: string;
   group: MessageDescriptor;
   label: MessageDescriptor;
-  description: MessageDescriptor;
   /** Extra search terms, in English, beside the localized label. */
   keywords: string[];
   icon: LucideIcon;
@@ -74,11 +73,10 @@ function insertInline(editor: Editor, range: Range, node: PmNode) {
   editor.view.focus();
 }
 
-const heading = (level: number, label: MessageDescriptor, description: MessageDescriptor, icon: LucideIcon): SlashItem => ({
+const heading = (level: number, label: MessageDescriptor, icon: LucideIcon): SlashItem => ({
   id: `heading-${level}`,
   group: BASIC,
   label,
-  description,
   keywords: [`h${level}`, "heading", "title"],
   icon,
   run: (editor, range) => {
@@ -116,17 +114,16 @@ export function insertFootnote(editor: Editor, range: Range, note?: PmNode[]) {
 }
 
 const SLASH_ITEMS: readonly SlashItem[] = [
-  heading(1, msg`Heading 1`, msg`Big section heading.`, Heading1),
-  heading(2, msg`Heading 2`, msg`Medium section heading.`, Heading2),
-  heading(3, msg`Heading 3`, msg`Small section heading.`, Heading3),
-  heading(4, msg`Heading 4`, msg`Fourth-level heading.`, Heading4),
-  heading(5, msg`Heading 5`, msg`Fifth-level heading.`, Heading5),
-  heading(6, msg`Heading 6`, msg`Sixth-level heading.`, Heading6),
+  heading(1, msg`Heading 1`, Heading1),
+  heading(2, msg`Heading 2`, Heading2),
+  heading(3, msg`Heading 3`, Heading3),
+  heading(4, msg`Heading 4`, Heading4),
+  heading(5, msg`Heading 5`, Heading5),
+  heading(6, msg`Heading 6`, Heading6),
   {
     id: "bullet-list",
     group: BASIC,
     label: msg`Bullet List`,
-    description: msg`Unordered list of items.`,
     keywords: ["ul", "unordered", "bullet", "list"],
     icon: List,
     run: (editor, range) => {
@@ -137,7 +134,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "ordered-list",
     group: BASIC,
     label: msg`Ordered List`,
-    description: msg`Numbered list of items.`,
     keywords: ["ol", "numbered", "ordered", "list"],
     icon: ListOrdered,
     run: (editor, range) => {
@@ -148,7 +144,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "task-list",
     group: BASIC,
     label: msg`Task List`,
-    description: msg`Checklist with checkboxes.`,
     keywords: ["todo", "task", "checkbox", "checklist"],
     icon: ListTodo,
     run: (editor, range) => {
@@ -159,7 +154,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "quote",
     group: BASIC,
     label: msg`Quote`,
-    description: msg`Indented blockquote for citations.`,
     keywords: ["blockquote", "quote"],
     icon: Quote,
     run: (editor, range) => {
@@ -170,7 +164,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "code-block",
     group: BASIC,
     label: msg`Code Block`,
-    description: msg`Fenced code block with monospace text.`,
     keywords: ["code", "fence", "snippet"],
     icon: SquareCode,
     run: (editor, range) => {
@@ -181,7 +174,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "table",
     group: BASIC,
     label: msg`Table`,
-    description: msg`Grid of rows and columns with a header row.`,
     keywords: ["table", "grid"],
     icon: Table,
     run: (editor, range) => {
@@ -192,7 +184,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "separator",
     group: BASIC,
     label: msg`Separator`,
-    description: msg`Horizontal rule that divides sections.`,
     keywords: ["hr", "divider", "rule", "separator"],
     icon: Minus,
     run: (editor, range) => {
@@ -203,7 +194,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "footnote",
     group: INSERT,
     label: msg`Footnote`,
-    description: msg`Insert a footnote reference + matching definition stub.`,
     keywords: ["footnote", "note", "reference"],
     icon: Superscript,
     run: (editor, range) => insertFootnote(editor, range),
@@ -212,7 +202,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "emoji",
     group: INSERT,
     label: msg`Emoji`,
-    description: msg`Pick an emoji to insert at the cursor.`,
     keywords: ["emoji", "smiley"],
     icon: Smile,
     run: (editor, range, host) => {
@@ -224,7 +213,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "inline-math",
     group: INSERT,
     label: msg`Inline Math`,
-    description: msg`Inline LaTeX math rendered with KaTeX.`,
     keywords: ["math", "latex", "formula", "equation", "katex"],
     icon: Radical,
     run: (editor, range) => insertInline(editor, range, editor.schema.nodes.latticeMath!.create({ tex: "" })),
@@ -233,7 +221,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "link",
     group: INSERT,
     label: msg`Link`,
-    description: msg`Link to a page or external URL.`,
     keywords: ["link", "url", "href"],
     icon: Link,
     run: (editor, range, host) => {
@@ -250,7 +237,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "callout",
     group: COMPONENTS,
     label: msg`Callout`,
-    description: msg`Highlight tips, warnings, and notes.`,
     keywords: ["callout", "note", "tip", "warning", "admonition"],
     icon: MessageSquareWarning,
     run: (editor, range) => insertBlock(editor, range, editor.schema.nodes.latticeComponent!.create({
@@ -266,7 +252,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "accordion",
     group: COMPONENTS,
     label: msg`Accordion`,
-    description: msg`Collapsible section with a clickable summary.`,
     keywords: ["accordion", "details", "collapse", "disclosure"],
     icon: ListCollapse,
     run: (editor, range) => insertBlock(editor, range, editor.schema.nodes.latticeComponent!.create({
@@ -278,7 +263,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "math",
     group: COMPONENTS,
     label: msg`Math`,
-    description: msg`Block math equation rendered with KaTeX from a LaTeX source string.`,
     keywords: ["math", "latex", "equation", "formula", "display", "katex"],
     icon: SquareSigma,
     run: (editor, range) => insertBlock(editor, range, editor.schema.nodes.latticeMathBlock!.create({ tex: "" }), "node"),
@@ -287,7 +271,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "mermaid",
     group: COMPONENTS,
     label: msg`Mermaid`,
-    description: msg`Diagram from Mermaid source — flowchart, sequence, class, state, ER, gantt, pie.`,
     keywords: ["mermaid", "diagram", "flowchart", "chart"],
     icon: Workflow,
     run: (editor, range) => insertBlock(
@@ -302,7 +285,6 @@ const SLASH_ITEMS: readonly SlashItem[] = [
     id: "image",
     group: MEDIA,
     label: msg`Image`,
-    description: msg`Embed an image with optional alt text.`,
     keywords: ["image", "picture", "photo", "figure", "img"],
     icon: Image,
     run: (editor, range, host) => {

@@ -4,6 +4,7 @@ import { fontLicenseUrl } from "virtual:lattice-private-fonts-license";
 import { TIMELESS } from "./interface-font-credit";
 import { updatesItself } from "../telemetry/updates-itself";
 import { hostPlatform } from "../platform/host-platform";
+import { settingsTabOn } from "../platform/fork-entry-points";
 
 /**
  * One searchable setting. `id` is the `data-setting` of the row it reveals;
@@ -44,7 +45,7 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
   const sourceTerms = `${sourceEditor} ${fontWords}`;
   const proseTerms = `${proseEditor} Markdown ${fontWords}`;
   /* eslint-disable lingui/no-unlocalized-strings -- product and file names */
-  return [
+  const entries: SettingsSearchEntry[] = [
     { tab: "appearance", label: appearance, place: t`General` },
     { tab: "appearance", place: appearance, id: "interface-language", label: t`Interface language`, terms: `${t`English`} ${t`Simplified Chinese`}` },
     { tab: "appearance", place: appearance, id: "interface-size", label: t`Interface size`, terms: `${t({ message: "zoom scale bigger smaller", comment: "Search words for the Interface size setting, space-separated" })} ⌘+ ⌘− ⌘0 Ctrl+ Ctrl− Ctrl0 Ctrl+0` },
@@ -74,11 +75,11 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
     { tab: "editor", place: editor, id: "project-dictionary", label: t`Project dictionary`, terms: "Harper", description: t`Open a project to add terms` },
     { tab: "editor", place: editor, id: "grammar-dialect", label: t`English variant`, terms: `${t`Grammar`} ${t`American English`} ${t`British English`} Harper` },
     { tab: "editor", place: editor, id: "grammar-style", label: t`Grammar style`, terms: `${t`Grammar`} ${t`Academic`} ${t`Standard`} Harper`, description: t`Automatic checks LaTeX as academic writing and other files as everyday prose` },
-    { tab: "editor", place: editor, id: "grammar-rules", label: t`Grammar rules`, terms: `${t`Grammar`} Harper`, description: t`Filter to find a rule; these apply to every project` },
-    { tab: "editor", place: editor, id: "grammar-ignored", label: t`Ignored in this project`, terms: `${t`Grammar`} ${t`Ignored sentences`} Harper`, description: `${t`Open a project to ignore rules or sentences`} ${t`Choose Ignore on a grammar suggestion to add one`}` },
+    { tab: "editor", place: editor, id: "grammar-rules", label: t`Grammar rules`, terms: `${t`Grammar`} Harper` },
+    { tab: "editor", place: editor, id: "grammar-ignored", label: t`Ignored in this project`, terms: `${t`Grammar`} ${t`Ignored sentences`} Harper`, description: t`Open a project to ignore rules or sentences` },
     { tab: "editor", place: editor, id: "auto-build", label: t`Automatic build`, terms: `${t`Manual only`} ⌘S Ctrl+S` },
     { tab: "editor", place: editor, id: "aux-files", label: t`Auxiliary files`, terms: `${builds} ${t`Clean`} .aux .log` },
-    { tab: "editor", place: editor, id: "hidden-build-files", label: t`Hide auxiliary files`, terms: `${builds} .aux .log .synctex .research/build`, description: t`Keep .aux, .log, SyncTeX and other build files in the project’s hidden .research/build folder. The PDF stays beside the document. A document that fails there because a package ignores TeX’s output directory, such as minted 2.x, builds beside itself instead.` },
+    { tab: "editor", place: editor, id: "hidden-build-files", label: t`Hide auxiliary files`, terms: `${builds} .aux .log .synctex .research/build`, description: t`In the project’s .research/build folder; the PDF stays beside the document` },
     ...(hasProject ? [
       { tab: "editor", place: editor, id: "compile-engine", label: t`Compile engine`, terms: `${builds} pdfLaTeX XeLaTeX LuaLaTeX latexmk`, description: t`A project latexmkrc overrides this` },
       { tab: "editor", place: editor, id: "shell-escape", label: t`Allow shell escape`, terms: `${builds} shell-escape ${t`Allow external commands`}` },
@@ -100,7 +101,7 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
     { tab: "archived", label: t`Archived threads`, place: t`Agent`, terms: t({ message: "restore unarchive conversations chats history", comment: "Search words for the agent Archived threads settings page, space-separated" }) },
     { tab: "model-endpoint", label: t`Model endpoint`, place: t`Agent`, terms: `OpenAI Anthropic Gemini Pi LLM ${t({ message: "own API base URL custom", comment: "Search words for the agent Model endpoint settings page, space-separated" })}` },
     { tab: "model-endpoint", place: t`Model endpoint`, id: "model-endpoint-address", label: t`Address`, terms: `${t`Protocol`} base URL` },
-    { tab: "model-endpoint", place: t`Model endpoint`, id: "model-endpoint-key", label: t`API key`, description: t`Kept in the macOS keychain. Leave it empty for a local server that needs none.` },
+    { tab: "model-endpoint", place: t`Model endpoint`, id: "model-endpoint-key", label: t`API key` },
     { tab: "model-endpoint", place: t`Model endpoint`, id: "model-endpoint-models", label: t`Models`, terms: `${t`Context window`} ${t`Max output`}` },
     { tab: "model-endpoint", place: t`Model endpoint`, id: "model-endpoint-runtime", label: t`Pi runtime` },
     { tab: "environment", label: t`Environment`, place: t`Agent`, terms: `HTTPS_PROXY ANTHROPIC_BASE_URL ${t({ message: "proxy key endpoint shell restart", comment: "Search words for the agent Environment settings page, space-separated" })}` },
@@ -133,6 +134,8 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
       ...(fontLicenseUrl ? { description: TIMELESS.license } : {}),
     },
   ];
+  // A page this fork switches off is not found either (platform/fork-entry-points.ts).
+  return entries.filter((entry) => settingsTabOn(entry.tab));
   /* eslint-enable lingui/no-unlocalized-strings */
 }
 
