@@ -1692,10 +1692,6 @@ msgstr "工作表数量须在 1–200 之间"
 msgid "a terminal command"
 msgstr "1 个终端命令"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "A TeX error stops the document before its first page. Live preview starts once it compiles."
-msgstr "TeX 错误使文档在第一页之前停止。文档能编译后实时预览即会开始。"
-
 #: src/platform/host-errors-workspace.ts
 msgid "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
 msgstr "生成 TIFF 需要 Ghostscript 或 pdftoppm（Poppler）；PDF 已写出。"
@@ -2843,6 +2839,10 @@ msgstr "BasicTeX 安装进度"
 #: src/build/tex-setup-wizard.tsx
 msgid "BasicTeX installed"
 msgstr "BasicTeX 已安装"
+
+#: src/onboarding/get-started-steps.ts
+msgid "BasicTeX is about 1 GB."
+msgstr "BasicTeX 约 1 GB。"
 
 #: src/build/tex-package-updates.ts
 msgid "BasicTeX is installed, but its LaTeX packages could not be updated. Update them later from Settings → TeX doctor."
@@ -6028,8 +6028,8 @@ msgid "Downloading full text and figures…"
 msgstr "正在下载全文和图片…"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
-msgstr "只需下载一次 rtex，约 4 MB。下载期间编译照常进行。可在 设置 › 编辑编译 中关闭。"
+msgid "Downloading rtex, about 4 MB"
+msgstr "正在下载 rtex，约 4 MB"
 
 #: src/live-preview/live-preview-settings.tsx
 msgid "Downloading rtex… {percent}%"
@@ -6265,10 +6265,6 @@ msgstr "编辑消息内容"
 #: src/editor/insert/table-generator-dialog.tsx
 msgid "Edit table"
 msgstr "编辑表格"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
-msgstr "改一下 main.tex 里的 \\title 这一行并按 {saveKeys}，旁边的 PDF 大约一秒后就会更新。"
 
 #: src/onboarding/get-started-steps.ts
 msgid "Edit the title line in main.tex and press {saveKeys} to update the PDF beside it."
@@ -7982,10 +7978,6 @@ msgstr "进行中"
 msgid "In Terminal:"
 msgstr "在终端中运行："
 
-#: src/onboarding/get-started-steps.ts
-msgid "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-msgstr "在编辑器里按 {citeKeys}，从本项目的论文里选一篇，或在论文库里用 arXiv 号、DOI 或标题添加自己的论文。"
-
 #: src/platform/host-errors-workspace.ts
 msgid "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
 msgstr "较新的版本里，{chain} 用 \\input 互相读入，latexdiff 会永远停不下来。请删掉让它们绕成一圈的那个 \\input，然后再导出。"
@@ -8952,10 +8944,6 @@ msgid "Lattice {version} is ready"
 msgstr "Lattice {version} 已就绪"
 
 #: src/onboarding/get-started-steps.ts
-msgid "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
-msgstr "Lattice 用这台 Mac 上的 LaTeX 编译 PDF，BasicTeX 约 1 GB。"
-
-#: src/onboarding/get-started-steps.ts
 msgid "Lattice builds your PDF with the TeX Live on this computer. Install it from your distribution’s packages, then choose Recheck."
 msgstr "Lattice 用这台电脑上的 TeX Live 编译 PDF，请从发行版的软件源安装，然后选择“重新检测”。"
 
@@ -9488,10 +9476,6 @@ msgid "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Li
 msgstr "实时预览需要 LuaLaTeX，但 Lattice 无法运行它。安装 TeX Live 或 BasicTeX 后，重新打开项目即可"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-msgstr "实时预览借助 rtex 和你本机的 LuaLaTeX，在几毫秒内重绘你正在输入的段落。分页、引用、导出的 PDF 和跳转到源码仍以常规编译为准。"
-
-#: src/live-preview/live-preview-status.tsx
 msgid "Live preview stopped"
 msgstr "实时预览已停止"
 
@@ -9612,10 +9596,6 @@ msgstr "正在加载版本…"
 #: src/overleaf/overleaf-project-picker.tsx
 msgid "Loading your Overleaf projects…"
 msgstr "正在加载项目…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Loading your preamble into LuaLaTeX."
-msgstr "正在把导言区载入 LuaLaTeX。"
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -11782,10 +11762,6 @@ msgstr "操作记录"
 #: src/app/shortcut-sheet.tsx
 msgid "or"
 msgstr "或"
-
-#: src/onboarding/get-started-panel.tsx
-msgid "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
-msgstr "也可以连接模型接口：填写你自己的 API 地址、密钥和模型名称，无需安装命令行工具。"
 
 #: src/components/ui/color-picker.tsx
 #: src/editor/latex/highlighters.ts
@@ -14456,17 +14432,9 @@ msgstr "rtex 无法为实时排版载入导言区。每次整篇排版和编译�
 msgid "rtex exited with status {code}."
 msgstr "rtex 以状态 {code} 退出。"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-msgstr "rtex 载入导言区已超过一分钟，仍未完成文档排版。"
-
 #: src/live-preview/live-preview-session.ts
 msgid "rtex stopped {times} times in five minutes. Click to restart it."
 msgstr "rtex 在五分钟内停止了 {times} 次。点击可重新启动。"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex stopped. The PDF still updates with each build."
-msgstr "rtex 已停止。PDF 仍会随每次编译更新。"
 
 #: src/live-preview/live-preview-session.ts
 msgid "rtex was ended by signal {signal}."
@@ -15712,10 +15680,6 @@ msgstr "星形运算符"
 #: src/onboarding/get-started-steps.ts
 msgid "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
 msgstr "从会议模板开始，打开此计算机上的文件夹，或从 Overleaf 导入项目。"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
-msgstr "用会议模板新建、打开这台 Mac 上的文件夹，或从 Overleaf 导入项目。"
 
 #: src/history/use-git-versions.ts
 msgid "Start tracking versions"
@@ -17193,10 +17157,6 @@ msgstr "论文又引用了 {key}，因此保留了这条文献。"
 msgid "The paper has no figures"
 msgstr "论文中没有图片"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
-msgstr "已显示你输入的段落。分页和其后的内容稍后跟上。"
-
 #: src/canvas/annotation-review.tsx
 msgid "The passage changed after the agent read it. Try again to have it read the passage as it is now."
 msgstr "AI 助手读过之后这一段又改了。请重试，让它按现在的内容修改。"
@@ -18527,10 +18487,6 @@ msgstr "为导出排版论文的过程已停止。"
 #: src/project/journal-export.ts
 msgid "Typesetting the paper to cut out its figures…"
 msgstr "正在排版论文以裁出其中的图…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Typesetting the whole document once. Typing shows here as soon as it finishes."
-msgstr "正在对整篇文档排版一次。完成后，你的输入会立即显示在这里。"
 
 #: src/telemetry/panel-error-boundary.tsx
 #: src/telemetry/root-error-boundary.tsx

@@ -309,7 +309,7 @@ it("offers Windows setup without a Mac installer or unsupported Agent step", () 
 
 it("names a Linux window's own keys, TeX Live from the distribution, and no Agent step", () => {
   // Every sentence of the checklist as this host reads it: a step's reason shows only while it is the open one.
-  const sentences = () => getStartedSteps().flatMap((step) => [i18n._(step.why), ...(step.hint ? [i18n._(step.hint)] : [])]);
+  const sentences = () => getStartedSteps().flatMap((step) => [step.why, step.hint].flatMap((sentence) => (sentence ? [i18n._(sentence)] : [])));
   const userAgent = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15");
   try {
     markGetStartedStep("agent");
@@ -323,15 +323,14 @@ it("names a Linux window's own keys, TeX Live from the distribution, and no Agen
     expect(document.querySelector('[data-step="agent"]')).toBeNull();
     expect(screen.getByText("0/5")).toBeInTheDocument();
     const linux = sentences().join("\n");
-    expect(linux).toContain("press Ctrl+S to see the PDF beside it update");
     expect(linux).toContain("Edit the title, then press Ctrl+S");
     expect(linux).toContain("press Ctrl+Shift+J to jump back");
-    expect(linux).toContain("press Ctrl+Shift+K and pick one");
+    expect(linux).toContain("Click in the text, then press Ctrl+Shift+K");
     expect(linux).not.toMatch(/[⌘⇧]|this Mac|BasicTeX/);
   } finally { userAgent.mockRestore(); }
   // The same sentences on a Mac keep its glyphs.
   const mac = sentences().join("\n");
-  expect(mac).toContain("press ⌘S to see the PDF beside it update");
+  expect(mac).toContain("Edit the title, then press ⌘S");
   expect(mac).toContain("press ⌘⇧J to jump back");
   expect(mac).toContain("Click in the text, then press ⌘⇧K");
 });

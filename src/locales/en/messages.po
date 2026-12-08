@@ -1692,10 +1692,6 @@ msgstr "A spreadsheet must contain between 1 and 200 sheets"
 msgid "a terminal command"
 msgstr "a terminal command"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "A TeX error stops the document before its first page. Live preview starts once it compiles."
-msgstr "A TeX error stops the document before its first page. Live preview starts once it compiles."
-
 #: src/platform/host-errors-workspace.ts
 msgid "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
 msgstr "A TIFF needs Ghostscript or pdftoppm (Poppler); the PDF is written."
@@ -2843,6 +2839,10 @@ msgstr "BasicTeX installation progress"
 #: src/build/tex-setup-wizard.tsx
 msgid "BasicTeX installed"
 msgstr "BasicTeX installed"
+
+#: src/onboarding/get-started-steps.ts
+msgid "BasicTeX is about 1 GB."
+msgstr "BasicTeX is about 1 GB."
 
 #: src/build/tex-package-updates.ts
 msgid "BasicTeX is installed, but its LaTeX packages could not be updated. Update them later from Settings → TeX doctor."
@@ -6028,8 +6028,8 @@ msgid "Downloading full text and figures…"
 msgstr "Downloading full text and figures…"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
-msgstr "Downloading rtex once, about 4 MB. Builds work as usual meanwhile. You can turn it off in Settings › Editor & builds."
+msgid "Downloading rtex, about 4 MB"
+msgstr "Downloading rtex, about 4 MB"
 
 #: src/live-preview/live-preview-settings.tsx
 msgid "Downloading rtex… {percent}%"
@@ -6265,10 +6265,6 @@ msgstr "Edit message text"
 #: src/editor/insert/table-generator-dialog.tsx
 msgid "Edit table"
 msgstr "Edit table"
-
-#: src/onboarding/get-started-steps.ts
-msgid "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
-msgstr "Edit the \\title line in main.tex and press {saveKeys} to see the PDF beside it update in about a second."
 
 #: src/onboarding/get-started-steps.ts
 msgid "Edit the title line in main.tex and press {saveKeys} to update the PDF beside it."
@@ -7982,10 +7978,6 @@ msgstr "In progress"
 msgid "In Terminal:"
 msgstr "In Terminal:"
 
-#: src/onboarding/get-started-steps.ts
-msgid "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-msgstr "In the editor, press {citeKeys} and pick one of this project’s papers, or add your own in Papers by arXiv ID, DOI or title."
-
 #: src/platform/host-errors-workspace.ts
 msgid "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
 msgstr "In the newer version, {chain} read each other with \\input, so latexdiff would never finish. Remove the \\input that closes the loop, then export again."
@@ -8952,10 +8944,6 @@ msgid "Lattice {version} is ready"
 msgstr "Lattice {version} is ready"
 
 #: src/onboarding/get-started-steps.ts
-msgid "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
-msgstr "Lattice builds your PDF with the LaTeX on this Mac, and BasicTeX is about 1 GB."
-
-#: src/onboarding/get-started-steps.ts
 msgid "Lattice builds your PDF with the TeX Live on this computer. Install it from your distribution’s packages, then choose Recheck."
 msgstr "Lattice builds your PDF with the TeX Live on this computer. Install it from your distribution’s packages, then choose Recheck."
 
@@ -9488,10 +9476,6 @@ msgid "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Li
 msgstr "Live preview needs LuaLaTeX, and Lattice could not run it. Install TeX Live or BasicTeX, then open the project again"
 
 #: src/live-preview/live-preview-status.tsx
-msgid "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-msgstr "Live preview redraws the paragraph you are typing within milliseconds, with rtex and your own LuaLaTeX. Page breaks, references, the exported PDF and jumps to the source still come from the normal build."
-
-#: src/live-preview/live-preview-status.tsx
 msgid "Live preview stopped"
 msgstr "Live preview stopped"
 
@@ -9612,10 +9596,6 @@ msgstr "Loading versions…"
 #: src/overleaf/overleaf-project-picker.tsx
 msgid "Loading your Overleaf projects…"
 msgstr "Loading your Overleaf projects…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Loading your preamble into LuaLaTeX."
-msgstr "Loading your preamble into LuaLaTeX."
 
 #: src/editor/markdown/engine/chrome/pickers.tsx
 #: src/papers/literature-discovery-panel.tsx
@@ -11782,10 +11762,6 @@ msgstr "Operation metadata"
 #: src/app/shortcut-sheet.tsx
 msgid "or"
 msgstr "or"
-
-#: src/onboarding/get-started-panel.tsx
-msgid "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
-msgstr "Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install."
 
 #: src/components/ui/color-picker.tsx
 #: src/editor/latex/highlighters.ts
@@ -14456,17 +14432,9 @@ msgstr "rtex could not load the preamble for live typing. The preview still upda
 msgid "rtex exited with status {code}."
 msgstr "rtex exited with status {code}."
 
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-msgstr "rtex loaded your preamble over a minute ago and has not laid the document out yet."
-
 #: src/live-preview/live-preview-session.ts
 msgid "rtex stopped {times} times in five minutes. Click to restart it."
 msgstr "rtex stopped {times} times in five minutes. Click to restart it."
-
-#: src/live-preview/live-preview-status.tsx
-msgid "rtex stopped. The PDF still updates with each build."
-msgstr "rtex stopped. The PDF still updates with each build."
 
 #: src/live-preview/live-preview-session.ts
 msgid "rtex was ended by signal {signal}."
@@ -15712,10 +15680,6 @@ msgstr "Star operator"
 #: src/onboarding/get-started-steps.ts
 msgid "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
 msgstr "Start from a venue template, open a folder on this computer, or bring a project from Overleaf."
-
-#: src/onboarding/get-started-steps.ts
-msgid "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
-msgstr "Start from a venue template, open a folder on this Mac, or bring a project from Overleaf."
 
 #: src/history/use-git-versions.ts
 msgid "Start tracking versions"
@@ -17193,10 +17157,6 @@ msgstr "The paper cites {key} again, so its entry was kept."
 msgid "The paper has no figures"
 msgstr "The paper has no figures"
 
-#: src/live-preview/live-preview-status.tsx
-msgid "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
-msgstr "The paragraph you typed is shown. Page breaks and what follows it catch up in a moment."
-
 #: src/canvas/annotation-review.tsx
 msgid "The passage changed after the agent read it. Try again to have it read the passage as it is now."
 msgstr "The passage changed after the agent read it. Try again to have it read the passage as it is now."
@@ -18527,10 +18487,6 @@ msgstr "Typesetting the paper for the export stopped."
 #: src/project/journal-export.ts
 msgid "Typesetting the paper to cut out its figures…"
 msgstr "Typesetting the paper to cut out its figures…"
-
-#: src/live-preview/live-preview-status.tsx
-msgid "Typesetting the whole document once. Typing shows here as soon as it finishes."
-msgstr "Typesetting the whole document once. Typing shows here as soon as it finishes."
 
 #: src/telemetry/panel-error-boundary.tsx
 #: src/telemetry/root-error-boundary.tsx

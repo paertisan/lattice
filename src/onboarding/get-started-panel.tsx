@@ -298,7 +298,6 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
           </div>
         </details>
         <div className="get-started-aside">
-          <p>{t`Or connect a model endpoint: your own API address, key and model name, with no command-line tool to install.`}</p>
           <Button size="compact" variant="secondary" onClick={() => props.openSettings("model-endpoint")}>{t`Connect a model endpoint`}</Button>
         </div>
         </>
@@ -348,7 +347,7 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
               </button>
               {isOpen && (
                 <div className="get-started-step-body">
-                  <p>{withKeys(i18n._(step.why))}</p>
+                  {step.why && <p>{withKeys(i18n._(step.why))}</p>}
                   {extraOf(step)}
                   <div className="get-started-actions">{actionsOf(step)}</div>
                 </div>
