@@ -15,6 +15,7 @@ import {
   arrangementOf, documentSlot, isDocumentSlot, isDocumentView, layoutShape, LAYOUT_STORAGE_PREFIX, LAYOUT_VERSION, type WorkspaceLibrary,
 } from "./trellis-workspaces";
 import { ROOT_PDF } from "./compiled-pdf-tabs";
+import { panelOn } from "../platform/fork-entry-points";
 
 /**
  * Writing puts the source beside the compiled PDF; Reading puts a paper beside
@@ -71,7 +72,7 @@ export function defaultLayout(): LayoutDocument {
   return createDocument(
     L.row([
       L.column([
-        L.panel({ id: "panel-project", selected: 0 }, L.view("project", { id: "project" }), L.view("agent", { id: "agent" })),
+        L.panel({ id: "panel-project", selected: 0 }, L.view("project", { id: "project" }), ...(panelOn("agent") ? [L.view("agent", { id: "agent" })] : [])),
         L.panel({ id: "panel-papers" }, L.view("papers", { id: "papers" })),
       ], [0.62, 0.38]),
       L.panel({ id: "panel-pdf" }, L.view("pdf", { id: "pdf" })),
@@ -494,7 +495,10 @@ function migrateLayout(saved: SavedLayout): LayoutDocument | null {
   return saved.document;
 }
 
-const knownType = (type: string) => (VIEW_TYPES as readonly string[]).includes(type);
+// A panel this fork switches off (platform/fork-entry-points.ts) is a type no
+// layout knows: one saved with it, by an earlier build or in a workspace,
+// loads without it.
+const knownType = (type: string) => (VIEW_TYPES as readonly string[]).includes(type) && panelOn(type);
 
 export type ProjectLayout = {
   document: LayoutDocument;

@@ -40,6 +40,7 @@ import {
 } from "./get-started-progress";
 import { getStartedSteps, type GetStartedStep, type ShowMeContext } from "./get-started-steps";
 import "./get-started.css";
+import { featureOn } from "../platform/fork-features";
 
 const CLAUDE_CODE_URL = "https://github.com/anthropics/claude-code";
 const CODEX_URL = "https://github.com/openai/codex";
@@ -257,7 +258,7 @@ export default function GetStartedPanel(props: GetStartedPanelProps) {
         <>
           <Button size="compact" variant="primary" onClick={props.newProject}>{t`New project`}</Button>
           <Button size="compact" variant="secondary" onClick={() => void props.openFolder()}>{t`Open folder`}</Button>
-          {props.openOverleaf && <Button size="compact" variant="secondary" onClick={props.openOverleaf}>{t`From Overleaf`}</Button>}
+          {featureOn("overleaf") && props.openOverleaf && <Button size="compact" variant="secondary" onClick={props.openOverleaf}>{t`From Overleaf`}</Button>}
         </>
       );
     }

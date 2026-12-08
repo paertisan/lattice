@@ -2,6 +2,7 @@ import type { Extension } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
 import type { ProofreadAsk } from "../agent/agent-proofread";
 import { proofreadExtension, type ProofreadKeyHandlers } from "../editor/proofread-anchor";
+import { featureOn } from "../platform/fork-features";
 
 /** The layer's handlers: the keys', with a request that may ask for Polish or an instruction. */
 type ProofreadHandlers = Omit<ProofreadKeyHandlers, "request"> & {
@@ -26,12 +27,13 @@ export function createProofreadBridge(): ProofreadBridge {
   let connected: ProofreadHandlers | null = null;
   return {
     extension: proofreadExtension({
-      // ⌘⌥P is always Proofread.
-      request: (view) => connected?.request(view, "proofread") ?? false,
+      // ⌘⌥P is always Proofread; with the agent switched off
+      // (platform/fork-features.ts) it is nobody's, as every request is.
+      request: (view) => (featureOn("agent") && connected?.request(view, "proofread")) ?? false,
       accept: (view) => connected?.accept(view) ?? false,
       dismiss: (view) => connected?.dismiss(view) ?? false,
     }),
-    start: (view, ask) => connected?.request(view, ask) ?? false,
+    start: (view, ask) => (featureOn("agent") && connected?.request(view, ask)) ?? false,
     connect: (handlers) => {
       connected = handlers;
       return () => {

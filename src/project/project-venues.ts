@@ -1,4 +1,5 @@
 import type { ProjectVenue } from "../app-types";
+import { featureOn } from "../platform/fork-features";
 
 /**
  * The templates a new project starts from, by the names their venues go by in
@@ -28,3 +29,13 @@ export const PROJECT_VENUES: {
   { id: "ustcthesis", label: "ustcthesis" },
   { id: "chicago-music", label: "biblatex-chicago" },
 ];
+
+/**
+ * The templates the new-project dialog offers: every one, or with venue
+ * templates switched off (platform/fork-features.ts) the music article alone.
+ * The full list above still names the venue of a project made from any.
+ */
+export const offeredVenues = () => (featureOn("venueTemplates") ? PROJECT_VENUES : PROJECT_VENUES.filter(({ id }) => id === "chicago-music"));
+
+/** The template a new project starts on, which must be one the dialog offers. */
+export const defaultVenue = (): ProjectVenue => (featureOn("venueTemplates") ? "neurips" : "chicago-music");

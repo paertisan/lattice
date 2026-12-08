@@ -19,6 +19,7 @@ import { comboText } from "../app/key-combos";
 import { REVEAL_IN_PDF_KEY } from "../pdf/pdf-keys";
 import type { TrellisController, TrellisSingleton } from "../trellis/trellis-controller";
 import { isTitle, readSampleManuscript, SAMPLE_MANUSCRIPT, type GetStartedStepId } from "./get-started-progress";
+import { featureOn } from "../platform/fork-features";
 
 export type ShowMeContext = {
   controller: TrellisController;
@@ -179,7 +180,8 @@ export function getStartedSteps(): readonly GetStartedStep[] {
   if (!steps) {
     const { without, rewrite } = HOST_STEPS[host];
     const keys = stepKeys();
-    steps = GET_STARTED(keys).filter((step) => !without.includes(step.id)).map((step) => ({ ...step, ...rewrite(step.id, keys) }));
+    // The agent's step goes with the agent, on any host (platform/fork-features.ts).
+    steps = GET_STARTED(keys).filter((step) => !without.includes(step.id) && (step.id !== "agent" || featureOn("agent"))).map((step) => ({ ...step, ...rewrite(step.id, keys) }));
     stepsByHost.set(host, steps);
   }
   return steps;

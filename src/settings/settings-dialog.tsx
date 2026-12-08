@@ -1,4 +1,5 @@
 import { hostPlatform } from "../platform/host-platform";
+import { settingsTabOn } from "../platform/fork-entry-points";
 import { type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -133,7 +134,8 @@ export function SettingsDialog(props: SettingsDialogProps) {
   useEffect(() => {
     if (replacesShell && !props.covered && !revealsRow) searchRef.current?.focus({ preventScroll: true });
   }, [replacesShell, props.covered, revealsRow]);
-  const settingsNavGroups = [
+  // Less the pages this fork switches off, and any group left empty (platform/fork-entry-points.ts).
+  const settingsNavGroups = ([
     { label: t`General`, items: [
       { tab: "appearance", label: t`Appearance`, icon: "faders" },
       { tab: "editor", label: t`Editor & builds`, icon: "logs" },
@@ -159,7 +161,7 @@ export function SettingsDialog(props: SettingsDialogProps) {
     { label: t`About`, items: [
       { tab: "acknowledgements", label: t`Acknowledgements`, icon: "chat" },
     ] },
-  ] as const;
+  ] as const).map((group) => ({ ...group, items: group.items.filter(({ tab }) => settingsTabOn(tab)) })).filter((group) => group.items.length > 0);
   // The TeX doctor's package check (run in the background daily) found updates.
   const texUpdatesAvailable = !props.texPackageUpdates.report?.error && Boolean(props.texPackageUpdates.report?.packages.length);
   const settingsNavItems = settingsNavGroups

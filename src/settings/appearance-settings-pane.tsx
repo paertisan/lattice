@@ -10,6 +10,7 @@ import { INTERFACE_SCALE_STEPS, interfaceScalePercent, nearestInterfaceStep } fr
 import { SelectRow } from "./settings-controls";
 import type { SettingsDialogProps } from "./settings-dialog";
 import { ThemeSettingsGroup } from "./theme-settings";
+import { featureOn } from "../platform/fork-features";
 
 function patchAppearance(props: SettingsDialogProps, patch: Partial<AppearanceSettings>) {
   props.setAppearance({ ...props.appearance, ...patch });
@@ -21,7 +22,7 @@ function TitlebarToolsGroup(props: SettingsDialogProps) {
   const hidden = props.appearance.hiddenTitlebarTools;
   const tools: Array<{ tool: TitlebarTool; label: string }> = [
     { tool: "comments", label: t`Annotations` },
-    { tool: "overleaf", label: t`Overleaf` },
+    ...(featureOn("overleaf") ? [{ tool: "overleaf" as const, label: t`Overleaf` }] : []),
     { tool: "git", label: t`Git status and commit` },
     { tool: "history", label: t`Project history` },
     { tool: "browser", label: t`Open in browser` },

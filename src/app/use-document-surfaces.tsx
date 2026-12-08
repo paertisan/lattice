@@ -61,6 +61,10 @@ import type { TexSetup } from "./use-tex-setup";
 import { useTexUpdateReminder } from "./use-tex-update-reminder";
 import type { ToolDrawers } from "./use-tool-drawers";
 import { sameIgnoringCase } from "../lib/equality";
+import { featureOn } from "../platform/fork-features";
+
+/** The build errors' Fix and Ask, and a deck's requests, are the agent's (platform/fork-features.ts). */
+const agentOn = featureOn("agent");
 
 /** Shared empty word list: `?? []` in JSX rebuilds the editor's lint pass. */
 const EMPTY_SPELLING_WORDS: string[] = [];
@@ -330,7 +334,7 @@ export function useDocumentSurfaces({
         onOpenSlideError: showError,
         onOpenSlideAgentRequest: (request) => {
           const root = projectRef.current?.root;
-          if (!root) return;
+          if (!root || !agentOn) return;
           trellis.showPanel("agent");
           synara.sendComposerPrompt(openSlideComposerPrompt(request, root));
         },
@@ -417,12 +421,12 @@ export function useDocumentSurfaces({
               texPackageUpdates={texSetup.packageUpdates}
               onSwitchToPdfLatex={(project.manifest.engine ?? "pdf") === "pdf" ? undefined : () => switchEngineAndBuild("pdf")}
               onUndoEngineSwitch={(engine) => switchEngineAndBuild(engine, true)}
-              onFixAll={() => { synara.requestRuntime(); void compileRepair.start(lastBuild.diagnostics); }}
+              onFixAll={agentOn ? () => { synara.requestRuntime(); void compileRepair.start(lastBuild.diagnostics); } : undefined}
               fixDisabled={!build.repairWritable || building || compileRepair.busy}
               repair={compileRepair.state}
               onCancelRepair={() => void compileRepair.cancel()}
               onUnlockRepair={compileRepair.unlock}
-              onOpenRepair={() => {
+              onOpenRepair={!agentOn ? undefined : () => {
                 const threadId = compileRepair.state?.threadId;
                 if (!threadId) return;
                 persistSynaraThread(project.root, threadId);
@@ -433,7 +437,7 @@ export function useDocumentSurfaces({
               onDismiss={() => buildPipeline.dismissDiagnostics(lastBuild.diagnostics)}
               sourceOf={diagnosticSourceOf}
               onReplaceToken={replaceDiagnosticToken}
-              onAskAgent={(diagnostic) => { synara.requestRuntime(); void compileRepair.start([diagnostic]); }}
+              onAskAgent={agentOn ? (diagnostic) => { synara.requestRuntime(); void compileRepair.start([diagnostic]); } : undefined}
             />
           </Suspense>
         ) : null,

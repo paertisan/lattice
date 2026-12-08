@@ -18,6 +18,7 @@ import { onLayoutChange } from "../app/effect-helpers";
 import { useDismissOnOutsidePointer } from "../hooks/use-dismiss-on-outside-pointer";
 import { useLatestRef } from "../hooks/use-latest-ref";
 import { baseName } from "../lib/base-name";
+import { featureOn } from "../platform/fork-features";
 
 /* eslint-disable lingui/no-unlocalized-strings -- key names, drawn as glyphs */
 const SAVE_KEYS = comboText(parseKeyName("Mod-Enter"));
@@ -82,7 +83,7 @@ export function AnnotationForm(props: {
           props.onCancel();
         } else if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
           event.preventDefault();
-          if (saveable) props.onSave(event.shiftKey && props.canRevise);
+          if (saveable) props.onSave(event.shiftKey && props.canRevise && featureOn("agent"));
         }
       }}
     >
@@ -99,7 +100,8 @@ export function AnnotationForm(props: {
         value={props.body}
         onChange={(event) => props.onBodyChange(event.target.value)}
       />
-      {!props.overleaf && <div className="annotation-intents" role="group" aria-label={t`What the agent should do`}>
+      {/* What the agent should do, and revising at once, go with the agent (platform/fork-features.ts). */}
+      {!props.overleaf && featureOn("agent") && <div className="annotation-intents" role="group" aria-label={t`What the agent should do`}>
         {ANNOTATION_INTENTS.map((intent) => (
           <button
             type="button"
@@ -118,7 +120,7 @@ export function AnnotationForm(props: {
         <Button size="compact" variant="tinted" disabled={!saveable} onClick={() => props.onSave(false)}>
           {props.overleaf ? t`Comment on Overleaf` : t`Save`} <kbd>{SAVE_KEYS}</kbd>
         </Button>
-        {props.canRevise && (
+        {props.canRevise && featureOn("agent") && (
           <Button size="compact" variant="ghost" disabled={!saveable} onClick={() => props.onSave(true)}>
             {t`Save and revise now`} <kbd>{REVISE_KEYS}</kbd>
           </Button>

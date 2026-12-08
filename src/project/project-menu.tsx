@@ -9,6 +9,7 @@ import { useLingui } from "@lingui/react/macro";
 import { AppWindowMac, Cloud, FileArchive, FolderOpen, GitBranch, PackageCheck, Plus, Search, Settings, Sparkles } from "lucide-react";
 import { InfinityLoader } from "../components/ui/activity-icons";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "../components/ui/dropdown-menu";
+import { featureOn } from "../platform/fork-features";
 import type { RecentProject } from "../settings/app-settings";
 import { otherProjects, switcherProjects } from "./first-pages";
 import { RecentProjectIcon } from "./welcome-recent-list";
@@ -98,13 +99,13 @@ export function ProjectMenu(props: {
       </div>
       <DropdownMenuItem onSelect={props.onNew}><Plus /> {t`New project`}</DropdownMenuItem>
       <DropdownMenuItem onSelect={props.onClone}><GitBranch /> {t`Clone repository…`}</DropdownMenuItem>
-      {props.onOpenOverleaf && (
+      {featureOn("overleaf") && props.onOpenOverleaf && (
         <DropdownMenuItem disabled={busy} onSelect={props.onOpenOverleaf}>
           <Cloud /> {t`Open from Overleaf`}
         </DropdownMenuItem>
       )}
       <DropdownMenuItem onSelect={props.onExportZip}><FileArchive /> {t`Export ZIP`}</DropdownMenuItem>
-      <DropdownMenuItem onSelect={props.onExportArxiv}><PackageCheck /> {t`Export for arXiv…`}</DropdownMenuItem>
+      {featureOn("arxivExport") && <DropdownMenuItem onSelect={props.onExportArxiv}><PackageCheck /> {t`Export for arXiv…`}</DropdownMenuItem>}
       <DropdownMenuSeparator />
       <DropdownMenuItem disabled={busy} onSelect={props.onOpenTutorial}>
         <Sparkles /> {t`Guided tutorial`}

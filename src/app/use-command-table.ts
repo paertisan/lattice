@@ -8,6 +8,8 @@ import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } 
 import { useLingui } from "@lingui/react/macro";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { BROWSER_ENTRY_PORT } from "../platform/flavor";
+import { commandOn } from "../platform/fork-entry-points";
+import { featureOn } from "../platform/fork-features";
 import { requestMarginReviewHere, setMarginReviewMode } from "../overleaf/margin-review-mode";
 import { openRecentProjects, otherProjects } from "../project/first-pages";
 import type { NewEntryType } from "../project/project-new-entries";
@@ -190,7 +192,7 @@ export function useCommandTable({
   };
   /** Every app-level action: the palette entries, the window's shortcuts and the shortcut sheet (see AppCommand). */
   const revisableAnnotations = editorComments.comments.filter((annotation) => revisable(annotation, NO_RUNNING_REVISIONS)).length;
-  const commands: AppCommand[] = [
+  const commands: AppCommand[] = ([
     // ⌘S reaches it through Save, which builds what it saved.
     { id: "build", when: inProject, label: t`Build project`, shortcut: commandCombo(saveCommand) ?? undefined, group: "build", run: () => void compileAndShowPdf(false, true) },
     saveCommand,
@@ -355,7 +357,8 @@ export function useCommandTable({
     { id: "interface-smaller", label: t`Smaller interface`, group: "appearance", key: "-", repeat: true, run: () => interfaceZoom.zoom("out") },
     { id: "interface-actual-size", label: t`Reset interface size`, group: "appearance", key: "0", run: () => interfaceZoom.zoom("reset") },
     { id: "settings", label: t`Open settings`, group: "project", key: ",", run: () => openSettings() },
-  ];
+    // Less what this fork switches off: neither listed nor run, by key or by menu.
+  ] satisfies AppCommand[]).filter(({ id }) => commandOn(id));
   const runCommand = useAppCommands(commands);
   // The menu's ⌘W, for a click or a key nothing in the page took (focus in a
   // frame that was never told the window's keys).
@@ -408,7 +411,7 @@ export function useCommandTable({
         hasProject: inProject,
         knownAuthorName,
         onFileIntent: prewarmLikelyProjectFile,
-        plugins: pluginPaletteHost({
+        plugins: !featureOn("plugins") ? null : pluginPaletteHost({
           project, activeFile, textDocument: textEditor, agentContext,
           updateCanvasRequest, openFile, rewriteBibliography: referenceImport.rewriteBibliography,
           openSettings: () => openSettings("plugins"),

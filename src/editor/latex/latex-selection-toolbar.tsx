@@ -14,6 +14,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import { createPortal } from "react-dom";
+import { featureOn } from "../../platform/fork-features";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -175,7 +176,8 @@ function SelectionTools(props: ToolsProps) {
     onAction("highlight", color);
     setHighlightOpen(false);
   };
-  const canAskAgent = Boolean(props.canProofread) && !props.commentOnly;
+  // Proofread, Polish and Rewrite are the agent's, and go with it (platform/fork-features.ts).
+  const canAskAgent = featureOn("agent") && Boolean(props.canProofread) && !props.commentOnly;
   const { formats } = props;
   const pressed = (action: LatexSelectionAction) => {
     if (!formats) return undefined;

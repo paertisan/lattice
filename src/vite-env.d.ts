@@ -21,6 +21,8 @@ interface ImportMetaEnv {
   readonly LATTICE_FLAVOR: string;
   /** False in this fork's builds, which never take upstream's updates (vite.config.ts); unset under test. */
   readonly LATTICE_SELF_UPDATE?: boolean;
+  /** True in this fork's builds, which hide the features src/platform/fork-features.ts switches off (vite.config.ts); unset under test. */
+  readonly LATTICE_FORK_FEATURES?: boolean;
   /** True only in the website's demo build (vite.config.ts, src/web-demo/). */
   readonly LATTICE_WEB_DEMO: boolean;
 }

@@ -4,6 +4,7 @@ import { fontLicenseUrl } from "virtual:lattice-private-fonts-license";
 import { TIMELESS } from "./interface-font-credit";
 import { updatesItself } from "../telemetry/updates-itself";
 import { hostPlatform } from "../platform/host-platform";
+import { settingsTabOn } from "../platform/fork-entry-points";
 
 /**
  * One searchable setting. `id` is the `data-setting` of the row it reveals;
@@ -44,7 +45,7 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
   const sourceTerms = `${sourceEditor} ${fontWords}`;
   const proseTerms = `${proseEditor} Markdown ${fontWords}`;
   /* eslint-disable lingui/no-unlocalized-strings -- product and file names */
-  return [
+  const entries: SettingsSearchEntry[] = [
     { tab: "appearance", label: appearance, place: t`General` },
     { tab: "appearance", place: appearance, id: "interface-language", label: t`Interface language`, terms: `${t`English`} ${t`Simplified Chinese`}` },
     { tab: "appearance", place: appearance, id: "interface-size", label: t`Interface size`, terms: `${t({ message: "zoom scale bigger smaller", comment: "Search words for the Interface size setting, space-separated" })} ⌘+ ⌘− ⌘0 Ctrl+ Ctrl− Ctrl0 Ctrl+0` },
@@ -133,6 +134,8 @@ export function useSettingsSearchIndex(hasProject: boolean, knownAuthorName: str
       ...(fontLicenseUrl ? { description: TIMELESS.license } : {}),
     },
   ];
+  // A page this fork switches off is not found either (platform/fork-entry-points.ts).
+  return entries.filter((entry) => settingsTabOn(entry.tab));
   /* eslint-enable lingui/no-unlocalized-strings */
 }
 
