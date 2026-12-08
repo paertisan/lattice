@@ -6,14 +6,16 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { msg } from "@lingui/core/macro";
 import { i18n } from "../i18n";
 import { addAppLog } from "./app-log-store";
-import { updatesItself } from "./updates-itself";
+import { hostPlatform } from "../platform/host-platform";
 
 const RELEASES = "https://github.com/lattice-writer/lattice/releases/latest";
 
 export function useLinuxReleaseNotice(intervalMs: number, enabled: boolean) {
   const offered = useRef<string | null>(null);
   useEffect(() => {
-    if (!enabled || updatesItself()) return;
+    // Asked of the host, not of `updatesItself`: a Mac copy that does not
+    // update itself has no `check_linux_release` to call.
+    if (!enabled || hostPlatform() !== "linux") return;
     let disposed = false;
     let checking = false;
     const check = () => {

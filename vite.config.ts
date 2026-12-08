@@ -277,6 +277,10 @@ export default defineConfig(() => ({
   define: {
     "import.meta.env.LATTICE_FLAVOR": JSON.stringify(flavor),
     "import.meta.env.LATTICE_WEB_DEMO": JSON.stringify(webDemo === "1"),
+    // This fork is built from source and publishes no releases. The only feed
+    // is upstream's, and its update would replace this app with one that has
+    // none of the fork's work (src/telemetry/updates-itself.ts).
+    "import.meta.env.LATTICE_SELF_UPDATE": "false",
   },
   plugins: [
     // React Compiler auto-memoizes components it can prove safe, and silently

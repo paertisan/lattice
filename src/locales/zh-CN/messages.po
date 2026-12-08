@@ -18154,6 +18154,10 @@ msgstr "本机"
 msgid "This computer removed this part."
 msgstr "本机删了这段"
 
+#: src/settings/settings-dialog.tsx
+msgid "This copy of Lattice is built from source and doesn’t update itself."
+msgstr "这份 Lattice 是从源码构建的，不会自行更新。"
+
 #: src/editor/markdown/engine/views/mermaid-preview.tsx
 msgid "This diagram could not be rendered."
 msgstr "无法渲染此图表。"

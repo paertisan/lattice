@@ -19,6 +19,8 @@ interface ImportMetaEnv {
   readonly VITE_PERF_LAB?: string;
   /** "beta" in Lattice Tauri Beta builds, else empty (vite.config.ts). */
   readonly LATTICE_FLAVOR: string;
+  /** False in this fork's builds, which never take upstream's updates (vite.config.ts); unset under test. */
+  readonly LATTICE_SELF_UPDATE?: boolean;
   /** True only in the website's demo build (vite.config.ts, src/web-demo/). */
   readonly LATTICE_WEB_DEMO: boolean;
 }

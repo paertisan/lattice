@@ -18154,6 +18154,10 @@ msgstr "This computer"
 msgid "This computer removed this part."
 msgstr "This computer removed this part."
 
+#: src/settings/settings-dialog.tsx
+msgid "This copy of Lattice is built from source and doesn’t update itself."
+msgstr "This copy of Lattice is built from source and doesn’t update itself."
+
 #: src/editor/markdown/engine/views/mermaid-preview.tsx
 msgid "This diagram could not be rendered."
 msgstr "This diagram could not be rendered."
