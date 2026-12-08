@@ -48,7 +48,7 @@ function refreshDrawing(path: string, root: string): Promise<unknown> {
   return invoke<FigureRefresh>("refresh_figure_source", { path, unattended: true, projectRoot: root }).then((outcome) => {
     if (outcome !== "awaitingConsent") return;
     notifyInfo(i18n._(msg`Figures`), i18n._(msg`A drawing changed: ${path}`), {
-      detail: i18n._(msg`A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change.`),
+      detail: i18n._(msg`Turn on Allow shell escape in this project's settings to update its figures as their drawings change.`),
       // One notice per drawing, however many times it changes.
       dedupeKey: `figure-refresh:${path}`,
       timeoutMs: 0,

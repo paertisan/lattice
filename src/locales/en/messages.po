@@ -1516,10 +1516,6 @@ msgid "A deck from another project is open in another window"
 msgstr "A deck from another project is open in another window"
 
 #: src/project/figure-source-refresh.ts
-msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-msgstr "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-
-#: src/project/figure-source-refresh.ts
 msgid "A drawing changed: {path}"
 msgstr "A drawing changed: {path}"
 
@@ -13718,10 +13714,6 @@ msgid "Replacement/new version"
 msgstr "Replacement/new version"
 
 #: src/project/project-replace-dialog.tsx
-msgid "Replacements are recorded in project history"
-msgstr "Replacements are recorded in project history"
-
-#: src/project/project-replace-dialog.tsx
 msgid "Replacing…"
 msgstr "Replacing…"
 
@@ -17358,10 +17350,6 @@ msgstr "The required tools"
 msgid "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
 msgstr "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
 
-#: src/telemetry/panel-error-boundary.tsx
-msgid "The rest of the window keeps working."
-msgstr "The rest of the window keeps working."
-
 #: src/platform/host-errors-workspace.ts
 msgid "The rtex archive contained a link at {path}"
 msgstr "The rtex archive contained a link at {path}"
@@ -18393,6 +18381,10 @@ msgstr "Turn on {name}?"
 #: src/editor/latex/visual/visual-score.ts
 msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
 msgstr "Turn on Allow shell escape in this project's settings to see this example engraved."
+
+#: src/project/figure-source-refresh.ts
+msgid "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
+msgstr "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
 
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."

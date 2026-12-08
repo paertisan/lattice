@@ -73,7 +73,6 @@ function PanelErrorCard({ error, onReload }: { error: Error; onReload: () => voi
   return (
     <div className="panel-error" role="alert">
       <strong>{t`This panel stopped working`}</strong>
-      <p>{t`The rest of the window keeps working.`}</p>
       <OutdatedVersionHint />
       <Button onClick={onReload}>{t`Reload panel`}</Button>
       <details className="root-error-details">

@@ -1516,10 +1516,6 @@ msgid "A deck from another project is open in another window"
 msgstr "另一个窗口里开着别的项目的幻灯片"
 
 #: src/project/figure-source-refresh.ts
-msgid "A drawing can come from anyone, so Lattice runs the drawing program only when you ask. Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
-msgstr "绘图可能来自任何人，因此 Lattice 只在你要求时才运行绘图程序。若想让插图随绘图自动更新，请在本项目设置中打开「允许 shell escape」。"
-
-#: src/project/figure-source-refresh.ts
 msgid "A drawing changed: {path}"
 msgstr "绘图已更改：{path}"
 
@@ -13718,10 +13714,6 @@ msgid "Replacement/new version"
 msgstr "有新版本"
 
 #: src/project/project-replace-dialog.tsx
-msgid "Replacements are recorded in project history"
-msgstr "替换可在历史中撤回"
-
-#: src/project/project-replace-dialog.tsx
 msgid "Replacing…"
 msgstr "正在替换…"
 
@@ -17358,10 +17350,6 @@ msgstr "所需工具"
 msgid "The resolved title differs from the requested title. Supply its DOI or arXiv URL instead."
 msgstr "解析到的标题与所请求的不同，请改为提供 DOI 或 arXiv 链接"
 
-#: src/telemetry/panel-error-boundary.tsx
-msgid "The rest of the window keeps working."
-msgstr "窗口的其他部分不受影响。"
-
 #: src/platform/host-errors-workspace.ts
 msgid "The rtex archive contained a link at {path}"
 msgstr "rtex 安装包中的 {path} 是一个链接"
@@ -18393,6 +18381,10 @@ msgstr "启用 {name}？"
 #: src/editor/latex/visual/visual-score.ts
 msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
 msgstr "在此项目的设置中打开“允许 shell escape”，即可在此看到这个谱例。"
+
+#: src/project/figure-source-refresh.ts
+msgid "Turn on Allow shell escape in this project's settings to update its figures as their drawings change."
+msgstr "若想让插图随绘图自动更新，请在本项目设置中打开「允许 shell escape」。"
 
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."

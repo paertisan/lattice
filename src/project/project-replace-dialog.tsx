@@ -72,7 +72,6 @@ export function ProjectReplaceDialog(props: {
         title={t`Find & replace in project`}
         onClose={props.onClose}
       />
-      <p className="drawer-copy"><Trans>Replacements are recorded in project history</Trans></p>
       <label>
         <Trans>Find</Trans>
         <SearchField
