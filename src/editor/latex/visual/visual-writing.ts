@@ -22,6 +22,7 @@ import { latexVisualDataChanged } from "../latex-visual-switch";
 import { subscribeWritingMode, writingMode } from "../latex-writing-mode";
 import { preambleOf } from "./visual-environments";
 import { countWords, sentenceAt } from "./writing-sentence";
+import { scoreEditing } from "./visual-score-editor";
 import "./latex-writing.css";
 
 /** Writing mode turned on or off in this window. */
@@ -109,20 +110,35 @@ const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(pre
 
 class TypewriterView {
   private pressed = false;
+  /** The caret moved while the pointer was down: the line is centred once it lifts. */
+  private moved = false;
+  /**
+   * The pane is where the caret's line put it, so it follows that line when the
+   * page reflows under it (a face arriving, an example's image, a fold). The
+   * writer scrolling away lets go until the caret next moves.
+   */
+  private held = false;
   private glide: { frame: number; state: Glide; target: number; last: number; written: number } | null = null;
   private readonly unsubscribe: () => void;
   private readonly stop = () => {
     if (this.glide) cancelAnimationFrame(this.glide.frame);
     this.glide = null;
   };
+  private readonly wheel = () => {
+    this.held = false;
+    this.stop();
+  };
   private readonly press = () => {
     this.pressed = true;
+    this.moved = false;
+    this.held = false;
     this.stop();
   };
   private readonly release = () => {
     if (!this.pressed) return;
     this.pressed = false;
-    if (isWriting(this.view.state)) this.centre();
+    // A drag of the scrollbar moved no caret, and keeps the page where it was left.
+    if (this.moved && isWriting(this.view.state)) this.centre();
   };
 
   private destroyed = false;
@@ -135,7 +151,7 @@ class TypewriterView {
         view.dispatch({ effects: [writingChanged.of(writingMode()), latexVisualDataChanged.of(null)] });
       });
     });
-    view.scrollDOM.addEventListener("wheel", this.stop, { passive: true });
+    view.scrollDOM.addEventListener("wheel", this.wheel, { passive: true });
     view.scrollDOM.addEventListener("pointerdown", this.press, { passive: true });
     window.addEventListener("pointerup", this.release);
     if (isWriting(view.state)) this.centre();
@@ -148,11 +164,19 @@ class TypewriterView {
       return;
     }
     const turnedOn = !isWriting(update.startState);
-    if (turnedOn || ((update.selectionSet || update.docChanged) && !this.pressed)) this.centre();
+    // While a music example's code is open the typing is in its sheet (visual-score-editor.ts): the page stays where the example is.
+    if (!turnedOn && update.state.field(scoreEditing, false) != null) {
+      this.held = false;
+      return;
+    }
+    const caretMoved = update.selectionSet || update.docChanged;
+    if (caretMoved && this.pressed) this.moved = true;
+    if (turnedOn || (caretMoved && !this.pressed) || (update.geometryChanged && this.held)) this.centre();
   }
 
   /** Bring the caret's line to the middle of the pane. */
   private centre() {
+    this.held = true;
     this.view.requestMeasure({
       key: this,
       read: (view) => {
@@ -182,9 +206,11 @@ class TypewriterView {
     const step = (time: number) => {
       const glide = this.glide;
       if (!glide) return;
-      // The pane moved by another hand (a scrollbar drag, a jump to a line): it has the page now.
+      // The pane moved by another hand (the editor keeping its place as heights change, a jump
+      // to a line): this glide is over, and a pane still held to the caret aims again from there.
       if (Math.abs(scroller.scrollTop - glide.written) > 2) {
         this.glide = null;
+        if (this.held) this.centre();
         return;
       }
       glide.state = glideStep(glide.state, glide.target, Math.min(0.05, (time - glide.last) / 1000));
@@ -205,7 +231,7 @@ class TypewriterView {
     this.destroyed = true;
     this.stop();
     this.unsubscribe();
-    this.view.scrollDOM.removeEventListener("wheel", this.stop);
+    this.view.scrollDOM.removeEventListener("wheel", this.wheel);
     this.view.scrollDOM.removeEventListener("pointerdown", this.press);
     window.removeEventListener("pointerup", this.release);
   }

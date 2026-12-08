@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 /// lists in step), plus two the Windows scheme-basic lacks: `latexindent`, which
 /// a Mac gets from MacTeX (format-on-save fails without it), and `synctex`,
 /// whose binary the doctor requires (BasicTeX ships it, scheme-basic does not).
-pub(super) const REQUIRED_PACKAGES: [&str; 28] = [
+pub(super) const REQUIRED_PACKAGES: [&str; 34] = [
     "latexmk",
     "biber",
     "texcount",
@@ -48,6 +48,12 @@ pub(super) const REQUIRED_PACKAGES: [&str; 28] = [
     "bibunits",
     "xits",
     "stix2-otf",
+    "biblatex",
+    "biblatex-chicago",
+    "musicography",
+    "musixtex-fonts",
+    "lyluatex",
+    "luaoptions",
     "latexindent",
     "synctex",
 ];
@@ -678,9 +684,9 @@ mod tests {
         let (list, _) = list.split_once("2>&1").unwrap();
         let mac: Vec<&str> =
             list.lines().map(|line| line.trim().trim_end_matches('\\').trim()).collect();
-        assert_eq!(mac, REQUIRED_PACKAGES[..26]);
+        assert_eq!(mac, REQUIRED_PACKAGES[..32]);
         // Windows adds latexindent (a Mac's MacTeX has it) and synctex (BasicTeX has it).
-        assert_eq!(REQUIRED_PACKAGES[26..], ["latexindent", "synctex"]);
+        assert_eq!(REQUIRED_PACKAGES[32..], ["latexindent", "synctex"]);
     }
 
     /// A zip of `entries` (`None` makes a folder, `Some(Err(()))` a symlink).

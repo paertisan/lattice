@@ -13,6 +13,7 @@
 #[cfg(test)]
 mod lilypond_tests;
 mod render;
+mod score_snippet;
 mod svg_links;
 #[cfg(test)]
 mod tests;
@@ -25,6 +26,7 @@ use super::paths::{relative_to, safe_path, validate_entry_name};
 use crate::util::err;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use render::{run_tool, tool_for, Tool};
+pub use score_snippet::{engrave_score_snippet, ScoreSnippet};
 use serde::Serialize;
 use std::ffi::OsStr;
 use std::fs::{self, File};

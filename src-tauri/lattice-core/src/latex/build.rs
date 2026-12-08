@@ -29,6 +29,7 @@ use std::time::{Instant, SystemTime};
 mod active;
 mod beside;
 mod current;
+mod music_examples;
 mod unchanged;
 pub(crate) use active::begin_active;
 pub use active::{abort, is_running, ActiveBuild};
@@ -382,9 +383,11 @@ fn latexmk_pdf_default(engine: &str) -> &'static str {
     }
 }
 
-/// How latexmk typesets the project's documents: its engine, and whether
-/// they may run shell commands.
-pub(super) fn engine_args(root: &Path, manifest: &ProjectManifest) -> Vec<&'static str> {
+/// How latexmk typesets `document`: the project's engine, and whether the
+/// run may start other programs (`music_examples` for the full kind).
+pub(super) fn engine_args(
+    root: &Path, manifest: &ProjectManifest, document: &str,
+) -> Vec<&'static str> {
     let mut args = if project::has_latexmkrc(root) {
         // An rc file may only define asset rules, leaving latexmk's default
         // DVI target active. -e runs after rc loading: supply a PDF default
@@ -396,6 +399,7 @@ pub(super) fn engine_args(root: &Path, manifest: &ProjectManifest) -> Vec<&'stat
     if !manifest.trusted {
         args.push("-no-shell-escape");
     }
+    args.extend(music_examples::shell_escape_arg(root, manifest, document));
     args
 }
 
@@ -452,7 +456,7 @@ fn run_latexmk_with(
     let mut command = latexmk_into(root, layout, &document);
     command.args(["-interaction=nonstopmode", "-synctex=1", "-file-line-error"]);
     command.arg(error_mode(&manifest));
-    command.args(engine_args(root, &manifest));
+    command.args(engine_args(root, &manifest, &document));
     if let Some(format) = &format {
         command.arg(format.latexmk_arg());
     }
@@ -576,6 +580,7 @@ fn diagnose(
         diagnostics.push(warning);
     }
     diagnostics.extend(outdated_lineno::outdated_lineno(&tex_log));
+    diagnostics.extend(music_examples::not_engraved(root, &tex_log));
     diagnostics.extend(package_order::arydshln_after_colortbl(&tex_log));
     (diagnostics, tex_log)
 }

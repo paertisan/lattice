@@ -55,4 +55,7 @@ describe("a document's words", () => {
     expect(countWords("plain words only")).toBe(3);
     expect(countWords("")).toBe(0);
   });
+  it("leaves a music example's notes out of the count", () => {
+    expect(countWords("One \\lilypond[notime]{c'4 d'} two.\n\\begin{lilypond}[staffsize=14]\n  \\clef treble c d e % a comment\n\\end{lilypond}\nThree.")).toBe(3);
+  });
 });

@@ -327,7 +327,7 @@ fn build_marked(
     super::search_paths::search_project_folder(&mut command, marked);
     command
         .args(["-interaction=nonstopmode", "-file-line-error", "-halt-on-error"])
-        .args(engine_args(newer, manifest))
+        .args(engine_args(newer, manifest, marked))
         .arg(marked);
     let output = run.output(command, BUILD_LIMITS, "latexmk").map_err(|failed| match failed {
         Failed::Attempt(error) => {

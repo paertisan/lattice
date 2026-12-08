@@ -31,6 +31,7 @@ import { figureEntryGraphic, figureEntryLabels } from "./visual-figure";
 import { frontMatter } from "./visual-front-matter";
 import { parseFloat, type FloatNode } from "./visual-float";
 import { FloatWidget } from "./visual-float-widget";
+import { scoreWidget } from "./visual-score";
 import {
   captionLabel, citationIndex, citationParts, compoundNumber, drawnNodes, environmentTitle, equationTag, floatOfTable, identity, indexed,
   inlineContext, referenceParts, type DrawContext,
@@ -102,7 +103,8 @@ export function revealedConstructs(
 ): boolean[] {
   return constructs.map((construct) => {
     const span = revealSpan(state, construct);
-    return touches(points, span.from, span.to) || overlaysTouch(overlays, construct.from, construct.to);
+    // A music example opens its code beside it on a click (visual-score-editor.ts), never in its place under the caret.
+    return (construct.kind !== "score" && touches(points, span.from, span.to)) || overlaysTouch(overlays, construct.from, construct.to);
   });
 }
 
@@ -346,7 +348,7 @@ export function buildReplacements(
         if (!lines || lines.from < coveredTo) return;
         const source = state.sliceDoc(construct.from, construct.to);
         // A float that brings in a file (an editable figure's entry) is drawn line by line, as before.
-        if (/\\(?:input|include|subfile|import|subimport)(?![A-Za-z@])/.test(source)) return;
+        if (/\\(?:input|include|subfile|import|subimport|lilypond|begin\{lilypond\})(?![A-Za-z@])/.test(source)) return;
         const bare = TABLE_ENVIRONMENTS.has(construct.name);
         // Offsets from the block's first line, where a click lands.
         const offset = construct.from - lines.from;
@@ -371,6 +373,15 @@ export function buildReplacements(
       }
       case "centered":
         return;
+      case "score": {
+        if (touched) return;
+        const lines = wholeLines(state, construct.from, construct.to);
+        const from = lines?.from ?? construct.from;
+        const to = lines?.to ?? construct.to;
+        add(from, to, Decoration.replace({ widget: scoreWidget(state, construct, construct.from - from, Boolean(lines), host), block: Boolean(lines) }));
+        coveredTo = to;
+        return;
+      }
       case "environment": {
         if (touched) return;
         const lines = wholeLines(state, construct.from, construct.to);

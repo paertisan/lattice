@@ -1,0 +1,132 @@
+/*
+ * Music examples written in the paper (visual-score.ts) and the sheet their
+ * code opens in (visual-score-editor.ts).
+ *
+ * The example is the music and nothing else: no box, no label, no button.
+ * A rule the caret's width stands beside it under the pointer, and in the
+ * caret's colour while its code is open. The sheet is the page continued:
+ * the same face, the same measure, the code and one line under it.
+ */
+
+.cm-latex-visual .lx-tex-score { position: relative; cursor: pointer; }
+.cm-latex-visual .lx-tex-score.is-block { display: block; padding-block: var(--space-3); }
+.cm-latex-visual .lx-tex-score:not(.is-block) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.cm-latex-visual .lx-tex-score-picture { display: block; max-width: 100%; height: auto; margin-inline: auto; user-select: none; -webkit-user-drag: none; }
+.cm-latex-visual .lx-tex-score:not(.is-block) .lx-tex-score-picture { display: inline-block; width: auto; vertical-align: middle; }
+/* Engraved black on nothing: on a dark page the ink is turned, a coloured note keeping its hue. */
+:root[data-theme="dark"] .cm-latex-visual .lx-tex-score-picture { filter: invert(1) hue-rotate(180deg); }
+
+/* In Writing mode the music is as quiet as the text around it, until it is looked at or worked on. */
+.cm-latex-visual.lx-writing .lx-tex-score-picture { opacity: 0.6; transition: opacity var(--motion-fast); }
+.cm-latex-visual.lx-writing .lx-tex-score:is(:hover, .is-editing) .lx-tex-score-picture,
+.cm-latex-visual.lx-writing .lx-write-now .lx-tex-score-picture { opacity: 1; }
+.cm-latex-visual.lx-writing .lx-tex-score:not(.is-failed) .lx-tex-score-note { color: var(--lx-write-quiet); }
+
+.cm-latex-visual .lx-tex-score.is-block::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-3);
+  inset-inline-start: calc(-1 * var(--space-4));
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+}
+.cm-latex-visual .lx-tex-score.is-block:hover::before { opacity: 0.35; }
+.cm-latex-visual .lx-tex-score.is-block.is-editing::before { background: var(--control-active); opacity: 1; }
+.cm-latex-visual .lx-tex-score:not(.is-block).is-editing { box-shadow: 0 2px 0 var(--control-active); }
+
+/* What stands in for music that is not there yet, or says why the last of it is out of date. */
+.cm-latex-visual .lx-tex-score-note {
+  display: block;
+  padding-block: var(--space-2);
+  color: var(--text-tertiary);
+  font-family: var(--source-font);
+  font-size: var(--type-caption-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+.cm-latex-visual .lx-tex-score:not(.is-block) .lx-tex-score-note { display: inline; padding: 0; }
+.cm-latex-visual .lx-tex-score.is-loading .lx-tex-score-note { min-height: 3em; }
+.cm-latex-visual .lx-tex-score.is-failed .lx-tex-score-note { color: var(--status-danger); }
+.cm-latex-visual .lx-tex-score.is-failed .lx-tex-score-picture { opacity: 0.4; }
+/* While the code is open the sheet says it; the page keeps the last good engraving. */
+.cm-latex-visual .lx-tex-score.is-editing .lx-tex-score-picture + .lx-tex-score-note { display: none; }
+
+.lx-score-editor {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* The sheet sets these on itself: its room as it is placed (all its code, or as much as fits), and in Writing mode the page's own face. */
+  --lx-score-editor-room: 24rem;
+  --lx-score-editor-font: var(--source-font);
+  --lx-score-editor-size: 0.875rem;
+  max-height: var(--lx-score-editor-room);
+  border-radius: var(--radius-panel);
+  background: var(--surface-elevated);
+  box-shadow: var(--elevation-popover);
+  color: var(--text-primary);
+  font-family: var(--lx-score-editor-font);
+  font-size: var(--lx-score-editor-size);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--motion-fast), transform var(--motion-fast);
+}
+.lx-score-editor.is-placed { opacity: 1; transform: none; }
+.lx-score-editor .cm-editor { flex: 1 1 auto; min-height: 0; background: transparent; color: inherit; outline: none; }
+.lx-score-editor .cm-scroller {
+  overflow: auto;
+  padding: var(--space-5) var(--space-6) var(--space-2);
+  font-family: inherit;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+}
+.lx-score-editor .cm-content { min-height: 3.2em; padding: 0; caret-color: var(--control-active); }
+.lx-score-editor.is-inline .cm-content { min-height: 0; }
+.lx-score-editor .cm-line { padding: 0; }
+.lx-score-editor .cm-cursor { border-left: 2px solid var(--control-active); }
+.lx-score-editor .cm-placeholder { color: var(--text-tertiary); }
+.lx-score-editor .cm-selectionBackground,
+.lx-score-editor ::selection { background: var(--control-active-soft); }
+/* The line LilyPond stopped at. */
+.lx-score-editor .cm-line.lx-score-editor-complaint {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-compact);
+  background: var(--status-danger-soft);
+}
+
+.lx-score-editor-foot {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-6) var(--space-4);
+  color: var(--text-tertiary);
+  font-size: 0.8em;
+  line-height: 1.5;
+  user-select: none;
+}
+.lx-score-editor-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 1.5em;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lx-score-editor-status.is-complaint { color: var(--status-danger); }
+.lx-score-editor-status.has-place { cursor: pointer; }
+.lx-score-editor-status.has-place:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.lx-score-editor-hint { flex: none; opacity: 0.7; }

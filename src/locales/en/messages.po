@@ -6526,6 +6526,10 @@ msgstr "English"
 msgid "English variant"
 msgstr "English variant"
 
+#: src/editor/latex/visual/visual-score.ts
+msgid "Engraving…"
+msgstr "Engraving…"
+
 #: src/components/ui/color-picker.tsx
 msgid "Enter 6 hex digits"
 msgstr "Enter 6 hex digits"
@@ -8435,6 +8439,10 @@ msgstr "Install LaTeX to compile"
 msgid "Install LaTeX tools"
 msgstr "Install LaTeX tools"
 
+#: src/editor/latex/visual/visual-score.ts
+msgid "Install LilyPond to see this example engraved."
+msgstr "Install LilyPond to see this example engraved."
+
 #: src/app/use-tex-setup.ts
 #: src/build/tex-dependency-installer.tsx
 msgid "Install missing package"
@@ -9442,6 +9450,26 @@ msgstr "Light PDF pages"
 msgid "Lighten"
 msgstr "Lighten"
 
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "LilyPond code"
+msgstr "LilyPond code"
+
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "LilyPond code of this music example"
+msgstr "LilyPond code of this music example"
+
+#: src/build/build-log-messages.ts
+msgid "LilyPond could not be started to engrave this paper's music examples. Install LilyPond, then build again."
+msgstr "LilyPond could not be started to engrave this paper's music examples. Install LilyPond, then build again."
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "LilyPond could not engrave this."
+msgstr "LilyPond could not engrave this."
+
+#: src/platform/host-errors-project.ts
+msgid "LilyPond took too long to engrave the example."
+msgstr "LilyPond took too long to engrave the example."
+
 #: src/components/ui/color-picker.tsx
 msgid "Lime"
 msgstr "Lime"
@@ -9487,6 +9515,10 @@ msgstr "Line {0}"
 #: src/plugins/plugin-run.tsx
 msgid "line {line}"
 msgstr "line {line}"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Line {line}: {message}"
+msgstr "Line {line}: {message}"
 
 #: src/papers/bib-document.ts
 msgid "Line {line}: a field could not be read."
@@ -10346,6 +10378,10 @@ msgstr "Multiset union"
 #: src/project/project-dialogs.tsx
 msgid "Music article, Chicago style ({name})"
 msgstr "Music article, Chicago style ({name})"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Music example. Click to edit its LilyPond code."
+msgstr "Music example. Click to edit its LilyPond code."
 
 #: src/papers/zotero-browser.tsx
 msgid "My Library"
@@ -17338,6 +17374,10 @@ msgstr "The model {model} is listed twice."
 msgid "The model answered but didn’t call the test tool. The agent may not manage to edit files with it."
 msgstr "The model answered but didn’t call the test tool. The agent may not manage to edit files with it."
 
+#: src/platform/host-errors-project.ts
+msgid "The music example is too long to engrave here."
+msgstr "The music example is too long to engrave here."
+
 #: src/app/native-app-dialog.tsx
 msgid "The native Lattice is installed and opens the next time Lattice starts."
 msgstr "The native Lattice is installed and opens the next time Lattice starts."
@@ -18283,6 +18323,10 @@ msgstr "This paper has no figure made from a drawing to export."
 msgid "This paper has no local reading or downloadable source."
 msgstr "This paper has no local reading or downloadable source."
 
+#: src/build/build-log-messages.ts
+msgid "This paper's music examples are engraved by LilyPond as it builds. Turn on Allow shell escape in the project's settings, then build again."
+msgstr "This paper's music examples are engraved by LilyPond as it builds. Turn on Allow shell escape in the project's settings, then build again."
+
 #: src/platform/host-errors-project.ts
 msgid "This PDF changed on disk."
 msgstr "This PDF changed on disk."
@@ -18761,6 +18805,10 @@ msgstr "Turn on {name}"
 #: src/plugins/plugin-settings.tsx
 msgid "Turn on {name}?"
 msgstr "Turn on {name}?"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
+msgstr "Turn on Allow shell escape in this project's settings to see this example engraved."
 
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."
@@ -19862,6 +19910,10 @@ msgstr "Write a message first."
 #: src/platform/host-errors-overleaf.ts
 msgid "Write a reply first."
 msgstr "Write a reply first."
+
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "Write the music here, in LilyPond"
+msgstr "Write the music here, in LilyPond"
 
 #: src/trellis/trellis-titlebar.tsx
 msgid "Writing"

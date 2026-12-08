@@ -74,18 +74,14 @@ const USTCTHESIS_TEMPLATE: TemplateFiles = venue_template!("ustcthesis":
     "figures/ustc-title-page-heading.pdf",
 );
 
-// An article on music in Chicago style. biblatex-chicago, musicography and
-// the fonts come from TeX Live. The music example is a LilyPond score with the
-// PDF engraved from it and the entry that includes it, as "Use as music
-// example" would write them (figure_converters.rs), so the project builds
-// before LilyPond is installed and the example is already an editable figure.
-const CHICAGO_MUSIC_TEMPLATE: TemplateFiles = venue_template!("chicago-music":
-    "main.tex",
-    "references.bib",
-    "figures/example.ly",
-    "figures/example.pdf",
-    "figures/example.tex",
-);
+// An article on music in Chicago style. biblatex-chicago, musicography,
+// lyluatex and the fonts come from TeX Live. The music example is LilyPond
+// code in the paper itself, engraved by lyluatex as the paper builds
+// (latex/build/music_examples.rs) and drawn in place by the editor
+// (figure_converters/score_snippet.rs). A new project has not allowed shell
+// escape, so its first build says to turn that on rather than engraving.
+const CHICAGO_MUSIC_TEMPLATE: TemplateFiles =
+    venue_template!("chicago-music": "main.tex", "references.bib");
 
 const TUTORIAL_PROJECT_NAME: &str = "Understanding Attention";
 

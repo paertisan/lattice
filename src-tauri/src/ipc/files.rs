@@ -251,6 +251,20 @@ pub async fn open_figure_source(
     .await
 }
 
+/// Engraves a music example written in the paper (lyluatex's `lilypond`), for
+/// the editor to draw. `source` is a whole LilyPond file; files it includes
+/// are found in `folder`, the document's, and in the project's root.
+#[tauri::command]
+pub async fn engrave_score_snippet(
+    state: State<'_, AppState>, window: Window, source: String, folder: String,
+) -> Result<project::ScoreSnippet, String> {
+    let root = current_root(&state, &window)?;
+    run_blocking("Engraving the music example", move || {
+        project::engrave_score_snippet(&root, &source, &folder)
+    })
+    .await
+}
+
 /// Renders a drawing in the project with its program and writes the entry that includes it.
 #[tauri::command]
 pub async fn make_editable_figure(

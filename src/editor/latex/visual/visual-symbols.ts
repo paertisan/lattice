@@ -107,6 +107,8 @@ export const SOURCE_ENVIRONMENTS: ReadonlySet<string> = new Set([
   "verbatim", "verbatim*", "Verbatim", "Verbatim*", "BVerbatim", "LVerbatim", "lstlisting", "minted", "comment",
   "filecontents", "filecontents*", "tikzpicture", "forest", "algorithmic", "tabular", "tabular*", "tabularx",
   "longtable", "array", "tabulary", "longtable*", "tblr", "supertabular", "xtabular", "NiceTabular",
+  // LilyPond code (lyluatex), drawn as its engraving (visual-score.ts).
+  "lilypond",
 ]);
 
 /** Table environments: drawn as a table (in a float, or on their own). */

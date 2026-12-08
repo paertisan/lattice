@@ -128,7 +128,7 @@ export function sentenceAt(text: string, offset: number): Sentence | null {
 /**
  * The words a reader would count in a LaTeX document's body: prose and the
  * text of its headings, captions and footnotes, without comments, math,
- * commands, citation keys or labels. An estimate that follows typing; the
+ * music examples, commands, citation keys or labels. An estimate that follows typing; the
  * manuscript checklist's count is texcount's.
  */
 export function countWords(source: string): number {
@@ -137,6 +137,8 @@ export function countWords(source: string): number {
   const end = text.lastIndexOf("\\end{document}");
   if (end >= 0) text = text.slice(0, end);
   text = text
+    // A music example's code is notes, not words.
+    .replace(/\\begin\s*\{lilypond\}[\s\S]*?\\end\s*\{lilypond\}|\\lilypond\s*(?:\[[^\]]*\])?\{[^{}]*\}/g, " ")
     .replace(/(^|[^\\])%.*$/gm, "$1")
     .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, " ")
     .replace(/\\(?:begin|end)\s*\{[^}]*\}(?:\[[^\]]*\])?/g, " ")

@@ -301,7 +301,7 @@ fn the_chinese_article_keeps_its_chinese_title_and_builds_with_xelatex() {
 }
 
 #[test]
-fn the_chicago_music_article_cites_through_biber_and_starts_with_an_editable_example() {
+fn the_chicago_music_article_cites_through_biber_and_starts_with_an_example_in_the_paper() {
     let parent = Fixture::empty("chicago-music");
     assert_eq!(Venue::parse("chicago"), Ok(Venue::ChicagoMusic));
     let root = create_with_venue(&parent.root, "Feldman & Pattern", Venue::ChicagoMusic).unwrap();
@@ -310,17 +310,19 @@ fn the_chicago_music_article_cites_through_biber_and_starts_with_an_editable_exa
         (manifest.venue.as_str(), manifest.engine.as_str(), manifest.page_budget),
         ("chicago-music", "lualatex", None)
     );
-    // Shell escape stays off: the bundled example needs none to build.
+    // Shell escape stays off until the writer allows it: the example is drawn
+    // in the editor once they do, and the build says what to turn on.
     assert!(!manifest.trusted);
     let main = read(&root, "main.tex");
     for expected in [
         "\\title{Feldman \\& Pattern}",
         "\\usepackage[notes,backend=biber,isbn=false]{biblatex-chicago}",
         "\\addbibresource{references.bib}",
+        "\\usepackage{lyluatex}",
         "\\graphicspath{{figures/}}",
         // The float "Use as music example" looks for (editable-figure.ts).
         "\\DeclareFloatingEnvironment[name=Example,listname={List of Examples},placement=htbp]{example}",
-        "\\input{figures/example}",
+        "\\begin{lilypond}\n\\new PianoStaff <<",
         "\\printbibliography",
     ] {
         assert!(main.contains(expected), "{expected}");
@@ -332,10 +334,6 @@ fn the_chicago_music_article_cites_through_biber_and_starts_with_an_editable_exa
         assert!(main.contains(key), "{key}");
         assert!(bibliography.contains(&format!("{{{key},")), "{key}");
     }
-    // The example is a figure already: a score, its PDF, and the entry naming the score.
-    assert!(read(&root, "figures/example.ly").starts_with("\\version \"2.24.0\"\n"));
-    assert!(fs::read(root.join("figures/example.pdf")).unwrap().starts_with(b"%PDF-"));
-    assert!(
-        read(&root, "figures/example.tex").starts_with("% editable-figure source: example.ly\n")
-    );
+    // The example is in the paper: nothing is engraved ahead of the first build.
+    assert!(!root.join("figures/example.pdf").exists());
 }

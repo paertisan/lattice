@@ -21,6 +21,14 @@ export function imageSource(loaded: string | LoadedImage | null): string | null 
   return typeof loaded === "string" ? loaded : loaded?.url ?? null;
 }
 
+/** A music example as LilyPond engraved it for the editor (`engrave_score_snippet`): an SVG, or why there is none. */
+export type ScoreEngraving =
+  | { status: "engraved"; svg: string }
+  | { status: "failed"; message: string; line: number | null; column: number | null }
+  /** The project does not allow shell escape, so LilyPond was not run. */
+  | { status: "untrusted" }
+  | { status: "missing" };
+
 /** What Visual mode reads from the editor's host when it draws, never while it is built. */
 export type LatexVisualHost = {
   /** The project data the LaTeX editor reads: macros, the last build, citations, paths. */
@@ -35,6 +43,8 @@ export type LatexVisualHost = {
   selectionToolbar?: boolean;
   /** Open the drawing an editable figure's entry file was made from (docs/editable-figures.md). */
   openDrawing?: (entryPath: string) => void;
+  /** Engrave a music example written in the paper: `source` is a whole LilyPond file (visual/score-source.ts). */
+  engraveScore?: (source: string) => Promise<ScoreEngraving>;
 };
 
 /**

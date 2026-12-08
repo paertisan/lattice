@@ -107,8 +107,9 @@ pub use editable_figure::{
 };
 pub use entries::{create_entry, create_open_slide_deck, delete_entry, move_entry, rename_entry};
 pub use figure_converters::{
-    clipboard_file_path, import_drawing_file, import_drawing_path, install_figure_refresh,
-    make_editable_figure, prepare_figure_refresh, FigureRefresh, RefreshPlan,
+    clipboard_file_path, engrave_score_snippet, import_drawing_file, import_drawing_path,
+    install_figure_refresh, make_editable_figure, prepare_figure_refresh, FigureRefresh,
+    RefreshPlan, ScoreSnippet,
 };
 pub(crate) use history::retain_open_history;
 pub use history::{

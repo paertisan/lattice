@@ -53,6 +53,8 @@ export type Construct = Span & (
   | { kind: "marker"; marker: "appendix" | "references" }
   /** A group spanning lines that `\centering` centers: `{\centering … \par}`. */
   | { kind: "centered" }
+  /** A lyluatex music example: `body` is its LilyPond code, `inline` the `\lilypond{…}` command in a line of text. */
+  | { kind: "score"; body: Span; options: string; inline: boolean }
 );
 
 /** A construct before it is placed: what `Scanner.push` takes. */
@@ -277,6 +279,7 @@ class Scanner {
     if (IMPORT_COMMANDS.has(name)) return this.importFile(at, end, name);
     if (COMPOUND_COMMANDS.has(name)) return this.compound(at, end, name);
     if (name === "includegraphics") return this.image(at, end);
+    if (name === "lilypond") return this.score(at, end, null);
     if (name === "caption") return this.caption(at, end);
     if (name === "href") return this.href(at, end);
     if (name === "maketitle") {
@@ -505,6 +508,17 @@ class Scanner {
     return group.end;
   }
 
+  /** A music example's code, after its `[options]`: an environment's up to its `\end`, or the command's `{…}`. */
+  private score(at: number, from: number, close: { close: number; end: number } | null): number {
+    const options = this.options(from, 1);
+    const group = close ? null : this.group(this.spaces(options.end));
+    if (!close && !group) return from;
+    const end = close ? close.end : group!.end;
+    const body = close ? this.span(options.end, close.close) : this.span(end - 1 - group!.inner.length, end - 1);
+    this.push(at, end, { kind: "score", body, options: options.values[0] ?? "", inline: !close });
+    return end;
+  }
+
   private item(at: number, end: number): number {
     const list = [...this.environments].reverse().find((frame) => LIST_ENVIRONMENTS.has(frame.name));
     if (!list || isLetter(this.text.charCodeAt(end))) return end;
@@ -536,6 +550,7 @@ class Scanner {
       // A table may hold tables (`\begin{tabular}{@{}c@{}}a\\b\end{tabular}` in a cell); verbatim text holds none.
       const close = TABLE_ENVIRONMENTS.has(name) ? environmentClose(text, name, group.end) : verbatimClose(text, name, group.end);
       if (!close) return text.length;
+      if (name === "lilypond") return this.score(at, group.end, close);
       // A table outside a float draws as a table; in one, the float draws it.
       if (TABLE_ENVIRONMENTS.has(name) && !this.environments.some((frame) => this.floats.has(frame.name))) {
         this.push(at, close.end, { kind: "block", name });

@@ -27,7 +27,7 @@ const MAX_STDERR_BYTES: u64 = 64 * 1024;
 
 /// One conversion at a time: a pull that changes many drawings queues them
 /// instead of starting a program for each at once.
-static CONVERTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+pub(super) static CONVERTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) enum Tool {
@@ -106,7 +106,7 @@ fn install_locations(tool: Tool) -> &'static [&'static str] {
     }
 }
 
-fn find_tool(tool: Tool) -> Result<PathBuf, String> {
+pub(super) fn find_tool(tool: Tool) -> Result<PathBuf, String> {
     install_locations(tool)
         .iter()
         .map(PathBuf::from)
@@ -185,19 +185,15 @@ pub(super) fn failure_tail(tool: Tool, source: &Path, detail: &str) -> String {
     detail.lines().rev().take(4).collect::<Vec<_>>().join(" ")
 }
 
-/// Renders `source` to `pdf` (in a scratch folder) with the installed program.
-pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Result<(), String> {
-    // Absolute, so neither can be read as an option (`safe_path` and the scratch folder give these).
-    debug_assert!(source.is_absolute() && pdf.is_absolute());
-    let program = find_tool(tool)?;
-    let _turn = CONVERTING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-    let scratch = pdf.parent().unwrap_or(pdf);
-    if tool == Tool::LilyPond {
-        std::fs::write(scratch.join(LILYPOND_SETTINGS_NAME), LILYPOND_SETTINGS).map_err(err)?;
-    }
+/// Runs `program` in `scratch` until it ends or `timeout` passes (`slow` is
+/// then the error), and gives whether it succeeded with what it wrote to
+/// stderr. The caller holds `CONVERTING`.
+pub(super) fn run_program(
+    program: &Path, args: Vec<OsString>, scratch: &Path, timeout: Duration, slow: &str,
+) -> Result<(bool, String), String> {
     let mut command = Command::new(program);
     host_environment(&mut command)
-        .args(convert_args(tool, source, pdf, page))
+        .args(args)
         // Anything the program writes beside its output stays in the scratch folder.
         .current_dir(scratch)
         .stdin(Stdio::null())
@@ -221,10 +217,10 @@ pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Resu
     let status = loop {
         match child.try_wait() {
             Ok(Some(status)) => break Ok(status),
-            Ok(None) if started.elapsed() <= CONVERT_TIMEOUT => {
-                std::thread::sleep(Duration::from_millis(100))
+            Ok(None) if started.elapsed() <= timeout => {
+                std::thread::sleep(Duration::from_millis(40))
             }
-            Ok(None) => break Err(format!("{} took too long to convert the figure.", tool.name())),
+            Ok(None) => break Err(slow.to_string()),
             Err(error) => break Err(err(error)),
         }
     };
@@ -233,14 +229,34 @@ pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Resu
     let _ = child.kill();
     let _ = child.wait();
     let detail = reader.join().unwrap_or_default();
-    let status = status?;
-    if tool == Tool::LilyPond && status.success() {
+    Ok((status?.success(), detail))
+}
+
+/// Renders `source` to `pdf` (in a scratch folder) with the installed program.
+pub(super) fn run_tool(tool: Tool, source: &Path, pdf: &Path, page: u32) -> Result<(), String> {
+    // Absolute, so neither can be read as an option (`safe_path` and the scratch folder give these).
+    debug_assert!(source.is_absolute() && pdf.is_absolute());
+    let program = find_tool(tool)?;
+    let _turn = CONVERTING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let scratch = pdf.parent().unwrap_or(pdf);
+    if tool == Tool::LilyPond {
+        std::fs::write(scratch.join(LILYPOND_SETTINGS_NAME), LILYPOND_SETTINGS).map_err(err)?;
+    }
+    let slow = format!("{} took too long to convert the figure.", tool.name());
+    let (succeeded, detail) = run_program(
+        &program,
+        convert_args(tool, source, pdf, page),
+        scratch,
+        CONVERT_TIMEOUT,
+        &slow,
+    )?;
+    if tool == Tool::LilyPond && succeeded {
         // The cropped copy is the figure. A file already at `pdf` would be
         // someone else's, and the scratch folder is new, so there is none.
         let cropped = scratch.join(format!("{LILYPOND_OUTPUT}.cropped.pdf"));
         let _ = std::fs::rename(cropped, pdf);
     }
-    if status.success() && pdf.is_file() {
+    if succeeded && pdf.is_file() {
         return Ok(());
     }
     let tail = failure_tail(tool, source, &detail);

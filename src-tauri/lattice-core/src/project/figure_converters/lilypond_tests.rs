@@ -104,26 +104,6 @@ fn a_failed_score_reports_its_errors_by_line() {
     );
 }
 
-#[test]
-fn the_bundled_music_example_is_the_figure_lattice_would_make_of_its_score() {
-    // The Chicago music template ships its example engraved (project/create.rs).
-    // Its entry is what `convert` writes for that PDF, so the first save of the
-    // score replaces the example's own files rather than making a second figure.
-    let pdf = include_bytes!("../../../../templates/chicago-music/figures/example.pdf");
-    let entry = include_str!("../../../../templates/chicago-music/figures/example.tex");
-    let natural = pdf_size(pdf);
-    assert!(natural.is_some(), "the cropped page's size is read from the PDF");
-    assert_eq!(entry, entry_text(Tool::LilyPond, "example.ly", "figures", "example", "", natural));
-
-    let fixture = Fixture::project("lilypond-bundled-example");
-    fixture.write("figures/example.ly", "{ c' }");
-    fixture.write("figures/example.tex", entry);
-    fs::write(fixture.path("figures/example.pdf"), pdf).unwrap();
-    let figure = figure_of(&fixture.root, "figures/example.ly").unwrap();
-    assert!(figure.ours);
-    assert_eq!(figure.stem, "example");
-}
-
 /// The whole way through the installed program, which the other tests stand in for.
 #[test]
 #[ignore = "requires LilyPond at one of its install locations"]

@@ -19,7 +19,7 @@ The choice applies to every `.tex` file and is remembered; it is also in the ⋯
 - **Sentence focus**: the sentence you are in keeps its ink and the rest of the page goes quiet.
 - **Typewriter scrolling**: the line you are writing stays in the middle of the window.
 - **Notes are numbers.** A `\footnote`, and in a document whose citations print as footnotes (biblatex-chicago's notes style, `autocite=footnote`) an `\autocite` or `\footcite`, draws as its raised number, counted as LaTeX will count it. Rest the pointer on one for the source it cites; move the caret into it to edit its source (`\autocite[311]{kerman1980}`).
-- **Music examples and figures** sit in the text where they will print, without a box. Its **Edit drawing** button opens what it was made from; a [music example](#writing-about-music) opens in Frescobaldi when it is installed.
+- **Music examples and figures** sit in the text where they will print, without a box. A [music example](#writing-about-music) written in the paper is as quiet as the text around it until you look at it; click it for its code. A figure's **Edit drawing** button opens what it was made from.
 - A word count under the page follows the document as you type, or counts the selection.
 
 `⌘⇧Y` or `Esc` leaves, and Source or Visual comes back as you had it. Outside writing mode nothing changes.
@@ -43,7 +43,28 @@ Lattice saves as you type. The status bar shows the line and column, whether the
 
 **New project** has a **Music article, Chicago style** template: a 12 pt article that cites in Chicago's notes and bibliography through `biblatex-chicago`, numbers its music examples as **Example 1**, **Example 2** apart from the figures, and sets accidentals and meters in running text (`B\fl{}`, `\musMeter{3}{4}`). `\autocite[31]{key}` puts the citation in a footnote, in full the first time and shortened after; for author-date, change `notes` to `authordate` in the preamble. It builds with LuaLaTeX and biber.
 
-A music example is a [LilyPond](https://lilypond.org) score kept in the project as a `.ly` file:
+A music example is [LilyPond](https://lilypond.org) code written in the paper, in a `lilypond` environment that `lyluatex` engraves as the paper builds:
+
+```latex
+\begin{example}
+\centering
+\begin{lilypond}
+\relative c'' { \time 3/4 r4 bes2~ | bes4 a2 | g2. }
+\end{lilypond}
+\caption{The opening phrase.}
+\label{ex:opening}
+\end{example}
+```
+
+In Visual and Writing mode the example is the music itself, drawn where it will print, at the staff size and line width the PDF will have. A few notes sit in a line of text the same way: `\lilypond{c'4 e' g'}`.
+
+- **Click an example**, or press `⌘↩` with the caret beside it, and its code opens on a sheet under it. Typing there is typing in the paper: the music is engraved again as you pause, and `⌘Z` undoes it with the rest of your writing. `Esc` or `⌘↩` puts the sheet away and the caret is where you left it.
+- **When LilyPond cannot engrave the code**, the last good music stays, dimmed, and the sheet's one line says what is wrong and on which line. Click it to go there.
+- **What the examples share** (a house style, your own commands) goes in a file such as `figures/common.ily` that each example starts with: `\include "figures/common.ily"`. Options go on the environment or on the package, as in `\begin{lilypond}[staffsize=16]` or `\usepackage[staffsize=18]{lyluatex}`; see `texdoc lyluatex`.
+
+LilyPond runs your code to engrave it, in the editor and in the build, so both wait for **Allow shell escape** in the project's settings; until it is on, the example says so in place and the build stops with a notice. LilyPond must be installed (`brew install lilypond`), and the project must build with LuaLaTeX. Read an example someone else wrote before you turn the setting on.
+
+A music example can also be a score kept in the project as a `.ly` file, which suits one you engrave elsewhere or use in more than one paper:
 
 1. Make a new file such as `figures/opening.ly`. It starts as a bar to write over, and opens in the editor with LilyPond highlighting.
 2. Right-click it in the Project panel and choose **Use as music example**. Lattice engraves the score, cropped to the music, and puts it at the cursor in the LaTeX file you were last in, as an example with its caption and label to fill in.

@@ -32,7 +32,8 @@ pub(crate) fn is_atomic_write_temporary(name: &str) -> bool {
 
 /// Whether `relative` (forward slashes) is in a folder a package fills while
 /// compiling, through a program it runs with shell escape: minted's
-/// `_minted` / `_minted-<jobname>`, the svg package's `svg-inkscape`. TeX's
+/// `_minted` / `_minted-<jobname>`, the svg package's `svg-inkscape`,
+/// lyluatex's `tmp-ly` (the music examples LilyPond engraved). TeX's
 /// output directory never reaches it, so it lands beside the sources; the
 /// tree hides it, Overleaf sync leaves it out and a project's `.gitignore`
 /// names it (`build_artifact_ignore_lines`). Exact names only: a
@@ -41,6 +42,7 @@ pub(crate) fn is_atomic_write_temporary(name: &str) -> bool {
 pub(crate) fn in_package_cache_folder(relative: &str) -> bool {
     relative.split('/').any(|name| {
         name == "svg-inkscape"
+            || name == "tmp-ly"
             || name
                 .strip_prefix("_minted")
                 .is_some_and(|rest| rest.is_empty() || (rest.len() > 1 && rest.starts_with('-')))
@@ -274,6 +276,8 @@ mod tests {
             ("_minted-main/default.pygstyle", true),
             ("chapters/_minted-intro/0A1B2C.pygtex", true),
             ("figures/svg-inkscape/plot_svg-tex.pdf", true),
+            ("tmp-ly/20a845d78e682cc1796974b9b32227d2-1.pdf", true),
+            ("tmp-ly-notes/readme.md", false),
             ("_minted_snippets/hello.py", false),
             ("_minted_listing.tex", false),
             ("_minted-/stray.tex", false),

@@ -35,6 +35,7 @@ import { scanConstructs, type Construct, type ScanFrame, type Span } from "./vis
 import { DISPLAY_MATH_ENVIRONMENTS, LIST_ENVIRONMENTS, SOURCE_ENVIRONMENTS, TABLE_ENVIRONMENTS } from "./visual-symbols";
 import { floatEnvironments } from "./visual-notes";
 import { visualWriting } from "./visual-writing";
+import { visualScoreEditor } from "./visual-score-editor";
 import "./latex-visual.css";
 
 /** The lines Visual mode draws, around the viewport. */
@@ -332,6 +333,8 @@ export function latexVisual(host: LatexVisualHost): Extension {
     host.selectionToolbar ? visualSelectionToolbar(coveredByDrawn) : [],
     // Writing mode's sentence focus, typewriter scrolling and word count; idle outside it.
     visualWriting(),
+    // A music example's code opens in a sheet under its engraving.
+    visualScoreEditor(host, (state) => state.field(field, false)?.constructs),
   ];
 }
 

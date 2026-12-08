@@ -73,6 +73,10 @@ export function compileDiagnosticText(diagnostic: CodedMessage): string {
       if (!place) return i18n._(msg`TeX stopped making progress, so the build was stopped after ${seconds} s. Look for an unfinished command.`);
       return i18n._(msg`TeX stopped making progress, so the build was stopped after ${seconds} s. Look for an unfinished command just before ${place}.`);
     }
+    case "music-examples-untrusted":
+      return i18n._(msg`This paper's music examples are engraved by LilyPond as it builds. Turn on Allow shell escape in the project's settings, then build again.`);
+    case "music-examples-no-lilypond":
+      return i18n._(msg`LilyPond could not be started to engrave this paper's music examples. Install LilyPond, then build again.`);
     case "lineno-outdated":
       return i18n._(msg`Line numbers may be drawn over the text: your TeX has lineno 5.7, which has a known bug. Update TeX packages to fix it.`);
     case "arydshln-after-colortbl": {

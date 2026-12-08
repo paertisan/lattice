@@ -106,6 +106,8 @@ export function sourceSessionExtensions(config: SourceSessionConfig, live: Sourc
         open: (target) => navigation().onGotoDefinition(target),
         readFile: (filePath) => invoke<string>("read_project_file", { path: filePath, projectRoot: live.props().preferences.projectRoot }),
         openDrawing: (entryPath) => void openDrawingOf(entryPath),
+        // Files a music example includes are looked for from the folder the paper is typeset in, as lyluatex does.
+        engraveScore: (source) => invoke("engrave_score_snippet", { source, folder: (data.current.rootDocumentPath ?? path).replace(/[^/]*$/, "") }),
       }) : [],
       trackFigureEditor,
       editableFigurePaste(

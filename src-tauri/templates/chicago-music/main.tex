@@ -23,11 +23,14 @@
 \usepackage[notes,backend=biber,isbn=false]{biblatex-chicago}
 \addbibresource{references.bib}
 
-% Music examples. Each is a LilyPond score in figures/, engraved to a PDF
-% beside it. To add one, make a new file such as figures/opening.ly, then
-% choose "Use as music example" on it in the project tree: it lands here as
-% an example float, and is engraved again each time the score is saved.
-\usepackage{graphicx}
+% Music examples. Each is LilyPond code in a lilypond environment, written
+% here in the paper and engraved by lyluatex as it builds. Lattice draws the
+% music in place while you write: click an example, or press Cmd-Return
+% beside it, to edit its code. A few notes sit in a line of text the same
+% way, as \lilypond{c'4 e' g'}. Building needs LilyPond installed and
+% "Allow shell escape" turned on in the project's settings.
+\usepackage{lyluatex}
+% Pictures and scanned examples go in figures/.
 \graphicspath{{figures/}}
 \usepackage{newfloat}
 \usepackage{caption}
@@ -67,10 +70,21 @@ Example~\ref{ex:example} is in \musMeter{3}{4}, and its upper voice falls
 from B\fl{} to G. An edition is cited like any other source.\autocite{schoenberg1913}
 
 \begin{example}
-  \centering
-  \input{figures/example}
-  \caption{A music example, engraved from \texttt{figures/example.ly}.}
-  \label{ex:example}
+\centering
+\begin{lilypond}
+\new PianoStaff <<
+  \new Staff \relative c'' {
+    \time 3/4
+    r4 bes2\pp~ | bes4 a2 | g2.\fermata \bar "|."
+  }
+  \new Staff \relative c {
+    \clef bass
+    <ees bes'>2.~ | q2 r4 | <c g'>2.\fermata
+  }
+>>
+\end{lilypond}
+\caption{A music example, written in the paper as LilyPond code.}
+\label{ex:example}
 \end{example}
 
 A quotation of more than a few lines is set off from the text:

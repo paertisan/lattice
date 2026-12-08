@@ -385,6 +385,7 @@ pub fn run() {
             ipc::files::import_clipboard_image,
             ipc::files::import_editable_figure,
             ipc::files::open_figure_source,
+            ipc::files::engrave_score_snippet,
             ipc::files::make_editable_figure,
             ipc::files::refresh_figure_source,
             ipc::files::paste_drawing_file,

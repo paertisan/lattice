@@ -17,8 +17,8 @@ const GENERATED_FILE = new RegExp(`\\.(?:${[
  */
 const GENERATED_FOR_DOCUMENT = /^(?:\.(?:pdf|bbl|idx|ind|ist|gl[os]|ac[nr]|alg|loa|thm|nlo|nls|tdo|pytxcode)|-blx\.bib)$/i;
 
-/** Folders a package fills while compiling (minted's cache, the svg package's conversions). */
-const GENERATED_FOLDER = /^(?:_minted[^/]*|svg-inkscape)(?:\/|$)/;
+/** Folders a package fills while compiling (minted's cache, the svg package's conversions, lyluatex's engraved music). */
+const GENERATED_FOLDER = /^(?:_minted[^/]*|svg-inkscape|tmp-ly)(?:\/|$)/;
 
 /**
  * The temporary `ProjectFs::atomic_write` writes beside a file and renames over it;

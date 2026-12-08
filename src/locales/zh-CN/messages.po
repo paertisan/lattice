@@ -6526,6 +6526,10 @@ msgstr "英文"
 msgid "English variant"
 msgstr "英语变体"
 
+#: src/editor/latex/visual/visual-score.ts
+msgid "Engraving…"
+msgstr "正在制谱…"
+
 #: src/components/ui/color-picker.tsx
 msgid "Enter 6 hex digits"
 msgstr "请输入 6 位十六进制"
@@ -8435,6 +8439,10 @@ msgstr "安装 LaTeX 才能编译"
 msgid "Install LaTeX tools"
 msgstr "安装 LaTeX"
 
+#: src/editor/latex/visual/visual-score.ts
+msgid "Install LilyPond to see this example engraved."
+msgstr "安装 LilyPond 后即可在此看到这个谱例。"
+
 #: src/app/use-tex-setup.ts
 #: src/build/tex-dependency-installer.tsx
 msgid "Install missing package"
@@ -9442,6 +9450,26 @@ msgstr "PDF 浅色页面"
 msgid "Lighten"
 msgstr "调浅"
 
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "LilyPond code"
+msgstr "LilyPond 代码"
+
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "LilyPond code of this music example"
+msgstr "这个谱例的 LilyPond 代码"
+
+#: src/build/build-log-messages.ts
+msgid "LilyPond could not be started to engrave this paper's music examples. Install LilyPond, then build again."
+msgstr "无法启动 LilyPond 来为这篇论文的谱例制谱。请安装 LilyPond，然后重新构建。"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "LilyPond could not engrave this."
+msgstr "LilyPond 无法为这段代码制谱。"
+
+#: src/platform/host-errors-project.ts
+msgid "LilyPond took too long to engrave the example."
+msgstr "LilyPond 制谱耗时过长，未能完成这个谱例。"
+
 #: src/components/ui/color-picker.tsx
 msgid "Lime"
 msgstr "黄绿色"
@@ -9487,6 +9515,10 @@ msgstr "第 {0} 行"
 #: src/plugins/plugin-run.tsx
 msgid "line {line}"
 msgstr "第 {line} 行"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Line {line}: {message}"
+msgstr "第 {line} 行：{message}"
 
 #: src/papers/bib-document.ts
 msgid "Line {line}: a field could not be read."
@@ -10346,6 +10378,10 @@ msgstr "多重集并"
 #: src/project/project-dialogs.tsx
 msgid "Music article, Chicago style ({name})"
 msgstr "音乐论文，芝加哥格式（{name}）"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Music example. Click to edit its LilyPond code."
+msgstr "谱例。点击以编辑它的 LilyPond 代码。"
 
 #: src/papers/zotero-browser.tsx
 msgid "My Library"
@@ -17338,6 +17374,10 @@ msgstr "模型 {model} 重复了。"
 msgid "The model answered but didn’t call the test tool. The agent may not manage to edit files with it."
 msgstr "模型回复了，但没有调用测试工具。AI 助手可能无法用它修改文件。"
 
+#: src/platform/host-errors-project.ts
+msgid "The music example is too long to engrave here."
+msgstr "这个谱例太长，无法在这里制谱。"
+
 #: src/app/native-app-dialog.tsx
 msgid "The native Lattice is installed and opens the next time Lattice starts."
 msgstr "原生 Lattice 已安装，下次启动 Lattice 时打开。"
@@ -18283,6 +18323,10 @@ msgstr "这篇论文没有可导出的由绘图生成的图。"
 msgid "This paper has no local reading or downloadable source."
 msgstr "这篇论文没有全文可看"
 
+#: src/build/build-log-messages.ts
+msgid "This paper's music examples are engraved by LilyPond as it builds. Turn on Allow shell escape in the project's settings, then build again."
+msgstr "这篇论文的谱例在构建时由 LilyPond 制谱。请在项目设置中打开“允许 shell escape”，然后重新构建。"
+
 #: src/platform/host-errors-project.ts
 msgid "This PDF changed on disk."
 msgstr "这个 PDF 已在磁盘上被修改"
@@ -18761,6 +18805,10 @@ msgstr "启用 {name}"
 #: src/plugins/plugin-settings.tsx
 msgid "Turn on {name}?"
 msgstr "启用 {name}？"
+
+#: src/editor/latex/visual/visual-score.ts
+msgid "Turn on Allow shell escape in this project's settings to see this example engraved."
+msgstr "在此项目的设置中打开“允许 shell escape”，即可在此看到这个谱例。"
 
 #: src/build/compile-explain.ts
 msgid "Two places set {command}, so references to it may point at the wrong one. Rename one of them."
@@ -19862,6 +19910,10 @@ msgstr "请先输入消息"
 #: src/platform/host-errors-overleaf.ts
 msgid "Write a reply first."
 msgstr "请先输入回复"
+
+#: src/editor/latex/visual/visual-score-editor.ts
+msgid "Write the music here, in LilyPond"
+msgstr "在这里用 LilyPond 写下音乐"
 
 #: src/trellis/trellis-titlebar.tsx
 msgid "Writing"
