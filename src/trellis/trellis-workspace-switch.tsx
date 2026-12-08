@@ -22,6 +22,7 @@ import {
 import { SlidingTabPill } from "../components/ui/motion";
 import { useCompositionGuard } from "../hooks/use-composition-guard";
 import { deleteWorkspace } from "./delete-workspace";
+import { switchLayout } from "./layout-transition";
 import { useCurrentWorkspace, useTrellisUi, useWorkspaces, type TrellisController } from "./trellis-controller";
 import { spaceMixedScript } from "./trellis-titles";
 import { WORKSPACE_NAME_MAX, workspaceShortcut, type WorkspaceSummary } from "./trellis-workspaces";
@@ -162,7 +163,7 @@ export function LayoutSwitch({ controller, compact }: { controller: TrellisContr
     if (next === undefined) return;
     event.preventDefault();
     items[next].focus();
-    if (items[next].hasAttribute("data-workspace-menu")) controller.switchWorkspace(currentEntry.id);
+    if (items[next].hasAttribute("data-workspace-menu")) switchLayout(() => controller.switchWorkspace(currentEntry.id));
     else items[next].click();
   };
 
@@ -226,7 +227,7 @@ export function LayoutSwitch({ controller, compact }: { controller: TrellisContr
         className={`sliding-tab ui-segmented-tab trellis-preset trellis-workspace-tab${selected ? " active" : ""}`}
         onPointerDown={(event) => onPointerDown(event, entry.id)}
         onClick={() => {
-          if (!draggedRef.current) controller.switchWorkspace(entry.id);
+          if (!draggedRef.current) switchLayout(() => controller.switchWorkspace(entry.id));
         }}
         onDoubleClick={() => rename(entry.id)}
       >
@@ -285,7 +286,7 @@ export function LayoutSwitch({ controller, compact }: { controller: TrellisContr
       {/* Unfolding unmounts it, open or not: focus in it goes to the current workspace's tab. */}
       <DropdownMenuContent align="start" sideOffset={6} className="min-w-[12rem]" data-workspace-origin="" {...menuFocus}>
         {workspaces.map((entry, index) => (
-          <DropdownMenuItem key={entry.id} role="menuitemradio" aria-checked={entry.id === current} onSelect={() => controller.switchWorkspace(entry.id)}>
+          <DropdownMenuItem key={entry.id} role="menuitemradio" aria-checked={entry.id === current} onSelect={() => switchLayout(() => controller.switchWorkspace(entry.id))}>
             <span className="trellis-menu-check">{entry.id === current && <Check size={14} />}</span>
             <span className="flex-1 truncate">{entry.name}</span>
             {workspaceShortcut(index) && <span className="trellis-menu-shortcut">{workspaceShortcut(index)}</span>}
@@ -357,7 +358,7 @@ function WorkspaceActions({ controller, entry, dirty, workspaces, onRename, onDu
       {dirty && (
         <>
           <DropdownMenuItem onSelect={() => controller.saveWorkspace()}><Save size={14} />{t`Save to workspace`}</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => controller.revertWorkspace()}><Undo2 size={14} />{t`Revert to saved`}</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => switchLayout(() => controller.revertWorkspace())}><Undo2 size={14} />{t`Revert to saved`}</DropdownMenuItem>
           <DropdownMenuSeparator />
         </>
       )}

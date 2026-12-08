@@ -25,6 +25,8 @@ mod macos_window;
 #[cfg(not(target_os = "macos"))]
 #[path = "macos_window_stub.rs"]
 mod macos_window;
+#[cfg(target_os = "macos")]
+mod macos_window_backing;
 mod native_app;
 mod native_locale;
 mod open_slide_presenter;

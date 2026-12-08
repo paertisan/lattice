@@ -263,7 +263,14 @@ export async function createAppSizeReport(workspace = process.cwd()) {
 // ones that load at startup (the command table, the Panels menu, the default
 // layout, the title bar's tools), so the table and each list's question of it
 // load with them (1,475,823 -> 1,477,050 bytes locally).
-const EAGER_JS_BUDGET_BYTES = Math.floor(1.4 * 1024 * 1024) + 9_257;
+// Raised by 400 bytes on 2026-12-07 for layout switches that dissolve: the
+// commands that start one (focus mode, a preset, a workspace) sit in the
+// command table, the titlebar and focus mode's bar, which load at startup,
+// and each now goes through `switchLayout` (trellis/layout-transition.ts);
+// the view transition itself loads with the workspace
+// (1,475,823 -> 1,476,100 bytes locally).
+// Together the two raise the budget by 1,700 bytes.
+const EAGER_JS_BUDGET_BYTES = Math.floor(1.4 * 1024 * 1024) + 9_657;
 // A perf-lab build (VITE_PERF_LAB=1, scripts/perf-lab.mjs) compiles in the
 // lab's hooks (~0.3 KB eager on 2026-11-04). They never ship, so they must not
 // spend the release budget: a release at its limit would fail every lab build.

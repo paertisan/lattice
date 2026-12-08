@@ -20,6 +20,7 @@ import { CITE_KEY, GOTO_LINE_KEY, PALETTE_KEY, SAVE_KEY } from "./command-keys";
 import { pdfDarkPagesSetting, togglePdfDarkPages } from "../pdf/pdf-dark-pages";
 import type { TrellisController } from "../trellis/trellis-controller";
 import { closeDocumentTab } from "../trellis/close-document-tab";
+import { switchLayout } from "../trellis/layout-transition";
 import { closeFocusedTerminal } from "../terminal/close-focused-terminal";
 import { setVimExRunner } from "../canvas/vim-ex-commands";
 import { FOCUS_MODE_KEY, FRAME_TOGGLE_KEY } from "../trellis/trellis-keymap";
@@ -243,7 +244,7 @@ export function useCommandTable({
     ...workspaceSwitchCommands(i18n, trellis, inProject),
     {
       id: "focus-mode", when: inProject, label: focusMode ? t`Leave focus mode` : t`Focus mode`,
-      group: "layout", ...FOCUS_MODE_KEY, run: () => trellis.setFocus(!focusMode),
+      group: "layout", ...FOCUS_MODE_KEY, run: () => switchLayout(() => trellis.setFocus(!focusMode)),
     },
     // Writing mode (editor/latex/latex-writing-mode.ts): focus mode with a .tex page set for prose. The switch loads when first thrown.
     {
@@ -251,14 +252,14 @@ export function useCommandTable({
       run: () => toggleWritingMode(trellis),
     },
     ...(focusMode ? [{
-      id: "focus-pdf", label: focusPdf ? t`Hide the PDF` : t`Show the PDF beside the editor`, group: "layout" as const, run: () => trellis.setFocusPdf(!focusPdf),
+      id: "focus-pdf", label: focusPdf ? t`Hide the PDF` : t`Show the PDF beside the editor`, group: "layout" as const, run: () => switchLayout(() => trellis.setFocusPdf(!focusPdf)),
     }] : []),
     ...workspaceEditCommands(i18n, trellis, inProject, workspaceDirty),
     // Layout presets (also in the Panels menu); the one in use is not offered again.
     ...(["writing", "reading", "bibliography"] as const).filter((preset) => trellisUi.preset !== preset).map((preset): AppCommand => ({
       id: `preset-${preset}`, when: inProject, group: "layout",
       label: preset === "writing" ? t`Switch to the Writing layout` : preset === "reading" ? t`Switch to the Reading layout` : t`Switch to the Bibliography layout`,
-      run: () => trellis.setPreset(preset),
+      run: () => switchLayout(() => trellis.setPreset(preset)),
     })),
     // A panel with a toggle key (app/panel-toggles.ts) toggles, as its Panels menu entry does; the rest are shown.
     ...SINGLETON_PANELS.map((kind): AppCommand => {

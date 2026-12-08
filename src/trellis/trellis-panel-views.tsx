@@ -5,7 +5,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { useView } from "@danfessler/trellis-react";
+import { useCloseGuard, useView } from "@danfessler/trellis-react";
 import { FolderTree, Moon, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ResearchArt } from "@/components/ui/research-art";
@@ -14,6 +14,7 @@ import type { TrellisController, TrellisSingleton, TrellisToolKind } from "./tre
 import { PANEL_TITLES, spaceMixedScript } from "./trellis-titles";
 import { PANEL_ICONS } from "./trellis-icons";
 import type { RootPdfParams } from "./compiled-pdf-tabs";
+import { viewTransition } from "../lib/view-transition";
 
 /**
  * Adopt a host element App portals into; it never leaves this slot while
@@ -34,8 +35,46 @@ export function HostSlot({ host, className, inline = false }: { host: HTMLElemen
   return <div ref={ref} className={cn(inline ? "trellis-slot-inline" : "trellis-slot", className)} />;
 }
 
+/**
+ * A side panel or the PDF the writer closes leaves on the slow tier's exit
+ * instead of vanishing (trellis.css, motion). Trellis asks a view's close
+ * guards before it closes it and waits for their answer, so the guard answers
+ * from inside a view transition: the pictures of the panel's frame and of the
+ * view in it are taken first, each under its own name
+ * (styles/view-transitions.css), and fade where they stood, while the page
+ * under them is already the new one, live, its panels gliding into the room
+ * as Trellis moves them. Only the panel is a picture: a dissolve of the whole
+ * window would show the neighbours' text twice as it re-wraps. Without the
+ * API or with motion reduced the answer is immediate. A close that skips the
+ * guards (a tool closing with its drawer) or replaces the layout is not
+ * asked, and goes as it did.
+ */
+function useLeaveOnClose() {
+  const view = useView();
+  useCloseGuard(() => new Promise<boolean>((resolve) => {
+    // Trellis lays a view's surface over its panel's frame, beside it in the page, so the two are named apart.
+    const part = (selector: string) => document.querySelector<HTMLElement>(`[data-trellis-part="${selector}"]`);
+    const panelId = view.workspace.view(view.id)?.panelId;
+    const leaving = [
+      // eslint-disable-next-line lingui/no-unlocalized-strings -- a view-transition-name
+      [panelId ? part(`panel"][data-panel="${CSS.escape(panelId)}`) : null, "trellis-leaving"],
+      // eslint-disable-next-line lingui/no-unlocalized-strings -- a view-transition-name
+      [part(`surface"][data-view="${CSS.escape(view.id)}`), "trellis-leaving-view"],
+    ] as const;
+    for (const [element, name] of leaving) if (element) element.style.viewTransitionName = name;
+    void viewTransition(() => {
+      // A panel that stays (another of its tabs takes over) is in the new page under no name, so only its old picture leaves.
+      for (const [element] of leaving) if (element) element.style.viewTransitionName = "";
+      resolve(true);
+      // Trellis removes the panel in the microtasks after its guards answer; the new page is looked at after them.
+      return new Promise<void>((removed) => window.setTimeout(removed, 0));
+    }, "leave");
+  }));
+}
+
 /** Report a singleton panel's presence and visibility to the controller. */
 function useReportPanel(controller: TrellisController, kind: TrellisSingleton) {
+  useLeaveOnClose();
   const view = useView();
   const visible = view.visible;
   useEffect(() => {
@@ -108,6 +147,7 @@ export function PdfView({ controller }: { controller: TrellisController }) {
 
 /** Another compiled root document's PDF tab: App renders its viewer into the host while it is on screen. */
 export function RootPdfView({ controller }: { controller: TrellisController }) {
+  useLeaveOnClose();
   const view = useView<RootPdfParams>();
   const { document } = view.params;
   const visible = view.visible;

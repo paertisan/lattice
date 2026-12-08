@@ -26,6 +26,7 @@ import { PANEL_ICONS, PRESETS } from "./trellis-icons";
 import { LayoutSwitch } from "./trellis-workspace-switch";
 import { workspaceShortcut } from "./trellis-workspaces";
 import { FOCUS_MODE_KEY } from "./trellis-keymap";
+import { switchLayout } from "./layout-transition";
 import { comboText } from "../app/key-combos";
 import { panelOn } from "../platform/fork-entry-points";
 
@@ -279,7 +280,7 @@ export const TrellisTitlebar = memo(function TrellisTitlebar({ controller, onSea
           {workspaces.map((entry, index) => {
             const chosen = !preset && entry.id === workspace;
             return (
-              <DropdownMenuItem key={entry.id} role="menuitemradio" aria-checked={chosen} onSelect={() => controller.switchWorkspace(entry.id)}>
+              <DropdownMenuItem key={entry.id} role="menuitemradio" aria-checked={chosen} onSelect={() => switchLayout(() => controller.switchWorkspace(entry.id))}>
                 <span className="trellis-menu-check">{chosen && <Check size={14} />}</span>
                 <span className="flex-1 truncate">{entry.name}</span>
                 {workspaceShortcut(index) && <span className="trellis-menu-shortcut">{workspaceShortcut(index)}</span>}
@@ -287,13 +288,13 @@ export const TrellisTitlebar = memo(function TrellisTitlebar({ controller, onSea
             );
           })}
           {PRESETS.map(({ value, icon: Icon }) => (
-            <DropdownMenuItem key={value} role="menuitemradio" aria-checked={preset === value} data-layout-preset={value} onSelect={() => controller.setPreset(value)}>
+            <DropdownMenuItem key={value} role="menuitemradio" aria-checked={preset === value} data-layout-preset={value} onSelect={() => switchLayout(() => controller.setPreset(value))}>
               <Icon size={14} />
               <span className="flex-1">{presetLabels[value]}</span>
               {preset === value && <Check size={14} className="trellis-menu-state" />}
             </DropdownMenuItem>
           ))}
-          <DropdownMenuItem onSelect={() => controller.setFocus(true)}>
+          <DropdownMenuItem onSelect={() => switchLayout(() => controller.setFocus(true))}>
             <Focus size={14} />
             <span className="flex-1">{t`Focus mode`}</span>
             <span className="trellis-menu-shortcut">{comboText({ mod: true, ...FOCUS_MODE_KEY })}</span>

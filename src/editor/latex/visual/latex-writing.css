@@ -68,6 +68,17 @@
 /* Sentence focus. */
 .cm-latex-visual.lx-writing .cm-line { color: var(--lx-write-quiet); }
 .cm-latex-visual.lx-writing .lx-write-now { color: var(--text-primary); }
+/* A caret that moves into another sentence eases the ink into it and out of
+   the one it left. visual-writing.ts marks both only for the length of the
+   ease, and never while typing, so a letter typed is always in full ink.
+   The marks are new elements, which is what a starting style is for; a
+   WebKit without it (before Safari 17.5) moves the ink at once. */
+.cm-latex-visual.lx-writing .lx-write-in { transition: color var(--motion-moderate); }
+.cm-latex-visual.lx-writing .lx-write-was { transition: color var(--motion-moderate-exit); }
+@starting-style {
+  .cm-latex-visual.lx-writing .lx-write-in { color: var(--lx-write-quiet); }
+  .cm-latex-visual.lx-writing .lx-write-was { color: var(--text-primary); }
+}
 .cm-latex-visual.lx-writing .cm-cursor { border-left-color: var(--control-active); border-left-width: 2px; }
 
 /* Headings are the page's own size, as in a typescript: weight tells them apart. */
@@ -112,7 +123,9 @@
 .cm-latex-visual.lx-writing .lx-tex-title-block :is(.lx-tex-title, .lx-tex-authors, .lx-tex-author) { color: var(--lx-write-quiet); }
 .cm-latex-visual.lx-writing .lx-tex-title { font-size: 1.2em; font-weight: 700; letter-spacing: 0; }
 
-/* The editor's status bar leaves with the rest of the chrome: the count above is what a writer watches. */
+/* The editor's status bar leaves with the rest of the chrome: the count above is what a writer watches.
+   It goes and comes back inside the mode's view transition (latex-writing-mode.ts), which dissolves
+   a picture of the page, so `display` can do the leaving. */
 :root[data-writing] .editor-status-bar { display: none; }
 
 /* The title bar keeps the document's name; its controls come back under the pointer or the keyboard. */

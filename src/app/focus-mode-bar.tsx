@@ -5,6 +5,7 @@ import { Tip } from "../components/icon-tip";
 import { Button } from "../components/ui/button";
 import { Keycaps } from "../components/ui/keycaps";
 import { SegmentedControl } from "../components/ui/segmented-control";
+import { switchLayout } from "../trellis/layout-transition";
 import type { TrellisController, TrellisViewMode } from "../trellis/trellis-controller";
 import { FOCUS_MODE_EXIT_KEY, FOCUS_MODE_KEY } from "../trellis/trellis-keymap";
 import { comboKeys, comboText, parseKeyName } from "./key-combos";
@@ -15,7 +16,8 @@ import { useFocusModeEscape } from "./use-focus-mode-escape";
  * and what focus mode keeps of the chrome: a Markdown or HTML document's
  * Edit, Split and Preview (its panel header is gone), the PDF beside the
  * editor, and the way out. Mounted only in focus mode, it also owns
- * Escape's way out, so the app pays for neither outside it.
+ * Escape's way out, so the app pays for neither outside it. The PDF and
+ * the way out change the layout, so they dissolve (layout-transition.ts).
  */
 export function FocusModeBar({ controller, title, pdf, onPdfChange, onExit }: {
   controller: TrellisController;
@@ -45,13 +47,13 @@ export function FocusModeBar({ controller, title, pdf, onPdfChange, onExit }: {
           />
         )}
         <Tip label={pdfLabel}>
-          <button type="button" className="ui-compact-selectable focus-bar-pdf" aria-label={pdfLabel} aria-pressed={pdf} onClick={() => onPdfChange(!pdf)}>
+          <button type="button" className="ui-compact-selectable focus-bar-pdf" aria-label={pdfLabel} aria-pressed={pdf} onClick={() => switchLayout(() => onPdfChange(!pdf))}>
             <FileText size={13} aria-hidden="true" />
             <span>{t`PDF`}</span>
           </button>
         </Tip>
         <Tip label={t`Exit focus`} shortcut={comboText({ mod: true, ...FOCUS_MODE_KEY })}>
-          <Button variant="ghost" size="compact" className="focus-bar-exit" onClick={onExit}>
+          <Button variant="ghost" size="compact" className="focus-bar-exit" onClick={() => switchLayout(onExit)}>
             <Minimize2 size={13} aria-hidden="true" />
             {t`Exit focus`}
             <Keycaps keys={comboKeys(parseKeyName(FOCUS_MODE_EXIT_KEY))} className="focus-bar-keys" />

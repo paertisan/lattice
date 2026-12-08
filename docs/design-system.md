@@ -763,8 +763,8 @@ moves, the slower the tier.
 | Tier | Enter | Exit | Use |
 | --- | --- | --- | --- |
 | fast | 80ms spring, no bounce | 60ms tween | hover, focus, fades, tooltips, selection marks |
-| moderate | 160ms spring, no bounce | 120ms tween | travel and small expansion: tab indicators, switches, rows, a view switch's fade |
-| slow | 240ms spring, bounce 0.12 | 160ms tween | large surfaces: dialogs, drawers, split panes, a theme switch, the Polish card unrolling |
+| moderate | 160ms spring, no bounce | 120ms tween | travel and small expansion: tab indicators, switches, rows, a view switch's fade, Source and Visual crossing over, the ink moving between sentences in Writing mode |
+| slow | 240ms spring, bounce 0.12 | 160ms tween | large surfaces: dialogs, drawers, split panes, a theme switch, the Polish card unrolling, a layout switch's dissolve (focus mode, Writing mode, a preset, a workspace), a project's workspace arriving; its exit, a closed panel leaving |
 | pop | 220ms spring, bounce 0.2 | 120ms tween | a popup springing from what opened it (`.popup-motion`): menus, selects, popovers, the selection toolbar, completions, hover cards; a count rolling to its next value |
 
 - **CSS takes a tier whole:** `transition: opacity var(--motion-fast)`,
@@ -794,8 +794,49 @@ moves, the slower the tier.
 - **The Trellis workspace runs on the tiers** (`trellis.css`): a panel arrives
   on the slow tier, tabs make way for a dragged one on the moderate tier, and
   tab fills, close buttons, divider grips and drop slots fade on the fast one.
-  A closed panel leaves at once, since its neighbours take its room in the
-  same frame.
+  A side panel or the PDF the writer closes leaves on the slow tier's exit: a
+  picture of it fades where it stood, over the neighbours Trellis is already
+  gliding into its room (its own 460ms glide, which is not on the tiers). A
+  document tab, and a panel a command closes past its guards, leave at once.
+  Another project's workspace is another mount, and fades in from the shell's
+  ground on the slow tier.
+- **A change of the whole picture is a view transition**
+  (`lib/view-transition.ts`, `styles/view-transitions.css`):
+  `viewTransition(update, kind)` has the browser hold a picture of the page
+  as it was and dissolve it into the page as it is, so what did not change
+  stands still and no stylesheet has to know both states (a status bar can
+  leave by `display: none`). The kind picks the tier: `view` for one panel's
+  content (moderate: a `.tex` file between Source and Visual, the caret's
+  line held where it was), `layout` for the window's arrangement (slow:
+  focus mode, Writing mode, a layout preset, another workspace, a reset and
+  its undo) and `leave` for a closing panel (the slow exit; only the panel is
+  a picture, so the neighbours' text is never drawn twice). Rules:
+  - The old and the new picture take the same tier whole. Under the
+    browser's plus-lighter blend their opacities must sum to one, or
+    everything that stayed put dims for a moment; so no exit tier on the old
+    picture alone.
+  - The update runs a frame later, after the old picture is taken. Only a
+    command's own entry point goes through it: a step another step follows in
+    the same call stays immediate. Startup code reaches it through
+    `switchLayout` (`trellis/layout-transition.ts`), which the workspace
+    chunk installs, so the startup bundle carries one call.
+  - Inside the update, motion of the app's own stands aside
+    (`inViewTransition()`): Trellis sets the new arrangement whole instead of
+    gliding its panels under the dissolve.
+  - The overlay takes no pointer and the page under it is live, so a click or
+    a keystroke during the dissolve lands; nothing waits for the transition.
+  - Without the API (WebKit before Safari 18), in a hidden window or under
+    reduced motion the update runs at once, with no motion. The universal
+    reduced-motion clamp does not reach `::view-transition-*`, so
+    `adaptive-feedback.css` also leaves the overlay undrawn.
+- **A new element eases in from a starting style.** Where a state is a new
+  element rather than a changed one (Writing mode's sentence marks,
+  `latex-writing.css`), `@starting-style` gives the transition its first
+  frame; a WebKit without it (before Safari 17.5) changes at once. Such a
+  mark must not outlive its ease, or anything that redraws it starts the
+  ease again: `visual-writing.ts` puts the easing marks on only for a caret
+  that moved to another sentence, never for typing, and settles them to the
+  plain mark once the tier has run.
 - **Popups spring and leave.** A popup grows 6px and from 95% scale out of
   its trigger's side on the pop tier, most of the way there within a few
   frames, so it reads at once; it leaves on the pop exit. CodeMirror's

@@ -147,10 +147,12 @@
 .lgk { position: relative; display: block; flex: none; }
 .lgk-l { position: absolute; left: 0; top: 0; }
 /* The transition is the hover-OUT: if the animation is removed mid-flip the
-   browser slerps the spin home instead of snapping it from 450deg to 0. */
+   browser slerps the spin home instead of snapping it from 450deg to 0. It is
+   the app's own motion, not the author's, so it takes a tier: a large turn
+   going back to rest, on the slow tier's exit. */
 .lgk-tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
 .lgk-spin { position: absolute; inset: 0; transform-style: preserve-3d;
-  transition: transform 0.19s cubic-bezier(0.19,1,0.22,1); }
+  transition: transform var(--motion-slow-exit); }
 
 @keyframes lg-toss-arc {
   /* the wind-up: without anticipation the throw reads as a teleport upward */

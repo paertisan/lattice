@@ -503,9 +503,22 @@
    Trellis brings its own durations and ease; the workspace runs on the app's
    tiers instead. A panel arriving is a large surface (slow); tabs sliding
    aside for a dragged one travel (moderate); a tab's fill, a close button, a
-   divider's grip and a drop slot fade (fast). A panel that closes leaves at
-   once: its neighbours take its room in the same frame, and an exit would
-   draw over them. The library's reduced-motion rules stand. */
+   divider's grip and a drop slot fade (fast). A panel the writer closes
+   leaves on the slow tier's exit: Trellis takes it out of the page at once
+   and glides its neighbours into the room over its own 460ms, so the room
+   stood empty meanwhile; its close guard (trellis-panel-views.tsx) now runs
+   the close as a view transition, and the panel fades where it stood while
+   the neighbours come over. A document tab still closes at once, as does a
+   panel closed by a command that skips the guards. The library's
+   reduced-motion rules stand.
+
+   A whole workspace arrives too: App keys it on the project, so another
+   project's is another mount, and it fades in from the shell's ground on the
+   slow tier (as a panel's new view does, view-fade.ts) rather than cutting
+   from one project's panels to the next. No fill: once in, nothing of the
+   animation is left on the root to make a stacking context of it. */
+.lattice-trellis { animation: trellis-workspace-in var(--motion-slow); }
+@keyframes trellis-workspace-in { from { opacity: 0; } }
 .lattice-trellis [data-appearing] { animation: trellis-appear var(--motion-slow) both; }
 .lattice-trellis [data-trellis-part="tab"] { transition: background-color var(--motion-fast), color var(--motion-fast); }
 .lattice-trellis [data-trellis-part="tab"][data-sorting] { transition: transform var(--motion-moderate); }
