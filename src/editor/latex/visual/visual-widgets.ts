@@ -30,6 +30,32 @@ function rememberHeight(key: string, dom: HTMLElement) {
   requestAnimationFrame(measure);
 }
 
+/** The blocks whose height is followed (see `followHeight`), by what they show. */
+const followed = new WeakMap<Element, string>();
+const sizes = typeof ResizeObserver === "function"
+  ? new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const key = followed.get(target);
+        // A block taken off the page is laid out at nothing: its last height stands.
+        const height = target.getBoundingClientRect().height;
+        if (key && height) heights.set(key, height);
+      }
+    })
+  : null;
+
+/**
+ * As `rememberHeight`, and again each time `dom` is laid out at another size
+ * (a face arriving, the measure or the type changing). For a block whose
+ * widget is made again while it is off the page: the editor takes the new
+ * widget's height from `estimatedHeight`, and a guess there moves everything
+ * under it by how far the guess is out.
+ */
+function followHeight(key: string, dom: HTMLElement) {
+  if (!sizes) return rememberHeight(key, dom);
+  followed.set(dom, key);
+  sizes.observe(dom);
+}
+
 /** Place the caret at `offset` past the start of the range `dom`'s widget replaces, and focus. */
 function placeCaret(view: EditorView, dom: HTMLElement, offset: number) {
   const start = view.posAtDOM(dom);
@@ -494,7 +520,26 @@ export class TitleWidget extends WidgetType {
       dom.append(row);
     }
     opensOnClick(dom, this.offset);
+    followHeight(this.heightKey, dom);
     return dom;
+  }
+
+  destroy(dom: HTMLElement) {
+    sizes?.unobserve(dom);
+  }
+
+  /** What the block shows, without the macro table `key` carries: a table read again makes the widget again, at the same height. */
+  private get heightKey(): string {
+    return `title:${this.title}\n${this.authors.join("\n")}`;
+  }
+
+  /**
+   * The height it was last laid out at. Without one the editor guesses a line
+   * of text for a title block made again off the page, and the page under it
+   * jumps up by the difference (about three lines).
+   */
+  get estimatedHeight(): number {
+    return heights.get(this.heightKey) ?? -1;
   }
 
   ignoreEvent(event: Event): boolean {

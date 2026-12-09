@@ -10,6 +10,8 @@
  *   editor's typewriter mode (markdown/engine/typewriter.ts, whose few lines
  *   of arithmetic are repeated here so this chunk never loads that editor).
  *   It waits while the pointer is down, and a wheel or a press stops a glide.
+ *   Only the caret's own moves glide: when the page moves under the line (a
+ *   block above it laid out at another height) the line is put back at once.
  * - A word count under the page, following the document as it is typed, or
  *   the selection's words while there is one.
  *
@@ -149,6 +151,28 @@ function glideStep({ position, velocity }: Glide, target: number, dt: number): G
   return { position: target + (offset + slope * dt) * decay, velocity: (velocity - STIFFNESS * slope * dt) * decay };
 }
 
+/** Where the caret is: its source line, and how far down that line's box it sits. */
+export type CaretPlace = { from: number; within: number };
+
+/**
+ * How much of a move of the pane's aim is the page moving under the caret's
+ * line, not the caret moving. A caret still in its source line has moved by
+ * what its place inside the line changed (a wrap, a line of a paragraph up or
+ * down); the rest is the page above laid out again, which the writer did not
+ * do and must not see. A caret in another line is its own move, all of it.
+ */
+export function reflowIn(total: number, before: CaretPlace | null, now: CaretPlace | null): number {
+  if (!before || !now || before.from !== now.from) return 0;
+  return total - (now.within - before.within);
+}
+
+/** The line of text the caret is in, as drawn; none beside a block (a figure, an example). */
+function caretLine(view: EditorView, head: number): HTMLElement | null {
+  let node: Node | null = view.domAtPos(head).node;
+  while (node && node.parentNode !== view.contentDOM) node = node.parentNode;
+  return node instanceof HTMLElement && node.classList.contains("cm-line") ? node : null;
+}
+
 class TypewriterView {
   private pressed = false;
   /** The caret moved while the pointer was down: the line is centred once it lifts. */
@@ -159,6 +183,10 @@ class TypewriterView {
    * writer scrolling away lets go until the caret next moves.
    */
   private held = false;
+  /** Where the caret was when the pane last aimed at it, while the pane is held to it. */
+  private place: CaretPlace | null = null;
+  /** An aim is waiting for the update that asked for it to end. */
+  private aiming = false;
   private glide: { frame: number; state: Glide; target: number; last: number; written: number } | null = null;
   private readonly unsubscribe: () => void;
   private readonly stop = () => {
@@ -166,13 +194,13 @@ class TypewriterView {
     this.glide = null;
   };
   private readonly wheel = () => {
-    this.held = false;
+    this.letGo();
     this.stop();
   };
   private readonly press = () => {
     this.pressed = true;
     this.moved = false;
-    this.held = false;
+    this.letGo();
     this.stop();
   };
   private readonly release = () => {
@@ -213,38 +241,72 @@ class TypewriterView {
     }
     const on = isWriting(update.state);
     if (!on) {
+      this.letGo();
       this.stop();
       return;
     }
     const turnedOn = !isWriting(update.startState);
     // While a music example's code is open the typing is in its sheet (visual-score-editor.ts): the page stays where the example is.
     if (!turnedOn && update.state.field(scoreEditing, false) != null) {
-      this.held = false;
+      this.letGo();
       return;
     }
+    if (this.place && update.docChanged) this.place = { from: update.changes.mapPos(this.place.from, -1), within: this.place.within };
     const caretMoved = update.selectionSet || update.docChanged;
     if (caretMoved && this.pressed) this.moved = true;
     if (turnedOn || (caretMoved && !this.pressed) || (update.geometryChanged && this.held)) this.centre();
   }
 
-  /** Bring the caret's line to the middle of the pane. */
+  /** The writer took the page: it stays where they leave it until the caret next moves. */
+  private letGo() {
+    this.held = false;
+    this.place = null;
+  }
+
+  /**
+   * Bring the caret's line to the middle of the pane, once the update asking
+   * for it has ended and before the page is next painted: a page that moved
+   * under the line is then never seen out of place.
+   */
   private centre() {
     this.held = true;
-    this.view.requestMeasure({
-      key: this,
-      read: (view) => {
-        const caret = view.coordsAtPos(view.state.selection.main.head);
-        if (!caret) return null;
-        const scroller = view.scrollDOM;
-        const box = scroller.getBoundingClientRect();
-        const wanted = scroller.scrollTop + (caret.top + caret.bottom) / 2 - (box.top + scroller.clientHeight / 2);
-        return Math.max(0, Math.min(wanted, scroller.scrollHeight - scroller.clientHeight));
-      },
-      write: (target) => {
-        if (target !== null) this.glideTo(target);
-      },
-    });
+    if (this.aiming) return;
+    this.aiming = true;
+    queueMicrotask(this.aim);
   }
+
+  private readonly aim = () => {
+    this.aiming = false;
+    const { view } = this;
+    if (this.destroyed || !this.held || !isWriting(view.state)) return;
+    const { head } = view.state.selection.main;
+    const caret = view.coordsAtPos(head);
+    if (!caret) return;
+    const scroller = view.scrollDOM;
+    const box = scroller.getBoundingClientRect();
+    // What is drawn is measured in the window's pixels and the pane scrolls in its own: under the
+    // interface zoom a Chromium (the app opened in a browser) counts the two apart, by this much.
+    const scale = view.scaleY || 1;
+    const middle = (caret.top + caret.bottom) / 2;
+    const wanted = scroller.scrollTop + (middle - box.top) / scale - scroller.clientHeight / 2;
+    const target = Math.max(0, Math.min(wanted, scroller.scrollHeight - scroller.clientHeight));
+    const line = caretLine(view, head);
+    // At either end of the page the line cannot reach the middle, and how far the aim moved says nothing about why.
+    const now = line && target === wanted ? { from: view.state.doc.lineAt(head).from, within: (middle - line.getBoundingClientRect().top) / scale } : null;
+    const aimed = this.glide ? this.glide.target : scroller.scrollTop;
+    // A line a long glide has yet to bring into the pane moves unseen (the page between is only
+    // measured as it arrives): putting it back would jolt what is on screen, so the glide just turns.
+    const seen = Math.abs(aimed - scroller.scrollTop) < scroller.clientHeight / 2;
+    const reflow = seen ? reflowIn(target - aimed, this.place, now) : 0;
+    this.place = now;
+    if (Math.abs(reflow) >= 1) {
+      // The page moved, not the caret: the pane goes with it at once, a glide in flight carried along.
+      if (this.glide) this.glide.state.position += reflow;
+      scroller.scrollTop = this.glide ? this.glide.state.position : scroller.scrollTop + reflow;
+      if (this.glide) this.glide.written = scroller.scrollTop;
+    }
+    this.glideTo(target);
+  };
 
   private glideTo(target: number) {
     const scroller = this.view.scrollDOM;
@@ -260,11 +322,13 @@ class TypewriterView {
       const glide = this.glide;
       if (!glide) return;
       // The pane moved by another hand (the editor keeping its place as heights change, a jump
-      // to a line): this glide is over, and a pane still held to the caret aims again from there.
-      if (Math.abs(scroller.scrollTop - glide.written) > 2) {
-        this.glide = null;
+      // to a line): the glide goes on from where that left it, and a pane still held to the caret
+      // aims again from there.
+      const moved = scroller.scrollTop - glide.written;
+      if (Math.abs(moved) > 2) {
+        glide.state.position += moved;
+        glide.target += moved;
         if (this.held) this.centre();
-        return;
       }
       glide.state = glideStep(glide.state, glide.target, Math.min(0.05, (time - glide.last) / 1000));
       glide.last = time;
