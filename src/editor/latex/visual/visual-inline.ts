@@ -422,6 +422,14 @@ class InlineWriter {
       this.rawArgument(end);
       return;
     }
+    if (style === "enquote") {
+      if (text[this.at] === "*") this.at++;
+      const span = this.node(element("span", ""));
+      span.append("“");
+      this.argumentInto(span, end);
+      span.append("”");
+      return;
+    }
     if (style) return this.styled(`lx-tex-${style}`, end);
     if (name === "textsuperscript") return this.styled("lx-tex-sup", end, "sup");
     if (name === "textsubscript") return this.styled("lx-tex-sub", end, "sub");

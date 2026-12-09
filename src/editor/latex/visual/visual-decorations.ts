@@ -108,6 +108,13 @@ export function revealedConstructs(
   });
 }
 
+/** The marks of `\enquote`: the outer pair, then the inner one. */
+const QUOTE_MARKS = ["“”", "‘’"];
+/** How many `\enquote`s `construct` sits inside. */
+function quoteDepth(constructs: readonly Construct[], construct: Construct): number {
+  return constructs.filter((other) => other.kind === "style" && other.style === "enquote" && other.from < construct.from && other.to > construct.to).length;
+}
+
 const BULLETS = ["•", "◦", "▪", "‣"];
 function enumeration(index: number, depth: number): string {
   const level = (depth - 1) % 4;
@@ -206,9 +213,19 @@ export function buildReplacements(
         if (construct.open.to >= construct.close.from) return;
         const footnote = construct.kind === "style" && construct.style === "footnote";
         const mark = footnote && !touched ? String(noteMark(construct.open.from) ?? "†") : "";
+        if (footnote && writing && !touched) {
+          // Writing mode keeps a note's words off the page: it is its number until the caret enters it.
+          add(construct.from, construct.to, Decoration.replace({ widget: new TextWidget(mark, "lx-tex-footnote-mark") }));
+          coveredTo = construct.to;
+          return;
+        }
+        // `\enquote{…}` (csquotes) draws its marks: the inner pair inside another quote, or when starred.
+        const quote = construct.kind === "style" && construct.style === "enquote" && !touched
+          ? QUOTE_MARKS[(quoteDepth(constructs, construct) + (state.sliceDoc(construct.open.from, construct.open.to).includes("*") ? 1 : 0)) % 2] : null;
+        const symbol = (char: string) => Decoration.replace({ widget: new TextWidget(char, "lx-tex-symbol") });
         add(construct.open.from, construct.open.to, touched ? brace("{")
-          : footnote ? Decoration.replace({ widget: new TextWidget(mark, "lx-tex-footnote-mark") }) : hidden);
-        add(construct.close.from, construct.close.to, touched ? brace("}") : hidden);
+          : footnote ? Decoration.replace({ widget: new TextWidget(mark, "lx-tex-footnote-mark") }) : quote ? symbol(quote[0]) : hidden);
+        add(construct.close.from, construct.close.to, touched ? brace("}") : quote ? symbol(quote[1]) : hidden);
         return;
       }
       case "heading":

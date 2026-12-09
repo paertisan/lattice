@@ -9,13 +9,14 @@
 /** How a text-styling command draws its argument. */
 export type TextStyle =
   | "bold" | "italic" | "emph" | "mono" | "underline" | "strike" | "smallcaps" | "sans" | "roman" | "slanted" | "upright"
-  | "footnote" | "link" | "small" | "large";
+  | "footnote" | "enquote" | "link" | "small" | "large";
 
 /** Commands whose one braced argument is styled text: `\textbf{…}`. */
 export const STYLE_COMMANDS: ReadonlyMap<string, TextStyle> = new Map([
   ["textbf", "bold"], ["textit", "italic"], ["emph", "emph"], ["texttt", "mono"], ["underline", "underline"],
   ["uline", "underline"], ["sout", "strike"], ["textsc", "smallcaps"], ["textsf", "sans"], ["textrm", "roman"], ["textsl", "slanted"],
   ["textup", "upright"], ["textmd", "upright"], ["textnormal", "upright"], ["footnote", "footnote"], ["url", "link"],
+  ["enquote", "enquote"],
 ]);
 
 /** Old-style switches that style the rest of their group: `{\bf …}`, `{\em …}`. */

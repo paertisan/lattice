@@ -3,6 +3,7 @@ import type { TrellisController } from "../../../trellis/trellis-controller";
 import { latexView } from "../latex-view-choice";
 import { setWritingMode, writingMode } from "../latex-writing-mode";
 import { host, text, visualView } from "./visual-test-editor";
+import { reflowIn } from "./visual-writing";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn(async () => "") }));
 vi.hoisted(() => {
@@ -45,6 +46,30 @@ describe("writing mode", () => {
     expect(trellis.ui.get().focus).toBe(false);
   });
 
+  it("folds a footnote of several lines into its number, and opens it under the caret", async () => {
+    const trellis = controller();
+    const doc = `${PREAMBLE}Before.\\footnote{A note that\nruns over \\emph{two} lines.} After it.\n\nElsewhere.\n\\end{document}\n`;
+    const view = await visualView(doc, doc.indexOf("Elsewhere") + 2);
+    setWritingMode(trellis, true);
+    await settle();
+    expect(text(view)).toContain("Before.1 After it.");
+    expect(text(view)).not.toContain("runs over");
+    view.dispatch({ selection: { anchor: doc.indexOf("runs over") + 2 } });
+    // Under the caret it reads as any styled text does: its words, in their braces.
+    expect(text(view)).toContain("Before.{A note that");
+    expect(text(view)).toContain("lines.} After it.");
+    setWritingMode(trellis, false);
+    await settle();
+  });
+
+  it("draws \\enquote as its quotation marks, the inner pair inside another", async () => {
+    const doc = `${PREAMBLE}He called it \\enquote{a rondo of \\enquote{everything}} and \\enquote*{more}.\n\nElsewhere.\n\\end{document}\n`;
+    const view = await visualView(doc, doc.indexOf("Elsewhere") + 2);
+    expect(text(view)).toContain("He called it “a rondo of ‘everything’” and ‘more’.");
+    view.dispatch({ selection: { anchor: doc.indexOf("more") + 1 } });
+    expect(text(view)).toContain("“a rondo of ‘everything’” and {more}.");
+  });
+
   it("keeps the sentence being written in ink, numbers the notes and counts the words", async () => {
     const trellis = controller();
     const body = "One starts.\\footnote{An aside.} Two cites.\\autocite[311]{kerman1980} Three both.\\autocites{cone1960}{meyer1956}\n\\end{document}\n";
@@ -52,11 +77,14 @@ describe("writing mode", () => {
     const view = await visualView(doc, doc.indexOf("kerman1980") + 2);
     expect(view.dom.classList.contains("lx-writing")).toBe(false);
     expect(view.contentDOM.querySelector(".lx-tex-footnote-mark")?.textContent).toBe("†");
+    expect(text(view)).toContain("An aside.");
     setWritingMode(trellis, true);
     await settle();
     expect(view.dom.classList.contains("lx-writing")).toBe(true);
     expect(view.contentDOM.querySelector(".lx-write-now")?.textContent).toContain("Two cites.");
     expect(view.contentDOM.querySelector(".lx-tex-footnote-mark")?.textContent).toBe("1");
+    // A footnote's words are off the page until the caret enters it.
+    expect(text(view)).not.toContain("An aside.");
     expect([...view.contentDOM.querySelectorAll(".lx-tex-note-mark")].map((mark) => mark.textContent)).toEqual(["3"]);
     // The caret's own note shows its source; away from it, it is a number like the rest.
     expect(text(view)).toContain("\\autocite[311]{kerman1980}");
@@ -104,6 +132,21 @@ describe("writing mode", () => {
     expect(marked(".lx-write-in, .lx-write-was")).toEqual([]);
     expect(marked(".lx-write-now")).toEqual(["Three ends."]);
     setWritingMode(trellis, false);
+  });
+
+  it("tells the page moving under the line being written from the caret moving", () => {
+    const line = { from: 400, within: 14 };
+    // Typed on the same line while a block above it lost 70 px: all of the aim's move is the page's, put back at once.
+    expect(reflowIn(-70, line, line)).toBe(-70);
+    // The paragraph wrapped onto a new line: the caret's own move, which glides.
+    expect(reflowIn(31.5, line, { from: 400, within: 45.5 })).toBe(0);
+    // Both in one keystroke: the wrap glides, the 70 px do not.
+    expect(reflowIn(-38.5, line, { from: 400, within: 45.5 })).toBe(-70);
+    // Another line of the source (Return, an arrow key, a click): the caret's move, whatever else happened.
+    expect(reflowIn(-70, line, { from: 520, within: 14 })).toBe(0);
+    // Nothing to compare with: the pane was let go, or the caret is beside a block.
+    expect(reflowIn(-70, null, line)).toBe(0);
+    expect(reflowIn(-70, line, null)).toBe(0);
   });
 
   it("leaves citations as they print where the style puts them in the text", async () => {

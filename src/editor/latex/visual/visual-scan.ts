@@ -387,6 +387,8 @@ class Scanner {
   }
 
   private styleCommand(at: number, end: number, style: TextStyle): number {
+    // `\enquote*{…}` (csquotes): the star asks for the inner marks.
+    if (style === "enquote" && this.text[end] === "*") end++;
     const brace = this.spaces(end);
     if (this.text[brace] !== "{") return end;
     if (style === "link") {
